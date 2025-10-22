@@ -3,21 +3,30 @@ src = "src"
 out = "out"
 abi= "abi"
 libs = ["lib", "node_modules"]
+ffi = true
 
 evm_version = "shanghai" # simulation may be false positive on bsc (PUSH0 opcode support)
 
 optimizer=true
 optimizer_runs=1000
 
+
 remappings = [
     "forge-std/=lib/forge-std/src/",
-    "@openzeppelin/=node_modules/@openzeppelin/"
+    "@openzeppelin/=node_modules/@openzeppelin/",
+    "@chainlink/contracts/=node_modules/@chainlink/contracts/"
 ]
+
 
 fs_permissions = [
     { access = "read-write", path = "./"},
     { access = "none", path = ".env"}
 ]
+
+
+[invariant]
+fail_on_revert = true
+
 
 [fmt]
 line_length = 100

@@ -11,6 +11,8 @@ import {IERC20Metadata} from "@openzeppelin/contracts/token/ERC20/extensions/IER
 
 import {PoolArrayLib, INDEX_NOT_FOUND} from "src/lib/PoolArrayLib.sol";
 
+import "forge-std/console.sol";
+
 contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
     using PoolArrayLib for IPool.CollateralData[];
 
@@ -140,6 +142,8 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
 
         uint256 index = position.collaterals.indexOf(token);
 
+        if (index == INDEX_NOT_FOUND) return (0, 0);
+
         uint256 _totalCollateralValue = pool.totalPositionCollateralValue(position.collaterals);
 
         uint256 _totalXUSDDebt = pool.convertToAssets(pool.debtShares().balanceOf(user));
@@ -190,6 +194,7 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
 
         for (uint256 i = 0; i < users.length; i++) {
             address user = users[i];
+            if (!pool.isPositionExist(user)) continue;
             IPool.Position memory position = pool.getPosition(user);
 
             uint256 positionShares = pool.debtShares().balanceOf(user);

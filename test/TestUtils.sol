@@ -24,9 +24,12 @@ contract TestUtils is Fork, Test {
     }
 
     function setUp() public {
+        _beforeSetup();
         _setUp();
         _afterSetup();
     }
+
+    function _beforeSetup() internal virtual {}
 
     function _setUp() internal virtual {}
 

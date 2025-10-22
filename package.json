@@ -1,5 +1,6 @@
 {
   "scripts": {
+    "process-oracle-data": "ts-node test/invariant/oracle-data/processor.ts",
     "prettier": "npx prettier . !docs/**/* !out/**/* !lib/**/* !deployments/**/* !broadcast/**/* --write",
     "prepare": "husky",
     "coverage": "forge coverage --nmco \"test/*|utils/*|script/*\"",
@@ -11,11 +12,17 @@
     "lint:test:fix": "solhint -c test/.solhint.json --fix test/**/*.sol"
   },
   "dependencies": {
+    "@chainlink/contracts": "^1.5.0",
     "@openzeppelin/contracts": "^5.0.2",
     "@openzeppelin/contracts-upgradeable": "^5.0.2"
   },
   "devDependencies": {
+    "@types/pg": "^8.15.5",
+    "dotenv": "^17.2.3",
     "husky": "^9.0.10",
-    "solhint": "^5.0.4"
+    "pg": "^8.16.3",
+    "solhint": "^5.0.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
   }
 }
