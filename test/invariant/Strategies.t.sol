@@ -30,31 +30,33 @@ contract StrategiesTest is Test {
     }
 
     /// forge-config: default.invariant.runs = 1
-    /// forge-config: default.invariant.depth = 100
+    /// forge-config: default.invariant.depth = 200
     function invariant_strategies() public {
-        // console.log(block.chainid, block.timestamp);
-        // for (uint8 ui = 0; ui < s.USER_COUNT(); ui++) {
-        // address user = s.getUser(ui);
-        // console.log("User", ui, user, user.balance);
-        // console.log(
-        //     s.usdc().balanceOf(user),
-        //     s.wbtc().balanceOf(user),
-        //     s.weth().balanceOf(user),
-        //     s.xusd().balanceOf(user)
-        // );
-        // console.log(
-        //     s.tsla().balanceOf(user),
-        //     s.msft().balanceOf(user),
-        //     s.aapl().balanceOf(user),
-        //     s.gold().balanceOf(user)
-        // );
-        // console.log(s.pool().isPositionExist(user));
-        // }
-        console.log("Liquidation counter", handler.liquidationCounter());
-        console.log("Liquidation counter", s.liquidationCounter());
+        logStrategyData();
 
-        console.log("gold price", s.historicalOracle().getPrice(address(s.gold())), block.timestamp);
-        console.log("aapl price", s.historicalOracle().getPrice(address(s.aapl())), block.timestamp);
-        console.log("msft price", s.historicalOracle().getPrice(address(s.msft())), block.timestamp);
+        for (uint8 i = 0; i < s.USER_COUNT(); i++) {
+            bool isPositionExist = s.pool().isPositionExist(s.getUser(i));
+            if (!isPositionExist) {
+                console.log("Position does not exist", i);
+                continue;
+            }
+            uint256 healthFactor = s.pool().getHealthFactor(s.getUser(i));
+            uint256 totalXUSDDebt = s.poolDataProvider().totalXUSDDebt(s.getUser(i));
+            uint256 collateralValue = s.pool().totalPositionCollateralValue(
+                s.pool().getPosition(s.getUser(i)).collaterals
+            );
+            console.log(i, healthFactor / 1e18, totalXUSDDebt / 1e18, collateralValue / 1e18);
+        }
+    }
+
+    function logStrategyData() public view {
+        StrategyData memory d = handler.getStrategyData();
+
+        console.log("Liquidation:", d.counters.liquidateCounter);
+        console.log("Borrow:", d.counters.borrowCounter);
+        console.log("Repay:", d.counters.repayCounter);
+        console.log("Supply:", d.counters.supplyCounter);
+        console.log("Withdraw:", d.counters.withdrawCounter);
+        console.log("Skip time:", d.counters.skipTimeCounter);
     }
 }

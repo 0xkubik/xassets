@@ -56,7 +56,6 @@ contract Setup1 is TestUtils, Deploy {
     address public constant user0 = address(0xA0A0A);
     uint8 public constant USER_COUNT = 10;
     address public liquidator = address(0xB0B0B);
-    uint256 public liquidationCounter = 0;
 
     function _beforeSetup() internal override {
         defaultForkBlockNumber[42161] = 300000000;
@@ -113,11 +112,11 @@ contract Setup1 is TestUtils, Deploy {
         _labels();
     }
 
-    function getUser(uint8 index) public returns (address) {
+    function getUser(uint8 index) public pure returns (address) {
         return address(uint160(user0) + index % USER_COUNT);
     }
 
-    function getUsers() public returns (address[] memory _users) {
+    function getUsers() public pure returns (address[] memory _users) {
         _users = new address[](USER_COUNT);
 
         for (uint8 i = 0; i < USER_COUNT; i++) {
@@ -125,7 +124,7 @@ contract Setup1 is TestUtils, Deploy {
         }
     }
 
-    function boundUserAmount(uint8 index, uint256 amount) public returns (uint256) {
+    function boundUserAmount(uint8 index, uint256 amount) public pure returns (uint256) {
         if (index == type(uint8).max) index--;
         return _bound(amount, 0, uint128(100 ether) * (index + 1)) + uint128(10 ether) * (index + 1);
     }
@@ -165,10 +164,6 @@ contract Setup1 is TestUtils, Deploy {
         vm.label(address(msft), "MSFT");
 
         vm.label(address(this), "THIS");
-    }
-
-    function setLiquidationCounter(uint256 _liquidationCounter) public {
-        liquidationCounter = _liquidationCounter;
     }
 
     receive() external payable {}

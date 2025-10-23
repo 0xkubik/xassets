@@ -13,8 +13,8 @@ contract HistoricalOracle {
     }
 
     struct PricePoint {
-        uint256 timestamp;
         uint256 price;
+        uint256 timestamp;
     }
 
     address xusd;
@@ -29,7 +29,7 @@ contract HistoricalOracle {
     Vm constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
     string private constant PRICES_FILE = "test/invariant/oracle-data/prices.json";
 
-    function supportsInterface(bytes4 interfaceId) external view returns (bool) {
+    function supportsInterface(bytes4) external pure returns (bool) {
         return true;
     }
 
@@ -47,12 +47,12 @@ contract HistoricalOracle {
         usdc = _usdc;
     }
 
-    function getPrice(address token) external returns (uint256) {
+    function getPrice(address token) external view returns (uint256) {
         (uint256 price,) = getPriceWithTimestamp(token);
         return price;
     }
 
-    function precision() external view returns (uint256) {
+    function precision() external pure returns (uint256) {
         return 1e8;
     }
 
@@ -71,19 +71,21 @@ contract HistoricalOracle {
 
         string[] memory cmd = new string[](3);
         cmd[0] = "jq";
-        cmd[1] = string.concat(".", symbol);
+        // This query selects the array and then re-maps it to ensure field order is always {timestamp, price}
+        cmd[1] = string.concat(".", symbol, " | map({price: .price, timestamp: .timestamp})");
         cmd[2] = PRICES_FILE;
 
         bytes memory resultBytes = vm.ffi(cmd);
         string memory resultJson = string(resultBytes);
 
+        // Now that the JSON is normalized, we can parse and decode the entire array at once.
         bytes memory pricePointsRaw = vm.parseJson(resultJson);
         PricePoint[] memory assetPrices = abi.decode(pricePointsRaw, (PricePoint[]));
 
         for (uint256 j = 0; j < assetPrices.length; j++) {
-            console.log(symbol, assetPrices[j].timestamp, assetPrices[j].price);
             prices[symbol].push(assetPrices[j]);
         }
+
         pricesLoaded[symbol] = true;
     }
 

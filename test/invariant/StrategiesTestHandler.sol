@@ -3,10 +3,24 @@ pragma solidity ^0.8.20;
 
 import "test/invariant/utils/Setup1.sol";
 
+struct Counters {
+    uint256 borrowCounter;
+    uint256 repayCounter;
+    uint256 supplyCounter;
+    uint256 withdrawCounter;
+    uint256 swapCounter;
+    uint256 skipTimeCounter;
+    uint256 liquidateCounter;
+}
+
+struct StrategyData {
+    Counters counters;
+}
+
 contract StrategiesTestHandler is Test {
     Setup1 public s;
 
-    uint256 public liquidationCounter = 0;
+    StrategyData strategyData;
 
     constructor(Setup1 _setup1) {
         s = _setup1;
@@ -29,6 +43,10 @@ contract StrategiesTestHandler is Test {
         vm.stopPrank();
     }
 
+    function getStrategyData() public view returns (StrategyData memory) {
+        return strategyData;
+    }
+
     /* ======== PUBLIC ======== */
 
     function supply(uint8 ui, uint8 ti, uint256 supplyAmount) public setUpUser(ui) {
@@ -45,6 +63,7 @@ contract StrategiesTestHandler is Test {
 
         vm.startPrank(user);
         s.pool().supply(token, supplyAmount);
+        strategyData.counters.supplyCounter++;
     }
 
     function withdraw(uint8 ui, uint8 ti, uint256 withdrawAmount) public setUpUser(ui) {
@@ -57,12 +76,13 @@ contract StrategiesTestHandler is Test {
 
         (uint256 maxWithdraw,) = s.poolDataProvider().maxWithdraw(user, token);
 
-        withdrawAmount = _bound(withdrawAmount, 0, maxWithdraw);
+        withdrawAmount = _bound(withdrawAmount, 0, maxWithdraw / 100 * 90);
 
         if (withdrawAmount == 0) return;
 
         vm.startPrank(user);
         s.pool().withdraw(token, withdrawAmount, user);
+        strategyData.counters.withdrawCounter++;
     }
 
     function borrow(uint8 ui, uint256 borrowAmount) public setUpUser(ui) {
@@ -74,12 +94,13 @@ contract StrategiesTestHandler is Test {
 
         uint256 maxBorrow = s.poolDataProvider().maxXUSDBorrow(user);
 
-        borrowAmount = borrowAmount > maxBorrow ? maxBorrow : borrowAmount;
+        borrowAmount = _bound(borrowAmount, 0, maxBorrow / 100 * 90);
 
         if (borrowAmount == 0) return;
 
         vm.startPrank(user);
         s.pool().borrow(borrowAmount, type(uint256).max, user);
+        strategyData.counters.borrowCounter++;
     }
 
     function repay(uint8 ui, uint256 repayAmount) public setUpUser(ui) {
@@ -98,11 +119,12 @@ contract StrategiesTestHandler is Test {
 
         vm.startPrank(user);
         s.pool().repay(repayAmount, type(uint256).max);
+        strategyData.counters.repayCounter++;
     }
 
     function skipTime() public {
         skip(10 days);
-        return;
+        strategyData.counters.skipTimeCounter++;
         (address[] memory tokens, uint256[] memory shares) =
             s.poolDataProvider().findLiquidationOpportunity(s.getUsers());
 
@@ -143,6 +165,7 @@ contract StrategiesTestHandler is Test {
         s.exchanger().swap{value: s.exchanger().getFinishSwapFee()}(
             synthIn, synthOut, amount, 0, user
         );
+        strategyData.counters.swapCounter++;
     }
 
     /* ======== INTERNAL ======== */
@@ -150,28 +173,26 @@ contract StrategiesTestHandler is Test {
     function liquidate(uint8 ui, address token, uint256 shares) private {
         vm.startPrank(s.liquidator());
         s.pool().liquidate(s.getUser(ui), token, 0, shares, address(this));
-        liquidationCounter++;
-        s.setLiquidationCounter(liquidationCounter);
+        strategyData.counters.liquidateCounter++;
     }
 
     /* ======== HELPERS ======== */
 
     function _setUpUser(uint8 index) internal {
         address user = s.getUser(index);
-
-        if (index == type(uint8).max) index--;
+        index = index % s.USER_COUNT();
 
         if (user.balance > 1 ether) return;
 
         uint256 amount = uint256(1000 ether) * (index + 1);
 
-        vm.deal(user, amount * 10);
+        vm.deal(user, amount);
 
         vm.startPrank(user);
 
         s.usdc().mint(user, amount);
-        s.wbtc().mint(user, amount);
-        s.weth().deposit{value: amount}();
+        s.wbtc().mint(user, uint256(0.01 ether) * (index + 1));
+        s.weth().deposit{value: uint256(0.35 ether) * (index + 1)}();
 
         s.usdc().approve(address(s.pool()), type(uint256).max);
         s.wbtc().approve(address(s.pool()), type(uint256).max);
@@ -182,7 +203,14 @@ contract StrategiesTestHandler is Test {
         s.aapl().approve(address(s.exchanger()), type(uint256).max);
         s.msft().approve(address(s.exchanger()), type(uint256).max);
 
-        s.pool().supply(address(s.usdc()), amount / 10);
+        s.pool().supply(address(s.usdc()), s.usdc().balanceOf(user) / 10);
+
+        console.log("SETUP USER FINISHED", index, user.balance / 1e18);
+        console.log(
+            s.usdc().balanceOf(user) / 1e18,
+            s.wbtc().balanceOf(user) / 1e18,
+            s.weth().balanceOf(user) / 1e18
+        );
 
         vm.stopPrank();
     }

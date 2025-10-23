@@ -15,6 +15,6 @@ contract USDC is ERC20Token {
     constructor() ERC20Token("USDC", "USDC") {}
 
     function decimals() public pure override returns (uint8) {
-        return 6;
+        return 18;
     }
 }

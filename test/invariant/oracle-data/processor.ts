@@ -5,7 +5,7 @@ require("dotenv/config")
 
 interface PriceData {
   timestamp: number
-  price: string
+  price: number
 }
 
 interface ProcessedData {
@@ -59,8 +59,8 @@ async function processData() {
       const priceBN = BigInt(Math.round(parseFloat(row.price) * 1e8))
 
       processedData[assetSymbol].push({
+        price: Number(priceBN / BigInt(1e8)),
         timestamp: Math.floor(new Date(row.timestamp).getTime() / 1000),
-        price: priceBN.toString(),
       })
     }
 
