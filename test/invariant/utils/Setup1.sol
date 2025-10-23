@@ -75,6 +75,17 @@ contract Setup1 is TestUtils, Deploy {
         poolDataProvider = _deployPoolDataProvider(address(provider));
         historicalOracle = new HistoricalOracle();
 
+        string[] memory symbolsToPrime = new string[](5);
+        symbolsToPrime[0] = "wbtc";
+        symbolsToPrime[1] = "aapl";
+        symbolsToPrime[2] = "msft";
+        symbolsToPrime[3] = "weth";
+        symbolsToPrime[4] = "xau";
+
+        for (uint256 i = 0; i < symbolsToPrime.length; i++) {
+            historicalOracle.primeCacheForSymbol(symbolsToPrime[i]);
+        }
+
         provider.setExchanger(address(exchanger));
         provider.setPool(address(pool));
         provider.setOracle(address(historicalOracle));
@@ -86,16 +97,12 @@ contract Setup1 is TestUtils, Deploy {
         aapl = _createSynth(address(_synthImplementation), address(provider), "Apple", "AAPL");
         msft = _createSynth(address(_synthImplementation), address(provider), "Microsoft", "MSFT");
 
+        historicalOracle.setXUSDAndUSDCAddresses(address(xusd), address(usdc));
         historicalOracle.setAssetAddresses("wbtc", address(wbtc));
         historicalOracle.setAssetAddresses("aapl", address(aapl));
         historicalOracle.setAssetAddresses("msft", address(msft));
         historicalOracle.setAssetAddresses("weth", address(weth));
         historicalOracle.setAssetAddresses("xau", address(gold));
-        historicalOracle.setAssetAddresses("xusd", address(xusd));
-        historicalOracle.setAssetAddresses("usdc", address(usdc));
-        // historicalOracle.setAssetAddresses("nflx", address(nflx));
-        // historicalOracle.setAssetAddresses("nvda", address(nvda));
-        // historicalOracle.setAssetAddresses("amzn", address(amzn));
 
         pool.addCollateralToken(address(wbtc));
         pool.addCollateralToken(address(weth));

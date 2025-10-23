@@ -10,6 +10,7 @@ evm_version = "shanghai" # simulation may be false positive on bsc (PUSH0 opcode
 optimizer=true
 optimizer_runs=1000
 
+block_gas_limit = 5000000000000000000
 
 remappings = [
     "forge-std/=lib/forge-std/src/",

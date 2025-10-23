@@ -50,11 +50,11 @@ contract StrategiesTest is Test {
         // );
         // console.log(s.pool().isPositionExist(user));
         // }
+        console.log("Liquidation counter", handler.liquidationCounter());
+        console.log("Liquidation counter", s.liquidationCounter());
+
         console.log("gold price", s.historicalOracle().getPrice(address(s.gold())), block.timestamp);
         console.log("aapl price", s.historicalOracle().getPrice(address(s.aapl())), block.timestamp);
         console.log("msft price", s.historicalOracle().getPrice(address(s.msft())), block.timestamp);
-
-        console.log("Liquidation counter", handler.liquidationCounter());
-        console.log("Liquidation counter", s.liquidationCounter());
     }
 }

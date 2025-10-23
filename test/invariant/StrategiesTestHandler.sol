@@ -101,7 +101,7 @@ contract StrategiesTestHandler is Test {
     }
 
     function skipTime() public {
-        skip(1 days);
+        skip(10 days);
         return;
         (address[] memory tokens, uint256[] memory shares) =
             s.poolDataProvider().findLiquidationOpportunity(s.getUsers());
