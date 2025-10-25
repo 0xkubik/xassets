@@ -197,7 +197,8 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
             if (!pool.isPositionExist(user)) continue;
             IPool.Position memory position = pool.getPosition(user);
 
-            uint256 positionShares = pool.debtShares().balanceOf(user);
+            uint256 positionShares =
+                pool.debtShares().balanceOf(user) + pool.calculateStabilityFee(user);
 
             {
                 if (positionShares == 0) continue;

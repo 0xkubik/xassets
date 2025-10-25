@@ -53,22 +53,21 @@ contract Setup1 is TestUtils, Deploy {
     /* ======== CONSTANTS ======== */
 
     address[] public users = getUsers();
-    address public constant user0 = address(0xA0A0A);
-    uint8 public constant USER_COUNT = 10;
-    address public liquidator = address(0xB0B0B);
-
-    function _beforeSetup() internal override {
-        defaultForkBlockNumber[42161] = 300000000;
-        fork(42161);
-    }
+    address public constant user0 = address(2 << 40);
+    uint8 public constant USER_COUNT = 100;
+    address public liquidator = address(0xFFFFFF);
+    address public feeReceiver = address(0xAAAAAA);
 
     function _setUp() internal override {
+        vm.roll(300000000);
+        vm.warp(1744130452);
+
         usdc = new USDC();
         weth = new WETH();
         wbtc = new ERC20Token("Wrapped BTC", "WBTC");
 
         provider = _deployProvider(address(this));
-        exchanger = _deployExchanger(address(provider), 50, 50, 100, 3 minutes);
+        exchanger = _deployExchanger(address(provider), 50, 50, 100, 0);
         debtShares = _deployDebtShares(address(provider), "xAssets debt shares", "xDS");
         pool = _deployPool(address(provider), address(weth), address(debtShares), params);
         poolDataProvider = _deployPoolDataProvider(address(provider));
@@ -107,7 +106,9 @@ contract Setup1 is TestUtils, Deploy {
         pool.addCollateralToken(address(weth));
         pool.addCollateralToken(address(usdc));
 
-        pool.setCooldownPeriod(0);
+        pool.setFeeReceiver(feeReceiver);
+
+        debtShares.addRewardToken(address(xusd));
 
         _labels();
     }
