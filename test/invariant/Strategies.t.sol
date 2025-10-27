@@ -4,6 +4,8 @@ pragma solidity ^0.8.20;
 import "test/invariant/utils/Setup1.sol";
 import "test/invariant/StrategiesTestHandler.sol";
 
+import {StdInvariant} from "forge-std/StdInvariant.sol";
+
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 
 contract StrategiesTest is Test {
@@ -27,10 +29,18 @@ contract StrategiesTest is Test {
         targetContract(address(handler));
         targetSender(address(this));
         console.log("Block number", block.number, "Timestamp", block.timestamp);
+
+        console.log("AAPL price", s.historicalOracle().getPrice(address(s.aapl())));
+        console.log("MSFT price", s.historicalOracle().getPrice(address(s.msft())));
+        console.log("WETH price", s.historicalOracle().getPrice(address(s.weth())));
+        console.log("XAU price", s.historicalOracle().getPrice(address(s.gold())));
+        console.log("WBTC price", s.historicalOracle().getPrice(address(s.wbtc())));
+        console.log("USDC price", s.historicalOracle().getPrice(address(s.usdc())));
+        console.log("XUSD price", s.historicalOracle().getPrice(address(s.xusd())));
     }
 
     /// forge-config: default.invariant.runs = 1
-    /// forge-config: default.invariant.depth = 400
+    /// forge-config: default.invariant.depth = 2000
     /// forge-config: default.invariant.fail_on_revert = false
     function invariant_strategies() public {
         console.log("--------------------------------");
@@ -53,6 +63,13 @@ contract StrategiesTest is Test {
         }
 
         console.log("Block number", block.number, "Timestamp", block.timestamp);
+        console.log("AAPL price", s.historicalOracle().getPrice(address(s.aapl())));
+        console.log("MSFT price", s.historicalOracle().getPrice(address(s.msft())));
+        console.log("WETH price", s.historicalOracle().getPrice(address(s.weth())));
+        console.log("XAU price", s.historicalOracle().getPrice(address(s.gold())));
+        console.log("WBTC price", s.historicalOracle().getPrice(address(s.wbtc())));
+        console.log("USDC price", s.historicalOracle().getPrice(address(s.usdc())));
+        console.log("XUSD price", s.historicalOracle().getPrice(address(s.xusd())));
     }
 
     function logStrategyData() public view {

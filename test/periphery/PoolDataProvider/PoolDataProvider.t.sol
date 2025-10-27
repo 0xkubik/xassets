@@ -14,7 +14,7 @@ contract PoolDataProviderTest is PoolDataProviderSetup {
         pool.supply(address(usdc), amountSuppliedUSDC);
     }
 
-    function test_maxWithdraw_allowAllAmount() public view {
+    function test_maxWithdraw_allowAllAmount() public {
         (uint256 tokenAmount, uint256 dollarAmount) =
             poolDataProvider.maxWithdraw(address(this), address(usdc));
 
@@ -33,7 +33,7 @@ contract PoolDataProviderTest is PoolDataProviderSetup {
         assertEq(dollarAmount, 0);
     }
 
-    function test_maxBorrow() public view {
+    function test_maxBorrow() public {
         assertEq(amountSuppliedUSDC, 300 * 1e6, "amountSuppliedUSDC != 300");
 
         uint256 maxBorrow = poolDataProvider.maxXUSDBorrow(address(this));
@@ -65,7 +65,7 @@ contract PoolDataProviderTest is PoolDataProviderSetup {
         assertEq(maxBorrow, 0);
     }
 
-    function test_healthFactor_noBorrow() public view {
+    function test_healthFactor_noBorrow() public {
         uint256 healthFactor = poolDataProvider.getHealthFactor(address(this));
         assertEq(healthFactor, type(uint256).max);
     }
@@ -79,7 +79,7 @@ contract PoolDataProviderTest is PoolDataProviderSetup {
         assertEq(healthFactor, pool.getMinHealthFactorForBorrow());
     }
 
-    function test_getAggregatedPoolData_emptyState() public view {
+    function test_getAggregatedPoolData_emptyState() public {
         poolDataProvider.getAggregatedPoolData(address(1));
     }
 

@@ -102,6 +102,8 @@ contract Setup1 is TestUtils, Deploy {
         historicalOracle.setAssetAddresses("weth", address(weth));
         historicalOracle.setAssetAddresses("xau", address(gold));
 
+        historicalOracle.updateCurrentPrices();
+
         pool.addCollateralToken(address(wbtc));
         pool.addCollateralToken(address(weth));
         pool.addCollateralToken(address(usdc));

@@ -24,23 +24,21 @@ contract StrategiesTestHandler is Test {
 
     constructor(Setup1 _setup1) {
         s = _setup1;
-        _setup1.setUp();
-
         address liquidator = s.liquidator();
 
-        vm.deal(liquidator, 1000 ether);
-        vm.startPrank(liquidator);
-        uint256 liquidatorXUSDBalance = 100_000_000 ether;
-        s.usdc().mint(liquidator, liquidatorXUSDBalance);
-        s.usdc().approve(address(s.pool()), type(uint256).max);
-        s.pool().supplyAndBorrow(
-            address(s.usdc()),
-            liquidatorXUSDBalance,
-            liquidatorXUSDBalance / s.pool().getCurrentCollateralRatio() * 10,
-            type(uint256).max,
-            liquidator
-        );
-        vm.stopPrank();
+        // vm.deal(liquidator, 1000 ether);
+        // vm.startPrank(liquidator);
+        // uint256 liquidatorXUSDBalance = 100_000_000 ether;
+        // s.usdc().mint(liquidator, liquidatorXUSDBalance);
+        // s.usdc().approve(address(s.pool()), type(uint256).max);
+        // s.pool().supplyAndBorrow(
+        //     address(s.usdc()),
+        //     liquidatorXUSDBalance,
+        //     liquidatorXUSDBalance / s.pool().getCurrentCollateralRatio() * 10,
+        //     type(uint256).max,
+        //     liquidator
+        // );
+        // vm.stopPrank();
     }
 
     function getStrategyData() public view returns (StrategyData memory) {
@@ -49,54 +47,35 @@ contract StrategiesTestHandler is Test {
 
     /* ======== ACTION DISPATCHER (NEW) ======== */
 
-    /// @notice The fuzzer will only call this function.
-    function executeAction(
-        uint8 userIndex,
-        uint8 tokenIndex,
-        uint256 amount,
-        uint256 actionSelector, // its important for type to be as big as possible
-        uint8 synthInIndex,
-        uint8 synthOutIndex,
-        uint256 timeToSkip
-    ) public {
-        uint256 action = actionSelector % 6;
-        if (action == 0) {
-            supply(userIndex, tokenIndex, amount);
-        } else if (action == 1) {
-            withdraw(userIndex, tokenIndex, amount);
-        } else if (action == 2) {
-            borrow(userIndex, amount);
-        } else if (action == 3) {
-            repay(userIndex, amount);
-        } else if (action == 4) {
-            skipTime(timeToSkip);
-        } else if (action == 5) {
-            swap(userIndex, synthInIndex, synthOutIndex, amount);
-        }
-    }
+    // /// @notice The fuzzer will only call this function.
+    // function executeAction(
+    //     uint8 userIndex,
+    //     uint8 tokenIndex,
+    //     uint256 amount,
+    //     uint256 actionSelector, // its important for type to be as big as possible
+    //     uint8 synthInIndex,
+    //     uint8 synthOutIndex,
+    //     uint256 timeToSkip
+    // ) public {
+    //     uint256 action = actionSelector % 6;
+    //     if (action == 0) {
+    //         supply(userIndex, tokenIndex, amount);
+    //     } else if (action == 1) {
+    //         withdraw(userIndex, tokenIndex, amount);
+    //     } else if (action == 2) {
+    //         borrow(userIndex, amount);
+    //     } else if (action == 3) {
+    //         repay(userIndex, amount);
+    //     } else if (action == 4) {
+    //         skipTime(timeToSkip);
+    //     } else if (action == 5) {
+    //         swap(userIndex, synthInIndex, synthOutIndex, amount);
+    //     }
+    // }
 
     /* ======== ACTIONS (now internal) ======== */
 
-    function supply(uint8 ui, uint8 ti, uint256 supplyAmount) internal setUpUser(ui) {
-        address user = s.getUser(ui);
-        address token = s.getToken(ti);
-
-        supplyAmount = s.boundUserAmount(ui, supplyAmount);
-
-        if (ERC20Token(token).balanceOf(user) < supplyAmount) {
-            supplyAmount = _bound(supplyAmount, 1 ether, ERC20Token(token).balanceOf(user) / 10);
-        }
-
-        uint256 hf = s.pool().getHealthFactor(user);
-
-        if (hf > 5 * s.pool().WAD()) return;
-
-        vm.startPrank(user);
-        s.pool().supply(token, supplyAmount);
-        strategyData.counters.supplyCounter++;
-    }
-
-    function withdraw(uint8 ui, uint8 ti, uint256 withdrawAmount) internal setUpUser(ui) {
+    function withdraw(uint8 ui, uint8 ti, uint256 withdrawAmount) public setUpUser(ui) {
         address user = s.getUser(ui);
         address token = s.getToken(ti);
 
@@ -105,15 +84,16 @@ contract StrategiesTestHandler is Test {
         withdrawAmount = s.boundUserAmount(ui, withdrawAmount);
 
         (uint256 maxWithdraw,) = s.poolDataProvider().maxWithdraw(user, token);
+        withdrawAmount = _bound(withdrawAmount, 0, maxWithdraw);
 
-        withdrawAmount = _bound(withdrawAmount, 1 ether, maxWithdraw);
+        if (withdrawAmount == 0) return;
 
         vm.startPrank(user);
         s.pool().withdraw(token, withdrawAmount, user);
         strategyData.counters.withdrawCounter++;
     }
 
-    function borrow(uint8 ui, uint256 borrowAmount) internal setUpUser(ui) {
+    function borrow(uint8 ui, uint256 borrowAmount) public setUpUser(ui) {
         address user = s.getUser(ui);
 
         if (!s.pool().isPositionExist(user)) return;
@@ -121,8 +101,7 @@ contract StrategiesTestHandler is Test {
         borrowAmount = s.boundUserAmount(ui, borrowAmount);
 
         uint256 maxBorrow = s.poolDataProvider().maxXUSDBorrow(user);
-
-        borrowAmount = borrowAmount > maxBorrow ? maxBorrow / 100 * 95 : borrowAmount;
+        borrowAmount = _bound(borrowAmount, 0, maxBorrow);
 
         if (borrowAmount == 0) return;
 
@@ -131,27 +110,50 @@ contract StrategiesTestHandler is Test {
         strategyData.counters.borrowCounter++;
     }
 
-    function repay(uint8 ui, uint256 repayAmount) internal setUpUser(ui) {
+    function supply(uint8 ui, uint8 ti, uint256 supplyAmount) public setUpUser(ui) {
+        address user = s.getUser(ui);
+        address token = s.getToken(ti);
+
+        supplyAmount = s.boundUserAmount(ui, supplyAmount);
+
+        uint256 balance = ERC20Token(token).balanceOf(user);
+        supplyAmount = _bound(supplyAmount, 0, balance);
+
+        if (s.pool().getHealthFactor(user) > 4 * s.pool().WAD()) return;
+
+        if (supplyAmount == 0) return;
+
+        vm.startPrank(user);
+        s.pool().supply(token, supplyAmount);
+        strategyData.counters.supplyCounter++;
+    }
+
+    function repay(uint8 ui, uint256 repayAmount) public setUpUser(ui) {
         address user = s.getUser(ui);
         if (!s.pool().isPositionExist(user)) return;
 
         repayAmount = s.boundUserAmount(ui, repayAmount);
 
+        uint256 balance = s.xusd().balanceOf(user);
+        repayAmount = _bound(repayAmount, 0, balance);
+
         uint256 maxRepay = s.poolDataProvider().totalXUSDDebt(user);
+        repayAmount = _bound(repayAmount, 0, maxRepay);
 
-        repayAmount = _bound(repayAmount, 1 ether, maxRepay);
-
-        if (s.xusd().balanceOf(user) < repayAmount) return;
+        if (repayAmount == 0) return;
 
         vm.startPrank(user);
         s.pool().repay(repayAmount, type(uint256).max);
         strategyData.counters.repayCounter++;
     }
 
-    function skipTime(uint256 timeToSkip) internal {
-        timeToSkip = _bound(timeToSkip, 10 hours, 10 days);
+    function skipTime(uint256 timeToSkip) public {
+        timeToSkip = _bound(timeToSkip, 1 days, 3 days);
+        if (block.timestamp + timeToSkip > 1761053957) return;
         skip(timeToSkip);
         strategyData.counters.skipTimeCounter++;
+        s.historicalOracle().updateCurrentPrices();
+
         (address[] memory tokens, uint256[] memory shares) =
             s.poolDataProvider().findLiquidationOpportunity(s.getUsers());
 
@@ -168,7 +170,7 @@ contract StrategiesTestHandler is Test {
     }
 
     function swap(uint8 ui, uint8 synthInIndex, uint8 synthOutIndex, uint256 amount)
-        internal
+        public
         setUpUser(ui)
     {
         address user = s.getUser(ui);
@@ -184,10 +186,8 @@ contract StrategiesTestHandler is Test {
             synthOut = s.getSynth(_synthOutIndex);
         }
 
-        if (ERC20Token(synthIn).balanceOf(user) < amount) {
-            amount = ERC20Token(synthIn).balanceOf(user);
-        }
-
+        uint256 balance = ERC20Token(synthIn).balanceOf(user);
+        amount = _bound(amount, 0, balance);
         if (amount == 0) return;
 
         vm.startPrank(user);

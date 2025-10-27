@@ -6,9 +6,10 @@ import {IOracleAdapter} from "src/interface/IOracleAdapter.sol";
 import {console} from "forge-std/console.sol";
 
 contract HistoricalOracle {
-    string[8] public ASSET_SYMBOLS = ["wbtc", "aapl", "msft", "nflx", "weth", "xau", "nvda", "amzn"];
+    // string[8] public ASSET_SYMBOLS = ["wbtc", "aapl", "msft", "nflx", "weth", "xau", "nvda", "amzn"];
+    string[5] public ASSET_SYMBOLS = ["wbtc", "aapl", "msft", "weth", "xau"];
 
-    function getAssetSymbols() external view returns (string[8] memory) {
+    function getAssetSymbols() external view returns (string[5] memory) {
         return ASSET_SYMBOLS;
     }
 
@@ -20,7 +21,8 @@ contract HistoricalOracle {
     address xusd;
     address usdc;
 
-    mapping(string => PricePoint[]) public prices;
+    mapping(string => PricePoint[]) public pricesHistory;
+    mapping(string => PricePoint) public currentPrices;
     mapping(string => bool) public pricesLoaded;
     mapping(string => uint256) public priceIndex; // To keep track of the current position for each asset
 
@@ -33,11 +35,6 @@ contract HistoricalOracle {
         return true;
     }
 
-    constructor() {
-        // The constructor is now empty.
-        // We will load price data on-demand to avoid running out of gas.
-    }
-
     function setAssetAddresses(string memory symbol, address assetAddress) external {
         assetSymbols[assetAddress] = symbol;
     }
@@ -47,28 +44,43 @@ contract HistoricalOracle {
         usdc = _usdc;
     }
 
-    function getPrice(address token) external view returns (uint256) {
-        (uint256 price,) = getPriceWithTimestamp(token);
-        return price;
+    function getPrice(address token) external view returns (uint256 price) {
+        (price,) = getPriceWithTimestamp(token);
     }
 
     function precision() external pure returns (uint256) {
         return 1e8;
     }
 
+    uint256 public constant PRICE_FRESHNESS = 7 days;
+
+    error PriceStale(uint256 blockTimestamp, uint256 timestamp, uint256 diff);
+
     function getPriceWithTimestamp(address token)
         public
         view
         returns (uint256 price, uint256 timestamp)
     {
-        (price, timestamp) = getPriceAt(token, block.timestamp);
+        if (token == xusd || token == usdc) return (1e8, block.timestamp);
+
+        string memory symbol = assetSymbols[token];
+        price = currentPrices[symbol].price;
+        timestamp = currentPrices[symbol].timestamp;
+
+        if (block.timestamp - timestamp > PRICE_FRESHNESS) {
+            revert PriceStale(block.timestamp, timestamp, block.timestamp - timestamp);
+        }
+    }
+
+    function updateCurrentPrices() public {
+        for (uint256 i = 0; i < ASSET_SYMBOLS.length; i++) {
+            string memory symbol = ASSET_SYMBOLS[i];
+            (uint256 price, uint256 timestamp) = getPriceAt(symbol, block.timestamp);
+            currentPrices[symbol] = PricePoint(price, timestamp);
+        }
     }
 
     function primeCacheForSymbol(string memory symbol) public {
-        if (pricesLoaded[symbol]) {
-            return;
-        }
-
         string[] memory cmd = new string[](3);
         cmd[0] = "jq";
         // This query selects the array and then re-maps it to ensure field order is always {timestamp, price}
@@ -83,23 +95,22 @@ contract HistoricalOracle {
         PricePoint[] memory assetPrices = abi.decode(pricePointsRaw, (PricePoint[]));
 
         for (uint256 j = 0; j < assetPrices.length; j++) {
-            prices[symbol].push(assetPrices[j]);
+            pricesHistory[symbol].push(assetPrices[j]);
         }
 
         pricesLoaded[symbol] = true;
     }
 
     /// @notice Finds the most recent price for a token at or before a given timestamp by fetching it from the JSON file.
-    function getPriceAt(address token, uint256 timestamp) public view returns (uint256, uint256) {
-        string memory symbol = assetSymbols[token];
-        if (token == xusd || token == usdc) {
-            return (1e8, block.timestamp);
-        }
+    function getPriceAt(string memory symbol, uint256 timestamp)
+        private
+        returns (uint256, uint256)
+    {
         require(bytes(symbol).length > 0, "Symbol not found for token");
 
         require(pricesLoaded[symbol], "Prices not loaded for symbol");
 
-        PricePoint[] storage assetPrices = prices[symbol];
+        PricePoint[] storage assetPrices = pricesHistory[symbol];
         require(assetPrices.length > 0, "No historical data for token");
 
         // We can optimize this by starting search from the last known index
@@ -109,14 +120,11 @@ contract HistoricalOracle {
         if (assetPrices[currentIndex].timestamp <= timestamp) {
             for (uint256 i = currentIndex; i < assetPrices.length; i++) {
                 if (assetPrices[i].timestamp > timestamp) {
-                    // This is a view function, so we cannot update the index.
-                    // priceIndex[symbol] = i - 1;
+                    priceIndex[symbol] = i - 1;
                     return (assetPrices[i - 1].price, assetPrices[i - 1].timestamp);
                 }
             }
-            // If we've reached the end, it's the last known price
-            // This is a view function, so we cannot update the index.
-            // priceIndex[symbol] = assetPrices.length - 1;
+            priceIndex[symbol] = assetPrices.length - 1;
             return (
                 assetPrices[assetPrices.length - 1].price,
                 assetPrices[assetPrices.length - 1].timestamp
@@ -127,8 +135,7 @@ contract HistoricalOracle {
             for (uint256 i = 0; i < assetPrices.length; i++) {
                 if (assetPrices[i].timestamp > timestamp) {
                     uint256 previousIndex = i > 0 ? i - 1 : 0;
-                    // This is a view function, so we cannot update the index.
-                    // priceIndex[symbol] = previousIndex;
+                    priceIndex[symbol] = previousIndex;
                     return (assetPrices[previousIndex].price, assetPrices[previousIndex].timestamp);
                 }
             }

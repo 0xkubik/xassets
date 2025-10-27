@@ -4,7 +4,7 @@ pragma solidity ^0.8.20;
 import "./_SynthDataProvider.Setup.sol";
 
 contract SynthDataProviderTest is SynthDataProviderSetup {
-    function test_synthData() public view {
+    function test_synthData() public {
         ISynthDataProvider.SynthData[] memory data = synthDataProvider.synthsData(address(this));
 
         assertEq(data.length, 3);
