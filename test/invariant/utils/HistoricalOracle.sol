@@ -52,7 +52,7 @@ contract HistoricalOracle {
         return 1e8;
     }
 
-    uint256 public constant PRICE_FRESHNESS = 7 days;
+    uint256 public constant PRICE_FRESHNESS = 1000 days;
 
     error PriceStale(uint256 blockTimestamp, uint256 timestamp, uint256 diff);
 

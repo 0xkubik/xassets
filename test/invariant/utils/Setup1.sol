@@ -121,12 +121,6 @@ contract Setup1 is TestUtils, Deploy {
         }
     }
 
-    function boundUserAmount(uint256 index, uint256 amount) public pure returns (uint256) {
-        return amount;
-        // if (index == type(uint256).max) index--;
-        // return _bound(amount, uint256(10 ether) * (index + 1), uint256(100 ether) * (index + 1));
-    }
-
     function getToken(uint256 index) public view returns (address) {
         index = uint256(_bound(index, 0, 2));
 

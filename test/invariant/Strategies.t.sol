@@ -54,9 +54,9 @@ contract StrategiesTest is Test {
     }
 
     /// forge-config: default.invariant.runs = 1
-    /// forge-config: default.invariant.depth = 500
+    /// forge-config: default.invariant.depth = 2000
     /// forge-config: default.invariant.fail_on_revert = false
-    function invariant_strategies() public {
+    function invariant_strategies() public view {
         console.log("--------------------------------");
         logStrategyData();
         console.log("--------------------------------");

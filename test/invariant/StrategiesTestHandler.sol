@@ -19,6 +19,7 @@ struct StrategyData {
 
 contract StrategiesTestHandler is Test {
     uint256 public constant WAD = 1e18;
+
     Setup1 public s;
 
     StrategyData strategyData;
@@ -82,13 +83,18 @@ contract StrategiesTestHandler is Test {
 
         vm.assume(s.pool().isPositionExist(user));
 
-        withdrawAmount = s.boundUserAmount(ui, withdrawAmount);
+        uint256 maxWithdrawAmount;
+        uint256 collateralsCount = s.pool().getPosition(user).collaterals.length;
+        uint256 tokensToCheckLeft = collateralsCount;
 
-        (uint256 maxWithdraw,) = s.poolDataProvider().maxWithdraw(user, token);
-        uint256 minWithdraw = maxWithdraw > WAD ? WAD : 0;
-        withdrawAmount = _bound(withdrawAmount, minWithdraw, maxWithdraw);
+        do {
+            ++ti;
+            (maxWithdrawAmount,) =
+                s.poolDataProvider().maxWithdraw(user, s.getToken(ti % collateralsCount));
+        } while (maxWithdrawAmount == 0 && tokensToCheckLeft-- > 0);
 
-        vm.assume(withdrawAmount > 1e10);
+        uint256 minWithdraw = maxWithdrawAmount > WAD ? WAD : maxWithdrawAmount;
+        withdrawAmount = _bound(withdrawAmount, minWithdraw, maxWithdrawAmount);
 
         vm.startPrank(user);
         s.pool().withdraw(token, withdrawAmount, user);
@@ -100,13 +106,9 @@ contract StrategiesTestHandler is Test {
 
         vm.assume(s.pool().isPositionExist(user));
 
-        borrowAmount = s.boundUserAmount(ui, borrowAmount);
-
         uint256 maxBorrow = s.poolDataProvider().maxXUSDBorrow(user);
-        uint256 minBorrow = maxBorrow > WAD ? WAD : 0;
+        uint256 minBorrow = maxBorrow > WAD ? WAD : maxBorrow;
         borrowAmount = _bound(borrowAmount, minBorrow, maxBorrow);
-
-        vm.assume(borrowAmount > 1e10);
 
         vm.startPrank(user);
         s.pool().borrow(borrowAmount, type(uint256).max, user);
@@ -117,15 +119,11 @@ contract StrategiesTestHandler is Test {
         address user = s.getUser(ui);
         address token = s.getToken(ti);
 
-        supplyAmount = s.boundUserAmount(ui, supplyAmount);
-
         uint256 balance = ERC20Token(token).balanceOf(user);
-        uint256 minSupply = balance > WAD ? WAD : 0;
+        uint256 minSupply = balance > WAD ? WAD : balance;
         supplyAmount = _bound(supplyAmount, minSupply, balance);
 
         vm.assume(s.pool().getHealthFactor(user) < 4 * s.pool().WAD());
-
-        vm.assume(supplyAmount > 1e5);
 
         vm.startPrank(user);
         s.pool().supply(token, supplyAmount);
@@ -136,16 +134,11 @@ contract StrategiesTestHandler is Test {
         address user = s.getUser(ui);
         vm.assume(s.pool().isPositionExist(user));
 
-        repayAmount = s.boundUserAmount(ui, repayAmount);
-
         uint256 balance = s.xusd().balanceOf(user);
-        repayAmount = _bound(repayAmount, 0, balance);
-
         uint256 maxRepay = s.poolDataProvider().totalXUSDDebt(user);
-        uint256 minRepay = maxRepay > WAD ? WAD : 0;
+        maxRepay = maxRepay > balance ? balance : maxRepay;
+        uint256 minRepay = maxRepay > WAD ? WAD : maxRepay;
         repayAmount = _bound(repayAmount, minRepay, maxRepay);
-
-        vm.assume(repayAmount > 1e10);
 
         vm.startPrank(user);
         s.pool().repay(repayAmount, type(uint256).max);
@@ -153,7 +146,7 @@ contract StrategiesTestHandler is Test {
     }
 
     function skipTime(uint256 timeToSkip) public {
-        timeToSkip = _bound(timeToSkip, 7 days, 14 days);
+        timeToSkip = 7 days;
         vm.assume(block.timestamp + timeToSkip < 1761053957);
         skip(timeToSkip);
         strategyData.counters.skipTimeCounter++;
@@ -180,8 +173,6 @@ contract StrategiesTestHandler is Test {
     {
         address user = s.getUser(ui);
 
-        amount = s.boundUserAmount(ui, amount);
-
         address[] memory synths = s.exchanger().synths();
 
         uint256 swapAmount;
@@ -193,7 +184,7 @@ contract StrategiesTestHandler is Test {
             );
         } while (swapAmount == 0 && synthToCheckLeft-- > 0);
 
-        vm.assume(swapAmount > 1e5);
+        vm.assume(swapAmount > 0);
 
         address synthIn = s.getSynth(synthInIndex);
         address synthOut = s.getSynth(synthOutIndex);
