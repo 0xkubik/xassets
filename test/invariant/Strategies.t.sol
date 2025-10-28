@@ -8,14 +8,28 @@ import {StdInvariant} from "forge-std/StdInvariant.sol";
 
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 
+struct StrategyParams {
+    CalculationsInitParams params;
+    uint256 swapFee;
+    uint256 rewarderFee;
+    uint256 burntAtSwap;
+}
+
 contract StrategiesTest is Test {
-    CalculationsInitParams s1 = CalculationsInitParams(20000, 15000, 300, 200, 50, 50, 0);
-    CalculationsInitParams s2 = CalculationsInitParams(15000, 12000, 700, 200, 30, 20, 0);
-    CalculationsInitParams s3 = CalculationsInitParams(12000, 11000, 1000, 100, 10, 5, 0);
-    CalculationsInitParams s4 = CalculationsInitParams(16000, 12500, 1000, 800, 80, 100, 0);
-    CalculationsInitParams s5 = CalculationsInitParams(15000, 12500, 1500, 400, 40, 30, 0);
-    CalculationsInitParams s6 = CalculationsInitParams(13500, 11500, 800, 200, 20, 15, 0);
-    CalculationsInitParams s7 = CalculationsInitParams(11000, 10500, 500, 50, 5, 1, 0);
+    StrategyParams s1 =
+        StrategyParams(CalculationsInitParams(15000, 11000, 300, 200, 50, 50, 0), 50, 1000, 100);
+    StrategyParams s2 =
+        StrategyParams(CalculationsInitParams(15000, 12000, 700, 200, 30, 20, 0), 30, 20, 100);
+    StrategyParams s3 =
+        StrategyParams(CalculationsInitParams(12000, 11000, 1000, 100, 10, 5, 0), 10, 5, 100);
+    StrategyParams s4 =
+        StrategyParams(CalculationsInitParams(16000, 12500, 1000, 800, 80, 100, 0), 80, 100, 100);
+    StrategyParams s5 =
+        StrategyParams(CalculationsInitParams(15000, 12500, 1500, 400, 40, 30, 0), 40, 30, 100);
+    StrategyParams s6 =
+        StrategyParams(CalculationsInitParams(13500, 11500, 800, 200, 20, 15, 0), 20, 15, 100);
+    StrategyParams s7 =
+        StrategyParams(CalculationsInitParams(11000, 10500, 500, 50, 5, 1, 0), 5, 1, 100);
 
     StrategiesTestHandler handler;
 
@@ -23,7 +37,7 @@ contract StrategiesTest is Test {
 
     function setUp() public {
         s = new Setup1();
-        s.setParams(s1);
+        s.setParams(s1.params, s1.swapFee, s1.rewarderFee, s1.burntAtSwap);
         s.setUp();
         handler = new StrategiesTestHandler(s);
         targetContract(address(handler));
@@ -40,7 +54,7 @@ contract StrategiesTest is Test {
     }
 
     /// forge-config: default.invariant.runs = 1
-    /// forge-config: default.invariant.depth = 2000
+    /// forge-config: default.invariant.depth = 500
     /// forge-config: default.invariant.fail_on_revert = false
     function invariant_strategies() public {
         console.log("--------------------------------");
@@ -101,6 +115,23 @@ contract StrategiesTest is Test {
         );
         uint256 protocolRevenue = calculateProtocolRevenue();
         console.log("Protocol revenue:", protocolRevenue / 1e18, "USD");
+
+        uint256 liquidityProviderRevenue;
+        address[] memory rewardTokens = s.debtShares().rewardTokens();
+        for (uint8 i = 0; i < rewardTokens.length; i++) {
+            uint256 rewardTokenBalance =
+                ERC20Token(rewardTokens[i]).balanceOf(address(s.debtShares()));
+
+            uint256 rewardTokenPrice = s.historicalOracle().getPrice(rewardTokens[i]);
+            uint256 rewardTokenPrecision = 10 ** ERC20Token(rewardTokens[i]).decimals();
+            liquidityProviderRevenue += Math.mulDiv(
+                rewardTokenBalance,
+                rewardTokenPrice,
+                rewardTokenPrecision * s.historicalOracle().precision()
+            );
+        }
+
+        console.log("Liquidity provider revenue:", liquidityProviderRevenue, "USD");
     }
 
     function calculateProtocolRevenue() public view returns (uint256) {

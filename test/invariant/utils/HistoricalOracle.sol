@@ -29,7 +29,7 @@ contract HistoricalOracle {
     mapping(address => string) public assetSymbols;
 
     Vm constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
-    string private constant PRICES_FILE = "test/invariant/oracle-data/prices.json";
+    string private constant PRICES_FILE = "test/invariant/oracle-data/prices_5y.json";
 
     function supportsInterface(bytes4) external pure returns (bool) {
         return true;

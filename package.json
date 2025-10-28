@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "process-oracle-data": "ts-node test/invariant/oracle-data/processor.ts",
+    "process-oracle-data": "npx ts-node test/invariant/oracle-data/csv/_parser.ts",
     "prettier": "npx prettier . !docs/**/* !out/**/* !lib/**/* !deployments/**/* !broadcast/**/* --write",
     "prepare": "husky",
     "coverage": "forge coverage --nmco \"test/*|utils/*|script/*\"",

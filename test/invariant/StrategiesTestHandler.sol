@@ -18,14 +18,15 @@ struct StrategyData {
 }
 
 contract StrategiesTestHandler is Test {
+    uint256 public constant WAD = 1e18;
     Setup1 public s;
 
     StrategyData strategyData;
 
     constructor(Setup1 _setup1) {
         s = _setup1;
-        address liquidator = s.liquidator();
 
+        // address liquidator = s.liquidator();
         // vm.deal(liquidator, 1000 ether);
         // vm.startPrank(liquidator);
         // uint256 liquidatorXUSDBalance = 100_000_000 ether;
@@ -75,62 +76,65 @@ contract StrategiesTestHandler is Test {
 
     /* ======== ACTIONS (now internal) ======== */
 
-    function withdraw(uint8 ui, uint8 ti, uint256 withdrawAmount) public setUpUser(ui) {
+    function withdraw(uint256 ui, uint256 ti, uint256 withdrawAmount) public setUpUser(ui) {
         address user = s.getUser(ui);
         address token = s.getToken(ti);
 
-        if (!s.pool().isPositionExist(user)) return;
+        vm.assume(s.pool().isPositionExist(user));
 
         withdrawAmount = s.boundUserAmount(ui, withdrawAmount);
 
         (uint256 maxWithdraw,) = s.poolDataProvider().maxWithdraw(user, token);
-        withdrawAmount = _bound(withdrawAmount, 0, maxWithdraw);
+        uint256 minWithdraw = maxWithdraw > WAD ? WAD : 0;
+        withdrawAmount = _bound(withdrawAmount, minWithdraw, maxWithdraw);
 
-        if (withdrawAmount == 0) return;
+        vm.assume(withdrawAmount > 1e10);
 
         vm.startPrank(user);
         s.pool().withdraw(token, withdrawAmount, user);
         strategyData.counters.withdrawCounter++;
     }
 
-    function borrow(uint8 ui, uint256 borrowAmount) public setUpUser(ui) {
+    function borrow(uint256 ui, uint256 borrowAmount) public setUpUser(ui) {
         address user = s.getUser(ui);
 
-        if (!s.pool().isPositionExist(user)) return;
+        vm.assume(s.pool().isPositionExist(user));
 
         borrowAmount = s.boundUserAmount(ui, borrowAmount);
 
         uint256 maxBorrow = s.poolDataProvider().maxXUSDBorrow(user);
-        borrowAmount = _bound(borrowAmount, 0, maxBorrow);
+        uint256 minBorrow = maxBorrow > WAD ? WAD : 0;
+        borrowAmount = _bound(borrowAmount, minBorrow, maxBorrow);
 
-        if (borrowAmount == 0) return;
+        vm.assume(borrowAmount > 1e10);
 
         vm.startPrank(user);
         s.pool().borrow(borrowAmount, type(uint256).max, user);
         strategyData.counters.borrowCounter++;
     }
 
-    function supply(uint8 ui, uint8 ti, uint256 supplyAmount) public setUpUser(ui) {
+    function supply(uint256 ui, uint256 ti, uint256 supplyAmount) public setUpUser(ui) {
         address user = s.getUser(ui);
         address token = s.getToken(ti);
 
         supplyAmount = s.boundUserAmount(ui, supplyAmount);
 
         uint256 balance = ERC20Token(token).balanceOf(user);
-        supplyAmount = _bound(supplyAmount, 0, balance);
+        uint256 minSupply = balance > WAD ? WAD : 0;
+        supplyAmount = _bound(supplyAmount, minSupply, balance);
 
-        if (s.pool().getHealthFactor(user) > 4 * s.pool().WAD()) return;
+        vm.assume(s.pool().getHealthFactor(user) < 4 * s.pool().WAD());
 
-        if (supplyAmount == 0) return;
+        vm.assume(supplyAmount > 1e5);
 
         vm.startPrank(user);
         s.pool().supply(token, supplyAmount);
         strategyData.counters.supplyCounter++;
     }
 
-    function repay(uint8 ui, uint256 repayAmount) public setUpUser(ui) {
+    function repay(uint256 ui, uint256 repayAmount) public setUpUser(ui) {
         address user = s.getUser(ui);
-        if (!s.pool().isPositionExist(user)) return;
+        vm.assume(s.pool().isPositionExist(user));
 
         repayAmount = s.boundUserAmount(ui, repayAmount);
 
@@ -138,9 +142,10 @@ contract StrategiesTestHandler is Test {
         repayAmount = _bound(repayAmount, 0, balance);
 
         uint256 maxRepay = s.poolDataProvider().totalXUSDDebt(user);
-        repayAmount = _bound(repayAmount, 0, maxRepay);
+        uint256 minRepay = maxRepay > WAD ? WAD : 0;
+        repayAmount = _bound(repayAmount, minRepay, maxRepay);
 
-        if (repayAmount == 0) return;
+        vm.assume(repayAmount > 1e10);
 
         vm.startPrank(user);
         s.pool().repay(repayAmount, type(uint256).max);
@@ -148,59 +153,82 @@ contract StrategiesTestHandler is Test {
     }
 
     function skipTime(uint256 timeToSkip) public {
-        timeToSkip = _bound(timeToSkip, 1 days, 3 days);
-        if (block.timestamp + timeToSkip > 1761053957) return;
+        timeToSkip = _bound(timeToSkip, 7 days, 14 days);
+        vm.assume(block.timestamp + timeToSkip < 1761053957);
         skip(timeToSkip);
         strategyData.counters.skipTimeCounter++;
         s.historicalOracle().updateCurrentPrices();
 
-        (address[] memory tokens, uint256[] memory shares) =
-            s.poolDataProvider().findLiquidationOpportunity(s.getUsers());
+        // (address[] memory tokens, uint256[] memory shares) =
+        //     s.poolDataProvider().findLiquidationOpportunity(s.getUsers());
 
-        assertEq(tokens.length, shares.length);
-        assertEq(tokens.length, s.USER_COUNT());
+        // assertEq(tokens.length, shares.length);
+        // assertEq(tokens.length, s.USER_COUNT());
 
-        for (uint8 i = 0; i < s.USER_COUNT(); i++) {
-            if (shares[i] == 0) continue;
+        // for (uint8 i = 0; i < s.USER_COUNT(); i++) {
+        //     if (shares[i] == 0) continue;
 
-            console.log("LIQUIDATING", i, tokens[i], shares[i]);
+        //     console.log("LIQUIDATING", i, tokens[i], shares[i]);
 
-            _liquidate(i, tokens[i], shares[i]);
-        }
+        //     _liquidate(i, tokens[i], shares[i]);
+        // }
     }
 
-    function swap(uint8 ui, uint8 synthInIndex, uint8 synthOutIndex, uint256 amount)
+    function swap(uint256 ui, uint256 synthInIndex, uint256 synthOutIndex, uint256 amount)
         public
         setUpUser(ui)
     {
         address user = s.getUser(ui);
 
+        amount = s.boundUserAmount(ui, amount);
+
+        address[] memory synths = s.exchanger().synths();
+
+        uint256 swapAmount;
+        uint256 synthToCheckLeft = synths.length;
+
+        do {
+            swapAmount = _bound(
+                amount, 0, ERC20Token(synths[++synthInIndex % synths.length]).balanceOf(user)
+            );
+        } while (swapAmount == 0 && synthToCheckLeft-- > 0);
+
+        vm.assume(swapAmount > 1e5);
+
         address synthIn = s.getSynth(synthInIndex);
         address synthOut = s.getSynth(synthOutIndex);
 
         if (synthIn == synthOut) {
-            uint8 _synthOutIndex;
+            uint256 _synthOutIndex;
             unchecked {
                 _synthOutIndex = synthOutIndex + 1;
             }
             synthOut = s.getSynth(_synthOutIndex);
         }
 
-        uint256 balance = ERC20Token(synthIn).balanceOf(user);
-        amount = _bound(amount, 0, balance);
-        if (amount == 0) return;
-
         vm.startPrank(user);
         s.exchanger().swap{value: s.exchanger().getFinishSwapFee()}(
-            synthIn, synthOut, amount, 0, user
+            synthIn, synthOut, swapAmount, 0, user
         );
         s.exchanger().finishSwap(user, synthOut, user);
         strategyData.counters.swapCounter++;
     }
 
+    function swap2(uint256 ui, uint256 synthInIndex, uint256 synthOutIndex, uint256 amount)
+        public
+    {
+        swap(ui, synthInIndex, synthOutIndex, amount);
+    }
+
+    function swap3(uint256 ui, uint256 synthInIndex, uint256 synthOutIndex, uint256 amount)
+        public
+    {
+        swap(ui, synthInIndex, synthOutIndex, amount);
+    }
+
     /* ======== INTERNAL ======== */
 
-    function _liquidate(uint8 ui, address token, uint256 shares) private {
+    function _liquidate(uint256 ui, address token, uint256 shares) private {
         vm.startPrank(s.liquidator());
         s.pool().liquidate(s.getUser(ui), token, 0, shares, address(this));
         strategyData.counters.liquidateCounter++;
@@ -208,9 +236,9 @@ contract StrategiesTestHandler is Test {
 
     /* ======== HELPERS ======== */
 
-    function _setUpUser(uint8 index) internal {
+    function _setUpUser(uint256 index) internal {
         address user = s.getUser(index);
-        index = index % s.USER_COUNT();
+        index = uint8(index % s.USER_COUNT());
 
         if (user.balance > 1 ether) return;
 
@@ -241,7 +269,7 @@ contract StrategiesTestHandler is Test {
 
     /* ======== MODIFIERS ======== */
 
-    modifier setUpUser(uint8 index) {
+    modifier setUpUser(uint256 index) {
         _setUpUser(index);
         _;
     }

@@ -27,18 +27,17 @@ abstract contract Rewarder is ERC20Upgradeable, ProviderKeeperUpgradeable, IDebt
     using SafeERC20 for IERC20;
     using ArrayLib for address[];
 
-    uint32 internal stageDistributionStarted;
-
     uint32 public constant DURATION = 12 hours;
 
-    address[] public rewardTokens;
+    uint32 stageDistributionStarted;
+    address[] _rewardTokens;
 
     mapping(address => RewardData) public rewardData;
 
     modifier updateRewards(address account) {
-        uint256 len = rewardTokens.length;
+        uint256 len = _rewardTokens.length;
         for (uint256 i = 0; i < len; i++) {
-            address rt = rewardTokens[i];
+            address rt = _rewardTokens[i];
             RewardData storage data = rewardData[rt];
             data.rewardPerTokenStored = rewardPerToken(rt);
             data.lastUpdateTime = lastTimeRewardApplicable(rt);
@@ -83,11 +82,11 @@ abstract contract Rewarder is ERC20Upgradeable, ProviderKeeperUpgradeable, IDebt
         updateRewards(account)
         returns (address[] memory, uint256[] memory)
     {
-        uint256 len = rewardTokens.length;
+        uint256 len = _rewardTokens.length;
         uint256[] memory amounts = new uint256[](len);
 
         for (uint256 i = 0; i < len; i++) {
-            address rt = rewardTokens[i];
+            address rt = _rewardTokens[i];
             uint256 reward = earned(rt, account);
             if (reward > 0 && IERC20(rt).balanceOf(address(this)) >= reward) {
                 amounts[i] = reward;
@@ -97,7 +96,7 @@ abstract contract Rewarder is ERC20Upgradeable, ProviderKeeperUpgradeable, IDebt
             }
         }
 
-        return (rewardTokens, amounts);
+        return (_rewardTokens, amounts);
     }
 
     function addReward(address rt, uint256 reward)
@@ -116,7 +115,7 @@ abstract contract Rewarder is ERC20Upgradeable, ProviderKeeperUpgradeable, IDebt
             duration = DURATION - (block.timestamp - stageDistributionStarted);
         }
 
-        uint256 i = rewardTokens.indexOf(rt);
+        uint256 i = _rewardTokens.indexOf(rt);
         require(i != INDEX_NOT_FOUND, "rewardTokenIndex not found");
 
         RewardData storage data = rewardData[rt];
@@ -135,10 +134,14 @@ abstract contract Rewarder is ERC20Upgradeable, ProviderKeeperUpgradeable, IDebt
     }
 
     function addRewardToken(address rt) public onlyOwner {
-        require(!rewardTokens.contain(rt), "Reward token already exists");
-        rewardTokens.push(rt);
+        require(!_rewardTokens.contain(rt), "Reward token already exists");
+        _rewardTokens.push(rt);
 
         emit NewRewardToken(rt);
+    }
+
+    function rewardTokens() public view returns (address[] memory) {
+        return _rewardTokens;
     }
 
     modifier onlyPlatformOrOwner() {

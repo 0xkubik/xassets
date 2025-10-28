@@ -20,15 +20,6 @@ import {Deploy, ERC1967Proxy} from "script/Deploy/Deploy.sol";
 import {WETH} from "test/mock/WETH.sol";
 import {ERC20Token, USDC} from "test/mock/ERC20Token.sol";
 
-address constant BTC_USD_CHAINLINK_ORACLE = 0x6ce185860a4963106506C203335A2910413708e9;
-address constant ETH_USD_CHAINLINK_ORACLE = 0x639Fe6ab55C921f74e7fac1ee960C0B6293ba612;
-address constant USDC_USD_CHAINLINK_ORACLE = 0x50834F3163758fcC1Df9973b6e91f0F0F0434aD3;
-
-address constant XAU_USD_CHAINLINK_ORACLE = 0x1F954Dc24a49708C26E0C1777f16750B5C6d5a2c;
-address constant AAPL_USD_CHAINLINK_ORACLE = 0x8d0CC5f38f9E802475f2CFf4F9fc7000C2E1557c;
-address constant TSLA_USD_CHAINLINK_ORACLE = 0x3609baAa0a9b1f0FE4d6CC01884585d0e191C3E3;
-address constant MSFT_USD_CHAINLINK_ORACLE = 0xDde33fb9F21739602806580bdd73BAd831DcA867;
-
 contract Setup1 is TestUtils, Deploy {
     Pool public pool;
     Provider public provider;
@@ -49,25 +40,28 @@ contract Setup1 is TestUtils, Deploy {
     Synth private _synthImplementation;
 
     CalculationsInitParams public params;
+    uint256 public swapFee = type(uint256).max;
+    uint256 public rewarderFee = type(uint256).max;
+    uint256 public burntAtSwap = type(uint256).max;
 
     /* ======== CONSTANTS ======== */
 
     address[] public users = getUsers();
     address public constant user0 = address(2 << 40);
-    uint8 public constant USER_COUNT = 100;
+    uint256 public constant USER_COUNT = 100;
     address public liquidator = address(0xFFFFFF);
     address public feeReceiver = address(0xAAAAAA);
 
     function _setUp() internal override {
         vm.roll(300000000);
-        vm.warp(1744130452);
+        vm.warp(1604379600);
 
         usdc = new USDC();
         weth = new WETH();
         wbtc = new ERC20Token("Wrapped BTC", "WBTC");
 
         provider = _deployProvider(address(this));
-        exchanger = _deployExchanger(address(provider), 50, 50, 100, 0);
+        exchanger = _deployExchanger(address(provider), swapFee, rewarderFee, burntAtSwap, 0);
         debtShares = _deployDebtShares(address(provider), "xAssets debt shares", "xDS");
         pool = _deployPool(address(provider), address(weth), address(debtShares), params);
         poolDataProvider = _deployPoolDataProvider(address(provider));
@@ -115,38 +109,47 @@ contract Setup1 is TestUtils, Deploy {
         _labels();
     }
 
-    function getUser(uint8 index) public pure returns (address) {
-        return address(uint160(user0) + index % USER_COUNT);
+    function getUser(uint256 index) public pure returns (address) {
+        return address(uint160(user0) + uint160(index % USER_COUNT));
     }
 
     function getUsers() public pure returns (address[] memory _users) {
         _users = new address[](USER_COUNT);
 
-        for (uint8 i = 0; i < USER_COUNT; i++) {
+        for (uint256 i = 0; i < USER_COUNT; i++) {
             _users[i] = getUser(i);
         }
     }
 
-    function boundUserAmount(uint8 index, uint256 amount) public pure returns (uint256) {
-        if (index == type(uint8).max) index--;
-        return _bound(amount, 0, uint128(100 ether) * (index + 1)) + uint128(10 ether) * (index + 1);
+    function boundUserAmount(uint256 index, uint256 amount) public pure returns (uint256) {
+        return amount;
+        // if (index == type(uint256).max) index--;
+        // return _bound(amount, uint256(10 ether) * (index + 1), uint256(100 ether) * (index + 1));
     }
 
-    function getToken(uint8 index) public view returns (address) {
-        index = uint8(_bound(index, 0, 2));
+    function getToken(uint256 index) public view returns (address) {
+        index = uint256(_bound(index, 0, 2));
 
         return index == 0 ? address(usdc) : index == 1 ? address(wbtc) : address(weth);
     }
 
-    function getSynth(uint8 index) public view returns (address) {
-        index = uint8(_bound(index, 0, 3));
+    function getSynth(uint256 index) public view returns (address) {
+        index = uint256(_bound(index, 0, 3));
         return index == 0
             ? address(xusd)
             : index == 1 ? address(gold) : index == 2 ? address(aapl) : address(msft);
     }
 
-    function setParams(CalculationsInitParams memory _params) public {
+    function setParams(
+        CalculationsInitParams memory _params,
+        uint256 _swapFee,
+        uint256 _rewarderFee,
+        uint256 _burntAtSwap
+    ) public {
         params = _params;
+        swapFee = _swapFee;
+        rewarderFee = _rewarderFee;
+        burntAtSwap = _burntAtSwap;
     }
 
     function _labels() internal {
