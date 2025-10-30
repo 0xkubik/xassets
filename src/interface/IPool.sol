@@ -178,10 +178,22 @@ interface IPool {
     /// @return base The base deduction equivalent to xusdAmount in collateral token
     /// @return bonus The bonus deduction
     /// @return penalty The penalty deduction
-    function calculateDeductionsWhileLiquidation(address token, uint256 xusdAmount)
+    function calculateDeductionsWhileLiquidation(address token, uint256 xusdAmount, uint256 hf)
         external
         view
         returns (uint256 base, uint256 bonus, uint256 penalty);
+
+    /// @notice Get the liquidation health factor threshold
+    /// @dev The liquidation health factor threshold is a hf after witch liquidation
+    /// could be executed only without bonus and penalty
+    /// @return hf The liquidation health factor threshold
+    function liquidationHealthFactorThreshold() external view returns (uint256 hf);
+
+    // TODO: Think what to do with this position
+    /// @notice Get the liquidation unrecoverable health factor threshold
+    /// @dev The liquidation unrecoverable health factor threshold is a hf after witch liquidation is not possible
+    /// @return hf The liquidation unrecoverable health factor threshold
+    function liquidationUnrecoverableHealthFactorThreshold() external view returns (uint256 hf);
 
     /// @notice Get the minimum health factor to borrow
     /// @return healthFactor The minimum health factor for a user to borrow xusd
@@ -301,7 +313,7 @@ interface IPool {
     error LiquidationAmountTooHigh(uint256 amount, uint256 maxAmount);
     error NotEnoughCollateral(uint256 required, uint256 available);
     error Cooldown();
-    error LiquidationDeductionsTooHigh();
+    error HealthFactorThresholdTooHigh(uint256 threshold);
     error CollateralTokenAlreadyExists();
     error CollateralTokenNotFound();
     error RepayAmountTooHigh(uint256 xusdAmount, uint256 maxXusdAmount);

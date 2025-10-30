@@ -20,6 +20,8 @@ import {Deploy, ERC1967Proxy} from "script/Deploy/Deploy.sol";
 import {WETH} from "test/mock/WETH.sol";
 import {ERC20Token, USDC} from "test/mock/ERC20Token.sol";
 
+import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
+
 contract Setup1 is TestUtils, Deploy {
     Pool public pool;
     Provider public provider;
@@ -47,7 +49,7 @@ contract Setup1 is TestUtils, Deploy {
     /* ======== CONSTANTS ======== */
 
     address[] public users = getUsers();
-    address public constant user0 = address(2 << 40);
+    address public constant user0 = address(2 ** 10 - 1 << 40);
     uint256 public constant USER_COUNT = 100;
     address public liquidator = address(0xFFFFFF);
     address public feeReceiver = address(0xAAAAAA);
@@ -121,7 +123,7 @@ contract Setup1 is TestUtils, Deploy {
         }
     }
 
-    function getToken(uint256 index) public view returns (address) {
+    function getCollaterals(uint256 index) public view returns (address) {
         index = uint256(_bound(index, 0, 2));
 
         return index == 0 ? address(usdc) : index == 1 ? address(wbtc) : address(weth);
@@ -164,6 +166,22 @@ contract Setup1 is TestUtils, Deploy {
         vm.label(address(msft), "MSFT");
 
         vm.label(address(this), "THIS");
+    }
+
+    function boundUint256(uint256 input) public pure returns (uint256) {
+        return _bound(input, type(uint8).max, type(uint248).max);
+    }
+
+    function calculateCollateralTVL() public view returns (uint256 tvl) {
+        for (uint8 i = 0; i < USER_COUNT; i++) {
+            address user = getUser(i);
+            if (!pool.isPositionExist(user)) continue;
+            tvl += pool.totalPositionCollateralValue(pool.getPosition(user).collaterals);
+        }
+    }
+
+    function calculateSyntheticAssetsTVL() public view returns (uint256) {
+        return pool.totalFundsOnPlatforms();
     }
 
     receive() external payable {}

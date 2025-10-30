@@ -95,28 +95,28 @@ abstract contract Position is Calculations {
 
     function _liquidate(
         address positionOwner,
+        uint256 hf,
         address collateralToken,
         uint256 minTokenAmount,
         uint256 shares,
         address to
-    ) internal noZeroUint(shares) {
+    ) internal {
         Position storage position = _positions[positionOwner];
 
         ISynth xusd = provider().xusd();
+
         uint256 xusdAmount = convertToAssets(shares);
 
-        debtShares.burn(positionOwner, shares);
         xusd.burn(msg.sender, xusdAmount);
+        debtShares.burn(positionOwner, shares);
 
         (uint256 base, uint256 bonus, uint256 penalty) =
-            calculateDeductionsWhileLiquidation(collateralToken, xusdAmount);
+            calculateDeductionsWhileLiquidation(collateralToken, xusdAmount, hf);
 
         uint256 i = position.collaterals.indexOf(collateralToken);
         uint256 totalTokenAmount = base + bonus + penalty;
 
-        if (base + bonus < minTokenAmount) {
-            revert TokenAmountTooLow(base + bonus, minTokenAmount);
-        }
+        if (base + bonus < minTokenAmount) revert TokenAmountTooLow(base + bonus, minTokenAmount);
 
         if (position.collaterals[i].amount < totalTokenAmount) {
             revert NotEnoughCollateral(totalTokenAmount, position.collaterals[i].amount);
@@ -126,9 +126,7 @@ abstract contract Position is Calculations {
         IERC20(collateralToken).safeTransfer(to, base + bonus);
         IERC20(collateralToken).safeTransfer(feeReceiver, penalty);
 
-        if (position.collaterals[i].amount == 0) {
-            position.collaterals.remove(collateralToken);
-        }
+        if (position.collaterals[i].amount == 0) position.collaterals.remove(collateralToken);
 
         emit Liquidate(positionOwner, collateralToken, shares, to, base, bonus, penalty);
     }

@@ -4,6 +4,7 @@ out = "out"
 abi= "abi"
 libs = ["lib", "node_modules"]
 ffi = true
+via-ir = true
 
 evm_version = "shanghai" # simulation may be false positive on bsc (PUSH0 opcode support)
 

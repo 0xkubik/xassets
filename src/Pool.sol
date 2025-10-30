@@ -91,7 +91,9 @@ contract Pool is WETHGateway {
         uint256 shares,
         address to
     ) external noPaused isCollateral(token) chargeStabilityFee(positionOwner) nonReentrant {
-        if (getHealthFactor(positionOwner) >= WAD) revert PositionHealthy();
+        uint256 hf = getHealthFactor(positionOwner);
+
+        if (hf >= WAD) revert PositionHealthy();
 
         uint256 positionShares = debtShares.balanceOf(positionOwner);
 
@@ -99,7 +101,7 @@ contract Pool is WETHGateway {
             revert LiquidationAmountTooHigh(shares, positionShares / 2);
         }
 
-        _liquidate(positionOwner, token, minTokenAmount, shares, to);
+        _liquidate(positionOwner, hf, token, minTokenAmount, shares, to);
     }
 
     function supplyAndBorrow(
@@ -153,6 +155,11 @@ contract Pool is WETHGateway {
         external
         onlyOwner
         greaterThanPrecision(ratio)
+        validateLiquidationHealthFactorThreshold(
+            ratio,
+            liquidationBonusPercentagePoint,
+            liquidationPenaltyPercentagePoint
+        )
     {
         ratioAdjustments["liquidation"] = RatioAdjustment({
             targetRatio: ratio,
@@ -165,7 +172,11 @@ contract Pool is WETHGateway {
 
     function setLiquidationPenaltyPercentagePoint(uint32 percentagePoint)
         external
-        validateLiquidationDeductions
+        validateLiquidationHealthFactorThreshold(
+            ratioAdjustments["liquidation"].targetRatio,
+            liquidationBonusPercentagePoint,
+            percentagePoint
+        )
         onlyOwner
     {
         liquidationPenaltyPercentagePoint = percentagePoint;
@@ -174,7 +185,11 @@ contract Pool is WETHGateway {
 
     function setLiquidationBonusPercentagePoint(uint32 percentagePoint)
         external
-        validateLiquidationDeductions
+        validateLiquidationHealthFactorThreshold(
+            ratioAdjustments["liquidation"].targetRatio,
+            percentagePoint,
+            liquidationPenaltyPercentagePoint
+        )
         onlyOwner
     {
         liquidationBonusPercentagePoint = percentagePoint;

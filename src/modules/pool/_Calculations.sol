@@ -31,11 +31,15 @@ abstract contract Calculations is State {
         noZeroAddress(_feeReceiver)
         noZeroAddress(_debtShares)
         validInterface(_debtShares, type(IDebtShares).interfaceId)
-        validateLiquidationDeductions
         lessThanPrecision(params.loanFee)
         lessThanPrecision(params.stabilityFee)
         greaterThanPrecision(params.collateralRatio)
         greaterThanPrecision(params.liquidationRatio)
+        validateLiquidationHealthFactorThreshold(
+            params.liquidationRatio,
+            params.liquidationBonusPercentagePoint,
+            params.liquidationPenaltyPercentagePoint
+        )
     {
         ratioAdjustments["collateral"] = RatioAdjustment({
             targetRatio: params.collateralRatio,
@@ -87,6 +91,18 @@ abstract contract Calculations is State {
         }
     }
 
+    function liquidationHealthFactorThreshold() public view returns (uint256 hf) {
+        hf = Math.mulDiv(
+            PRECISION + liquidationBonusPercentagePoint + liquidationPenaltyPercentagePoint,
+            WAD,
+            getCurrentLiquidationRatio()
+        );
+    }
+
+    function liquidationUnrecoverableHealthFactorThreshold() public view returns (uint256 hf) {
+        hf = Math.mulDiv(PRECISION, WAD, getCurrentLiquidationRatio());
+    }
+
     function calculateCollateralValue(address token, uint256 amount)
         public
         view
@@ -123,20 +139,42 @@ abstract contract Calculations is State {
     }
 
     function convertToAssets(uint256 shares) public view returns (uint256 assets) {
-        uint256 xusdPrecision = 10 ** provider().xusd().decimals();
-        assets = Math.mulDiv(shares, pricePerShare() * xusdPrecision, WAD * WAD, Math.Rounding.Ceil);
+        assets = convertToAssets(shares, pricePerShare(), Math.Rounding.Floor);
+    }
+
+    function convertToAssets(uint256 shares, uint256 pps) public view returns (uint256 assets) {
+        assets = convertToAssets(shares, pps, Math.Rounding.Floor);
+    }
+
+    function convertToAssets(uint256 shares, uint256 pps, Math.Rounding rounding)
+        public
+        view
+        returns (uint256 assets)
+    {
+        assets = Math.mulDiv(shares, pps * 10 ** provider().xusd().decimals(), WAD * WAD, rounding);
     }
 
     function convertToShares(uint256 assets) public view returns (uint256 shares) {
-        uint256 xusdPrecision = 10 ** provider().xusd().decimals();
-        shares = Math.mulDiv(assets, WAD * WAD, pricePerShare() * xusdPrecision, Math.Rounding.Ceil);
+        shares = convertToShares(assets, pricePerShare(), Math.Rounding.Floor);
     }
 
-    function calculateDeductionsWhileLiquidation(address collateralToken, uint256 xusdAmount)
+    function convertToShares(uint256 assets, uint256 pps) public view returns (uint256 shares) {
+        shares = convertToShares(assets, pps, Math.Rounding.Floor);
+    }
+
+    function convertToShares(uint256 assets, uint256 pps, Math.Rounding rounding)
         public
         view
-        returns (uint256 base, uint256 bonus, uint256 penalty)
+        returns (uint256 shares)
     {
+        shares = Math.mulDiv(assets, WAD * WAD, pps * 10 ** provider().xusd().decimals(), rounding);
+    }
+
+    function calculateDeductionsWhileLiquidation(
+        address collateralToken,
+        uint256 xusdAmount,
+        uint256 hf
+    ) public view returns (uint256 base, uint256 bonus, uint256 penalty) {
         uint256 tokenDecimalsDelta =
             10 ** (provider().xusd().decimals() - IERC20Metadata(collateralToken).decimals());
 
@@ -147,6 +185,8 @@ abstract contract Calculations is State {
 
         // amount in collateral token, equivalent to amountXUSDToRepay
         base = Math.mulDiv(xusdAmount, oraclePrecision, collateralPrice) / tokenDecimalsDelta;
+
+        if (hf < liquidationHealthFactorThreshold()) return (base, 0, 0);
 
         // bonus for liquidator in collateral token
         bonus = Math.mulDiv(base, liquidationBonusPercentagePoint, PRECISION);
@@ -201,14 +241,17 @@ abstract contract Calculations is State {
         }
     }
 
-    modifier validateLiquidationDeductions() {
+    modifier validateLiquidationHealthFactorThreshold(
+        uint32 liquidationRatio,
+        uint32 bonusPercentagePoint,
+        uint32 penaltyPercentagePoint
+    ) {
         _;
 
-        uint32 totalLiquidationDeductions =
-            liquidationBonusPercentagePoint + liquidationPenaltyPercentagePoint;
+        uint256 hfThreshold = Math.mulDiv(
+            PRECISION + bonusPercentagePoint + penaltyPercentagePoint, PRECISION, liquidationRatio
+        );
 
-        if (totalLiquidationDeductions > (getCurrentLiquidationRatio() - PRECISION) / 2) {
-            revert LiquidationDeductionsTooHigh();
-        }
+        if (hfThreshold > PRECISION) revert HealthFactorThresholdTooHigh(hfThreshold);
     }
 }

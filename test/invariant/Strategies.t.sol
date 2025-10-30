@@ -16,24 +16,24 @@ struct StrategyParams {
 }
 
 contract StrategiesTest is Test {
+    // Balanced strategy
     StrategyParams s1 =
-        StrategyParams(CalculationsInitParams(15000, 11000, 300, 200, 50, 50, 0), 50, 1000, 100);
+        StrategyParams(CalculationsInitParams(17500, 13000, 300, 300, 50, 50, 0), 50, 1000, 300);
+    // Maximum capital efficiency
     StrategyParams s2 =
-        StrategyParams(CalculationsInitParams(15000, 12000, 700, 200, 30, 20, 0), 30, 20, 100);
+        StrategyParams(CalculationsInitParams(12000, 11000, 700, 200, 30, 20, 0), 30, 20, 100);
+    // Maximum protocol safety
     StrategyParams s3 =
         StrategyParams(CalculationsInitParams(12000, 11000, 1000, 100, 10, 5, 0), 10, 5, 100);
+    // Maximum protocol revenue
     StrategyParams s4 =
-        StrategyParams(CalculationsInitParams(16000, 12500, 1000, 800, 80, 100, 0), 80, 100, 100);
-    StrategyParams s5 =
-        StrategyParams(CalculationsInitParams(15000, 12500, 1500, 400, 40, 30, 0), 40, 30, 100);
-    StrategyParams s6 =
-        StrategyParams(CalculationsInitParams(13500, 11500, 800, 200, 20, 15, 0), 20, 15, 100);
-    StrategyParams s7 =
-        StrategyParams(CalculationsInitParams(11000, 10500, 500, 50, 5, 1, 0), 5, 1, 100);
+        StrategyParams(CalculationsInitParams(16000, 12500, 1000, 500, 100, 200, 0), 1000, 1000, 0);
 
     StrategiesTestHandler handler;
 
     Setup1 s;
+
+    uint256 startTimestamp;
 
     function setUp() public {
         s = new Setup1();
@@ -42,26 +42,112 @@ contract StrategiesTest is Test {
         handler = new StrategiesTestHandler(s);
         targetContract(address(handler));
         targetSender(address(this));
-        console.log("Block number", block.number, "Timestamp", block.timestamp);
-
-        console.log("AAPL price", s.historicalOracle().getPrice(address(s.aapl())));
-        console.log("MSFT price", s.historicalOracle().getPrice(address(s.msft())));
-        console.log("WETH price", s.historicalOracle().getPrice(address(s.weth())));
-        console.log("XAU price", s.historicalOracle().getPrice(address(s.gold())));
-        console.log("WBTC price", s.historicalOracle().getPrice(address(s.wbtc())));
-        console.log("USDC price", s.historicalOracle().getPrice(address(s.usdc())));
-        console.log("XUSD price", s.historicalOracle().getPrice(address(s.xusd())));
+        startTimestamp = block.timestamp;
+        console.log("Start timestamp", startTimestamp);
     }
 
     /// forge-config: default.invariant.runs = 1
     /// forge-config: default.invariant.depth = 2000
     /// forge-config: default.invariant.fail_on_revert = false
     function invariant_strategies() public view {
+        if (handler.getStrategyData().globalCounter < 1200) return;
+        StrategyData memory d = handler.getStrategyData();
+
+        // logPositions();
         console.log("--------------------------------");
-        logStrategyData();
+        logStrategyData("Global counter", d.globalCounter, 0);
+        logStrategyData("Liquidate", d.counters.liquidate, d.cumulativeAmount.liquidate);
+        logStrategyData("Borrow", d.counters.borrow, d.cumulativeAmount.borrow);
+        logStrategyData("Repay", d.counters.repay, d.cumulativeAmount.repay);
+        logStrategyData("Supply", d.counters.supply, d.cumulativeAmount.supply);
+        logStrategyData("Withdraw", d.counters.withdraw, d.cumulativeAmount.withdraw);
+        logStrategyData("Swap", d.counters.swap, d.cumulativeAmount.swap);
+        logStrategyData("Skip time", d.counters.skipTime, d.cumulativeAmount.skipTime);
         console.log("--------------------------------");
         loqStatistics();
         console.log("--------------------------------");
+        console.log("End timestamp", block.timestamp);
+        console.log("Elapsed time", block.timestamp - startTimestamp);
+        console.log("Elapsed time in days", (block.timestamp - startTimestamp) / 1 days);
+        console.log("Elapsed time in months", (block.timestamp - startTimestamp) / 30 days);
+        console.log("--------------------------------");
+    }
+
+    function logStrategyData(string memory name, uint256 callAmount, uint256 cumulativeAmount)
+        internal
+        pure
+    {
+        if (callAmount == 0) {
+            console.log(name, "0", "0", "USD");
+            return;
+        }
+        console.log(name, callAmount, cumulativeAmount / 1e18 / callAmount, "USD");
+    }
+
+    function loqStatistics() internal view {
+        StrategyData memory d = handler.getStrategyData();
+        uint256 averageCollateralTVL = d.cumulativeCollateralTVL / d.globalCounter;
+        uint256 averageSyntheticAssetsTVL = d.cumulativeSyntheticAssetsTVL / d.globalCounter;
+
+        console.log("Average total collateral value:", averageCollateralTVL / 1e18, "USD");
+        console.log(
+            "Average total synthetic assets value:", averageSyntheticAssetsTVL / 1e18, "USD"
+        );
+        console.log(
+            "Average capital efficiency:",
+            Math.mulDiv(averageSyntheticAssetsTVL, s.pool().WAD(), averageCollateralTVL) / 1e16,
+            "bp"
+        );
+        uint256 protocolRevenue = calculateProtocolRevenue();
+        uint256 protocolRevenuePerDay =
+            protocolRevenue / ((block.timestamp - startTimestamp) / 1 days);
+        console.log("Protocol revenue:", protocolRevenue / 1e18, "USD");
+        console.log("Protocol revenue per day:", protocolRevenuePerDay / 1e18, "USD");
+        console.log("Protocol revenue per month:", protocolRevenuePerDay * 30 / 1e18, "USD");
+        console.log("Protocol revenue per quarter:", protocolRevenuePerDay * 90 / 1e18, "USD");
+        console.log("Protocol revenue per year:", protocolRevenuePerDay * 365 / 1e18, "USD");
+
+        uint256 burnAtSwapTotalAmount =
+            d.cumulativeAmount.swap * s.exchanger().burntAtSwap() / s.exchanger().PRECISION();
+        console.log("Burn at swap total amount:", burnAtSwapTotalAmount / 1e18, "USD");
+        uint256 liquidityProviderRevenue = burnAtSwapTotalAmount;
+        address[] memory rewardTokens = s.debtShares().rewardTokens();
+        for (uint8 i = 0; i < rewardTokens.length; i++) {
+            uint256 rewardTokenBalance =
+                ERC20Token(rewardTokens[i]).balanceOf(address(s.debtShares()));
+
+            uint256 rewardTokenPrice = s.historicalOracle().getPrice(rewardTokens[i]);
+            uint256 rewardTokenPrecision = 10 ** ERC20Token(rewardTokens[i]).decimals();
+            liquidityProviderRevenue += Math.mulDiv(
+                rewardTokenBalance,
+                rewardTokenPrice * s.pool().WAD(),
+                rewardTokenPrecision * s.historicalOracle().precision()
+            );
+        }
+
+        uint256 liquidityProvidersRevenuePerDay =
+            liquidityProviderRevenue / ((block.timestamp - startTimestamp) / 1 days);
+        uint256 liquidityProvidersAPR =
+            Math.mulDiv(liquidityProvidersRevenuePerDay, 365 * 1e18, averageCollateralTVL * 1e14);
+        console.log("Liquidity providers revenue:", liquidityProviderRevenue / 1e18, "USD");
+        console.log(
+            "Liquidity providers revenue per day:", liquidityProvidersRevenuePerDay / 1e18, "USD"
+        );
+        console.log("Liquidity providers APR:", liquidityProvidersAPR, "bp^-4");
+
+        console.log(
+            "Liquidation health factor threshold:",
+            s.pool().liquidationHealthFactorThreshold() / 1e16,
+            "bp"
+        );
+        console.log(
+            "Liquidation unrecoverable health factor threshold:",
+            s.pool().liquidationUnrecoverableHealthFactorThreshold() / 1e16,
+            "bp"
+        );
+    }
+
+    function logPositions() internal view {
         for (uint8 i = 0; i < s.USER_COUNT(); i++) {
             bool isPositionExist = s.pool().isPositionExist(s.getUser(i));
             if (!isPositionExist) {
@@ -75,66 +161,9 @@ contract StrategiesTest is Test {
             );
             console.log(i, healthFactor / 1e16, totalXUSDDebt / 1e18, collateralValue / 1e18);
         }
-
-        console.log("Block number", block.number, "Timestamp", block.timestamp);
-        console.log("AAPL price", s.historicalOracle().getPrice(address(s.aapl())));
-        console.log("MSFT price", s.historicalOracle().getPrice(address(s.msft())));
-        console.log("WETH price", s.historicalOracle().getPrice(address(s.weth())));
-        console.log("XAU price", s.historicalOracle().getPrice(address(s.gold())));
-        console.log("WBTC price", s.historicalOracle().getPrice(address(s.wbtc())));
-        console.log("USDC price", s.historicalOracle().getPrice(address(s.usdc())));
-        console.log("XUSD price", s.historicalOracle().getPrice(address(s.xusd())));
     }
 
-    function logStrategyData() public view {
-        StrategyData memory d = handler.getStrategyData();
-
-        console.log("Liquidation:", d.counters.liquidateCounter);
-        console.log("Borrow:", d.counters.borrowCounter);
-        console.log("Repay:", d.counters.repayCounter);
-        console.log("Supply:", d.counters.supplyCounter);
-        console.log("Withdraw:", d.counters.withdrawCounter);
-        console.log("Skip time:", d.counters.skipTimeCounter);
-    }
-
-    function loqStatistics() public view {
-        uint256 collateralTVL = calculateCollateralTVL();
-        if (collateralTVL == 0) {
-            console.log("Collateral TVL is 0");
-            return;
-        }
-        uint256 syntheticAssetsTVL = calculateSyntheticAssetsTVL();
-
-        console.log("Collateral TVL:", collateralTVL / 1e18, "USD");
-        console.log("Synthetic assets TVL:", syntheticAssetsTVL / 1e18, "USD");
-
-        console.log(
-            "Capital efficiency:",
-            Math.mulDiv(syntheticAssetsTVL, s.pool().WAD(), collateralTVL) / 1e16,
-            "bp"
-        );
-        uint256 protocolRevenue = calculateProtocolRevenue();
-        console.log("Protocol revenue:", protocolRevenue / 1e18, "USD");
-
-        uint256 liquidityProviderRevenue;
-        address[] memory rewardTokens = s.debtShares().rewardTokens();
-        for (uint8 i = 0; i < rewardTokens.length; i++) {
-            uint256 rewardTokenBalance =
-                ERC20Token(rewardTokens[i]).balanceOf(address(s.debtShares()));
-
-            uint256 rewardTokenPrice = s.historicalOracle().getPrice(rewardTokens[i]);
-            uint256 rewardTokenPrecision = 10 ** ERC20Token(rewardTokens[i]).decimals();
-            liquidityProviderRevenue += Math.mulDiv(
-                rewardTokenBalance,
-                rewardTokenPrice,
-                rewardTokenPrecision * s.historicalOracle().precision()
-            );
-        }
-
-        console.log("Liquidity provider revenue:", liquidityProviderRevenue, "USD");
-    }
-
-    function calculateProtocolRevenue() public view returns (uint256) {
+    function calculateProtocolRevenue() internal view returns (uint256) {
         address feeReceiver = s.pool().feeReceiver();
 
         uint256 synthsRevenue = 0;
@@ -161,17 +190,5 @@ contract StrategiesTest is Test {
         collateralTokensRevenue = collateralTokensRevenue / s.pool().WAD();
 
         return synthsRevenue + collateralTokensRevenue;
-    }
-
-    function calculateCollateralTVL() public view returns (uint256 tvl) {
-        for (uint8 i = 0; i < s.USER_COUNT(); i++) {
-            address user = s.getUser(i);
-            if (!s.pool().isPositionExist(user)) continue;
-            tvl += s.pool().totalPositionCollateralValue(s.pool().getPosition(user).collaterals);
-        }
-    }
-
-    function calculateSyntheticAssetsTVL() public view returns (uint256) {
-        return s.pool().totalFundsOnPlatforms();
     }
 }

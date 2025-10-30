@@ -33,7 +33,7 @@ contract PoolViewTest is PoolSetup {
         uint256 tokenDecimalsDelta = 10 ** (18 - usdc.decimals());
 
         (uint256 base, uint256 bonus, uint256 penalty) =
-            pool.calculateDeductionsWhileLiquidation(address(usdc), xusdAmount);
+            pool.calculateDeductionsWhileLiquidation(address(usdc), xusdAmount, type(uint256).max);
 
         assertEq(base, xusdAmount * oraclePrecision / usdcPrice / tokenDecimalsDelta);
         assertEq(bonus, base * pool.liquidationBonusPercentagePoint() / PRECISION);

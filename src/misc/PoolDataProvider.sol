@@ -91,7 +91,7 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
                 type(uint256).max - uint256(params.collateralAmount) + 1;
         }
 
-        uint256 shares = pool.debtShares().balanceOf(user) + pool.calculateStabilityFee(user);
+        uint256 shares = _getDebtSharesWithStabilityFee(user);
 
         if (params.debtAmount > 0) {
             shares += pool.convertToShares(uint256(params.debtAmount));
@@ -104,7 +104,7 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
 
     function totalXUSDDebt(address user) public view returns (uint256) {
         IPool pool = provider().pool();
-        return pool.convertToAssets(pool.debtShares().balanceOf(user));
+        return pool.convertToAssets(_getDebtSharesWithStabilityFee(user));
     }
 
     function maxXUSDBorrow(address user) public view returns (uint256 maxBorrow) {
@@ -114,7 +114,7 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
 
         uint256 collateralValue = pool.totalPositionCollateralValue(position.collaterals);
 
-        uint256 _totalDebt = pool.convertToAssets(pool.debtShares().balanceOf(user));
+        uint256 _totalDebt = pool.convertToAssets(_getDebtSharesWithStabilityFee(user));
 
         uint256 maxBorrowWithoutDebt = (
             (
@@ -146,7 +146,7 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
 
         uint256 _totalCollateralValue = pool.totalPositionCollateralValue(position.collaterals);
 
-        uint256 _totalXUSDDebt = pool.convertToAssets(pool.debtShares().balanceOf(user));
+        uint256 _totalXUSDDebt = pool.convertToAssets(_getDebtSharesWithStabilityFee(user));
         uint256 _collateralRatio = pool.getCurrentCollateralRatio();
 
         if (_totalCollateralValue <= (_totalXUSDDebt * _collateralRatio) / PRECISION) return (0, 0);
@@ -188,6 +188,7 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
         uint256 oraclePrecision = oracle.precision();
 
         uint256 liquidationRatio = pool.getCurrentLiquidationRatio();
+        uint256 liquidationHealthFactorThreshold = pool.liquidationHealthFactorThreshold();
 
         token = new address[](users.length);
         shares = new uint256[](users.length);
@@ -197,22 +198,19 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
             if (!pool.isPositionExist(user)) continue;
             IPool.Position memory position = pool.getPosition(user);
 
-            uint256 positionShares =
-                pool.debtShares().balanceOf(user) + pool.calculateStabilityFee(user);
+            uint256 positionShares = _getDebtSharesWithStabilityFee(user);
 
-            {
-                if (positionShares == 0) continue;
+            if (positionShares == 0) continue;
 
-                uint256 hf = _calculateHealthFactor(
-                    position.collaterals,
-                    _convertToAssets(positionShares, pricePerShare, xusdPrecision),
-                    liquidationRatio,
-                    oracle,
-                    oraclePrecision
-                );
+            uint256 hf = _calculateHealthFactor(
+                position.collaterals,
+                _convertToAssets(positionShares, pricePerShare, xusdPrecision),
+                liquidationRatio,
+                oracle,
+                oraclePrecision
+            );
 
-                if (hf >= WAD) continue;
-            }
+            if (hf >= WAD) continue;
 
             for (uint256 j = 0; j < position.collaterals.length; j++) {
                 IPool.CollateralData memory collateral = position.collaterals[j];
@@ -223,7 +221,8 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
                     positionShares,
                     pricePerShare,
                     xusdPrecision,
-                    oraclePrecision
+                    oraclePrecision,
+                    hf < liquidationHealthFactorThreshold
                 );
 
                 if (maxSharesToLiquidate > shares[i]) {
@@ -256,18 +255,21 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
         uint256 positionShares,
         uint256 pricePerShare,
         uint256 xusdPrecision,
-        uint256 oraclePrecision
+        uint256 oraclePrecision,
+        bool isBelowLiquidationHealthFactorThreshold
     ) internal view returns (uint256 shares) {
         IPool pool = provider().pool();
 
-        uint256 bonusPoint = pool.liquidationBonusPercentagePoint();
-        uint256 penaltyPoint = pool.liquidationPenaltyPercentagePoint();
+        uint256 bonusPoint =
+            isBelowLiquidationHealthFactorThreshold ? 0 : pool.liquidationBonusPercentagePoint();
+        uint256 penaltyPoint =
+            isBelowLiquidationHealthFactorThreshold ? 0 : pool.liquidationPenaltyPercentagePoint();
 
         uint256 deductions = (collateral.amount * (bonusPoint + penaltyPoint)) / PRECISION;
 
         uint256 collateralAmountToLiquidate = collateral.amount - deductions;
 
-        collateralAmountToLiquidate = (collateralAmountToLiquidate / 1000) * 1023; // TODO: refactor this
+        // collateralAmountToLiquidate = (collateralAmountToLiquidate / 1000) * 1023; // TODO: refactor this
 
         uint256 xusdAmount = (collateralAmountToLiquidate * collateralPrice) / oraclePrecision;
 
@@ -304,6 +306,11 @@ contract PoolDataProvider is IPoolDataProvider, ProviderKeeperUpgradeable {
 
             collateralValue += (collateralAmount * collateralPrice) / oraclePrecision;
         }
+    }
+
+    function _getDebtSharesWithStabilityFee(address user) internal view returns (uint256) {
+        IPool pool = provider().pool();
+        return pool.debtShares().balanceOf(user) + pool.calculateStabilityFee(user);
     }
 
     /* ======== MISC ======== */
