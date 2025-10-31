@@ -9,6 +9,32 @@ function reportAbiType() {
     .outputs
 }
 
+function abiResultToObject(abiComponents: any[], resultData: any): any {
+  const obj: { [key: string]: any } = {}
+
+  abiComponents.forEach((component, i) => {
+    const value = resultData[i]
+    const name = component.name
+
+    if (component.type.endsWith("[]")) {
+      if (component.type === "tuple[]") {
+        obj[name] = value.map((item: any) =>
+          abiResultToObject(component.components, item)
+        )
+      } else {
+        obj[name] = value.map((item: any) =>
+          typeof item === "bigint" ? item.toString() : item
+        )
+      }
+    } else if (component.type === "tuple") {
+      obj[name] = abiResultToObject(component.components, value)
+    } else {
+      obj[name] = typeof value === "bigint" ? value.toString() : value
+    }
+  })
+  return obj
+}
+
 function main() {
   const encodedData = process.argv[2]
   if (!encodedData) {
@@ -18,17 +44,17 @@ function main() {
 
   try {
     const abiCoder = new AbiCoder()
-    const decoded = abiCoder.decode(reportAbiType(), encodedData)
+    const outputsAbi = reportAbiType()
+    const decoded = abiCoder.decode(outputsAbi, encodedData)
 
-    const report = decoded
+    const reportResult = decoded[0]
+    const reportAbi = outputsAbi[0]
 
-    const jsonString = JSON.stringify(
-      report,
-      (key, value) => (typeof value === "bigint" ? value.toString() : value),
-      2
-    )
+    const reportObject = abiResultToObject(reportAbi.components, reportResult)
 
-    console.log(jsonString)
+    const jsonString = JSON.stringify(reportObject, null, 2)
+
+    const t = JSON.parse(jsonString)
   } catch (error) {
     console.error("Error decoding data:", error)
     process.exit(1)

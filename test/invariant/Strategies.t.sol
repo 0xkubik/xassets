@@ -58,6 +58,8 @@ contract StrategiesTest is Test {
         inputs[2] = "scripts/decodeReport.ts";
         inputs[3] = vm.toString(encodedReport);
 
+        console.logBytes(encodedReport);
+
         bytes memory result = vm.ffi(inputs);
         console.log(string(result));
     }
