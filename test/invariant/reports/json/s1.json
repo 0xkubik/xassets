@@ -1,0 +1,136 @@
+[
+  {
+    "strategyParams": {
+      "params": {
+        "collateralRatio": "16000",
+        "liquidationRatio": "12000",
+        "liquidationPenaltyPercentagePoint": "300",
+        "liquidationBonusPercentagePoint": "100",
+        "loanFee": "100",
+        "stabilityFee": "100"
+      },
+      "swapFee": "1000",
+      "rewarderFee": "500",
+      "burntAtSwap": "500",
+      "name": "s1",
+      "isEnabled": true
+    },
+    "strategyData": {
+      "globalCounter": "500",
+      "cumulativeCollateralTVL": "104804636861058348989214073231",
+      "cumulativeSyntheticAssetsTVL": "20012038595201277580442596993",
+      "cumulativePricePerShareDelta": "61490102749697170",
+      "succeeded": {
+        "borrow": "106",
+        "repay": "122",
+        "supply": "32",
+        "withdraw": "126",
+        "swap": "308",
+        "skipTime": "94",
+        "liquidate": "0"
+      },
+      "failed": {
+        "borrow": "0",
+        "repay": "0",
+        "supply": "0",
+        "withdraw": "0",
+        "swap": "0",
+        "skipTime": "0",
+        "liquidate": "0"
+      },
+      "skipped": {
+        "borrow": "6",
+        "repay": "1",
+        "supply": "49",
+        "withdraw": "8",
+        "swap": "42",
+        "skipTime": "0",
+        "liquidate": "0"
+      },
+      "cumulativeAmount": {
+        "borrow": "48644755811753265230687593",
+        "repay": "15326605631998534019005989",
+        "supply": "124578171334288221663400769",
+        "withdraw": "74955629374634607263850439",
+        "swap": "21237081072280691762041145",
+        "skipTime": "0",
+        "liquidate": "0"
+      }
+    },
+    "additionalData": {
+      "secondsPassed": "35881424",
+      "protocolRevenue": "100000000000000000000000001065835673619895058610007",
+      "liquidityProviderRevenue": "1906581314133048392941507",
+      "hfThreshold": "866666666666666666",
+      "hfUnrecoverableThreshold": "833333333333333333",
+      "pps": "987976924293947057"
+    }
+  },
+  {
+    "strategyParams": {
+      "params": {
+        "collateralRatio": "16000",
+        "liquidationRatio": "12000",
+        "liquidationPenaltyPercentagePoint": "300",
+        "liquidationBonusPercentagePoint": "100",
+        "loanFee": "100",
+        "stabilityFee": "100"
+      },
+      "swapFee": "1000",
+      "rewarderFee": "500",
+      "burntAtSwap": "500",
+      "name": "s1",
+      "isEnabled": true
+    },
+    "strategyData": {
+      "globalCounter": "2000",
+      "cumulativeCollateralTVL": "1062284322668119730186209554416",
+      "cumulativeSyntheticAssetsTVL": "240742988425093821214199076913",
+      "cumulativePricePerShareDelta": "71978313616465554",
+      "succeeded": {
+        "borrow": "404",
+        "repay": "474",
+        "supply": "254",
+        "withdraw": "442",
+        "swap": "1198",
+        "skipTime": "424",
+        "liquidate": "6"
+      },
+      "failed": {
+        "borrow": "0",
+        "repay": "1",
+        "supply": "0",
+        "withdraw": "0",
+        "swap": "0",
+        "skipTime": "0",
+        "liquidate": "0"
+      },
+      "skipped": {
+        "borrow": "35",
+        "repay": "0",
+        "supply": "174",
+        "withdraw": "43",
+        "swap": "105",
+        "skipTime": "44",
+        "liquidate": "0"
+      },
+      "cumulativeAmount": {
+        "borrow": "318207205455524958621578443",
+        "repay": "82261071603491846804056142",
+        "supply": "1055012946185338338976113239",
+        "withdraw": "377563470704517897898118046",
+        "swap": "100852687587481312354652204",
+        "skipTime": "0",
+        "liquidate": "0"
+      }
+    },
+    "additionalData": {
+      "secondsPassed": "156633408",
+      "protocolRevenue": "100000000000000000000000002048792843494524979581509",
+      "liquidityProviderRevenue": "8396308824767476039193860",
+      "hfThreshold": "866666666666666666",
+      "hfUnrecoverableThreshold": "833333333333333333",
+      "pps": "1180878762223051605"
+    }
+  }
+]

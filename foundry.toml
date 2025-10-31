@@ -5,6 +5,8 @@ abi= "abi"
 libs = ["lib", "node_modules"]
 ffi = true
 via-ir = true
+gas_limit = 80073741824
+
 
 evm_version = "shanghai" # simulation may be false positive on bsc (PUSH0 opcode support)
 

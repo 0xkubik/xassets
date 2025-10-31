@@ -14,8 +14,7 @@ contract DeployCrossfi is DeployApp {
             liquidationPenaltyPercentagePoint: 1500, // 15%
             liquidationBonusPercentagePoint: 500, // 5%
             loanFee: 150, // 1.5%
-            stabilityFee: 100, // 1%
-            cooldownPeriod: 12 hours
+            stabilityFee: 100 // 1%
         });
 
         ExchangerSettings memory _exchangerSettings = ExchangerSettings({

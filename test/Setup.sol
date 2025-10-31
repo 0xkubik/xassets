@@ -61,8 +61,7 @@ contract Setup is TestUtils, Deploy {
             liquidationPenaltyPercentagePoint: 500, // 5%
             liquidationBonusPercentagePoint: 500, // 5%
             loanFee: 100, // 1%
-            stabilityFee: 100, // 1%
-            cooldownPeriod: 3 minutes
+            stabilityFee: 100 // 1%
         });
 
         pool = _deployPool(address(provider), address(wxfi), address(debtShares), params);

@@ -10,6 +10,9 @@
     "outDir": "./dist",
     "baseUrl": "."
   },
-  "include": ["test/invariant/oracle-data/**/*.ts"],
+  "include": [
+    "test/invariant/oracle-data/**/*.ts",
+    "test/invariant/scripts/oracleRawDataParser.ts"
+  ],
   "exclude": ["node_modules"]
 }

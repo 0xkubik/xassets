@@ -51,10 +51,18 @@ contract Setup1 is TestUtils, Deploy {
     /* ======== CONSTANTS ======== */
 
     address[] public users = getUsers();
-    address public constant user0 = address(2 ** 10 - 1 << 40);
-    uint256 public constant USER_COUNT = 100;
-    address public liquidator = address(0xFFFFFF);
-    address public feeReceiver = address(0xAAAAAA);
+    address public immutable user0;
+    uint256 public immutable USER_COUNT = 100;
+    address public immutable liquidator;
+    address public immutable feeReceiver;
+
+    constructor(string memory _name) {
+        uint256 entropy = uint256(keccak256(abi.encode(_name)));
+
+        user0 = address(uint160(entropy));
+        liquidator = address(uint160(entropy) << 40);
+        feeReceiver = address(uint160(entropy) << 40);
+    }
 
     function _setUp() internal override {
         vm.roll(300000000);
@@ -108,16 +116,18 @@ contract Setup1 is TestUtils, Deploy {
 
         pool.setFeeReceiver(feeReceiver);
 
+        pool.setCooldownPeriod(0);
+
         debtShares.addRewardToken(address(xusd));
 
         _labels();
     }
 
-    function getUser(uint256 index) public pure returns (address) {
+    function getUser(uint256 index) public view returns (address) {
         return address(uint160(user0) + uint160(index % USER_COUNT));
     }
 
-    function getUsers() public pure returns (address[] memory _users) {
+    function getUsers() public view returns (address[] memory _users) {
         _users = new address[](USER_COUNT);
 
         for (uint256 i = 0; i < USER_COUNT; i++) {

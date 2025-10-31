@@ -3,7 +3,7 @@ import fs from "fs"
 import path from "path"
 
 const strategiesUrl = "./out/Strategies.t.sol/StrategiesTest.json"
-const reportsDir = "./reports"
+const reportsDir = "./test/invariant/reports/json"
 
 function reportAbiType() {
   const strategies = JSON.parse(fs.readFileSync(strategiesUrl, "utf8"))

@@ -111,8 +111,7 @@ contract DeployComponents is Script, Deploy, Settings {
             liquidationPenaltyPercentagePoint: 500,
             liquidationBonusPercentagePoint: 1000,
             loanFee: 100,
-            stabilityFee: 100,
-            cooldownPeriod: 3 minutes
+            stabilityFee: 100
         });
 
         pool = _deployPool(address(provider), wxfi, address(debtShares), params);

@@ -9,7 +9,6 @@ abstract contract DeploymentSettings {
         uint32 liquidationBonusPercentagePoint;
         uint32 loanFee;
         uint32 stabilityFee;
-        uint32 cooldownPeriod;
     }
 
     struct ExchangerSettings {

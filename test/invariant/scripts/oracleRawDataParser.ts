@@ -1,8 +1,8 @@
 import * as fs from "fs"
 import * as path from "path"
 
-const csvDir = __dirname
-const outputDir = path.join(__dirname, "..")
+const csvDir = "../oracle-data/csv"
+const outputDir = path.join(__dirname, "../oracle-data")
 
 // Define the structure for the price data objects
 type PriceData = { [symbol: string]: { price: number; timestamp: number }[] }

@@ -29,8 +29,7 @@ contract SettersTest is Setup {
             liquidationPenaltyPercentagePoint: 500,
             liquidationBonusPercentagePoint: 500,
             loanFee: 100,
-            stabilityFee: 100,
-            cooldownPeriod: 3 minutes
+            stabilityFee: 100
         });
 
         Pool newPool = _deployPool(address(provider), address(wxfi), address(debtShares), params);

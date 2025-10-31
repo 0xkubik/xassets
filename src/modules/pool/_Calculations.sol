@@ -17,7 +17,6 @@ struct CalculationsInitParams {
     uint32 liquidationBonusPercentagePoint;
     uint32 loanFee;
     uint32 stabilityFee;
-    uint32 cooldownPeriod;
 }
 
 abstract contract Calculations is State {
@@ -57,7 +56,7 @@ abstract contract Calculations is State {
 
         stabilityFee = params.stabilityFee;
         loanFee = params.loanFee;
-        cooldownPeriod = params.cooldownPeriod;
+        cooldownPeriod = 5 minutes;
         liquidationPenaltyPercentagePoint = params.liquidationPenaltyPercentagePoint;
         liquidationBonusPercentagePoint = params.liquidationBonusPercentagePoint;
 

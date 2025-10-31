@@ -112,8 +112,7 @@ abstract contract DeployComponents is Script, Deploy, DeploymentSettings {
             liquidationPenaltyPercentagePoint: poolSettings.liquidationPenaltyPercentagePoint,
             liquidationBonusPercentagePoint: poolSettings.liquidationBonusPercentagePoint,
             loanFee: poolSettings.loanFee,
-            stabilityFee: poolSettings.stabilityFee,
-            cooldownPeriod: poolSettings.cooldownPeriod
+            stabilityFee: poolSettings.stabilityFee
         });
 
         pool = _deployPool(address(provider), wxfi, address(debtShares), params);

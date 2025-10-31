@@ -9,37 +9,32 @@ import {StdInvariant} from "forge-std/StdInvariant.sol";
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 
 contract StrategiesTest is Test {
-    // Balanced strategy
-    StrategyParams s1 = StrategyParams(
-        CalculationsInitParams(16000, 12000, 300, 1000, 100, 100, 0), 1000, 500, 500, "s1"
-    );
-    // Maximum capital efficiency
-    StrategyParams s2 = StrategyParams(
-        CalculationsInitParams(14000, 11500, 100, 300, 100, 100, 0), 1000, 0, 1000, "s2"
-    );
-    // Maximum protocol safety
-    StrategyParams s3 = StrategyParams(
-        CalculationsInitParams(20000, 15000, 1000, 1000, 1000, 100, 0), 500, 0, 300, "s3"
-    );
-    // Maximum protocol revenue
-    StrategyParams s4 = StrategyParams(
-        CalculationsInitParams(15000, 12000, 1000, 500, 300, 100, 0), 1000, 300, 200, "s4"
-    );
+    StrategyParams[] strategies = [
+        StrategyParams(
+            CalculationsInitParams(16000, 12000, 300, 100, 100, 100), 1000, 500, 500, "s1", true
+        ),
+        StrategyParams(CalculationsInitParams(14000, 11500, 0, 500, 100, 100), 0, 0, 1000, "s2", true),
+        StrategyParams(
+            CalculationsInitParams(20000, 15000, 500, 1000, 0, 500), 500, 0, 1000, "s3", false
+        ),
+        StrategyParams(
+            CalculationsInitParams(15000, 13000, 1000, 500, 500, 500), 1000, 0, 200, "s4", false
+        )
+    ];
 
-    StrategiesTestHandler handler;
+    StrategiesTestHandler[] handlers;
+
     StrategiesTestCaller caller;
-    StrategyParams public target = s1;
-
-    Setup1 s;
 
     uint256 startTimestamp;
 
     function setUp() public {
-        s = new Setup1();
-        s.setParams(target.params, target.swapFee, target.rewarderFee, target.burntAtSwap);
-        s.setUp();
-        handler = new StrategiesTestHandler(s);
-        caller = new StrategiesTestCaller(handler);
+        for (uint8 i = 0; i < strategies.length; i++) {
+            if (!strategies[i].isEnabled) continue;
+
+            handlers.push(new StrategiesTestHandler(strategies[i]));
+        }
+        caller = new StrategiesTestCaller(handlers);
         targetContract(address(caller));
         targetSender(address(this));
         startTimestamp = block.timestamp;
@@ -50,37 +45,43 @@ contract StrategiesTest is Test {
     /// forge-config: default.invariant.depth = 2000
     /// forge-config: default.invariant.fail_on_revert = false
     function invariant_strategies() public {
-        StrategyData memory d = handler.getStrategyData();
-        console.log("Global counter", d.globalCounter);
+        StrategyData memory d = handlers[0].getStrategyData();
         if (d.globalCounter != 2000) return;
-        console.log("Generating report on iteration", d.globalCounter);
 
-        Report memory report = generateReport();
+        for (uint8 i = 0; i < handlers.length; i++) {
+            Report memory report = generateReport(handlers[i]);
 
-        bytes memory encodedReport = abi.encode(report);
+            bytes memory encodedReport = abi.encode(report);
 
-        string[] memory inputs = new string[](4);
-        inputs[0] = "npx";
-        inputs[1] = "ts-node";
-        inputs[2] = "scripts/decodeReport.ts";
-        inputs[3] = vm.toString(encodedReport);
+            string[] memory inputs = new string[](4);
+            inputs[0] = "npx";
+            inputs[1] = "ts-node";
+            inputs[2] = "test/invariant/scripts/decodeReport.ts";
+            inputs[3] = vm.toString(encodedReport);
 
-        bytes memory result = vm.ffi(inputs);
-        console.log(string(result));
+            bytes memory result = vm.ffi(inputs);
+            console.log(string(result));
+        }
     }
 
-    function generateReport() public view returns (Report memory report) {
+    function generateReport(StrategiesTestHandler handler)
+        public
+        view
+        returns (Report memory report)
+    {
         AdditionalData memory ad;
 
+        Setup1 s = handler.s();
+
         ad.secondsPassed = block.timestamp - startTimestamp;
-        ad.protocolRevenue = calculateProtocolRevenue();
-        ad.liquidityProviderRevenue = calculateLiquidityProviderRevenue();
+        ad.protocolRevenue = calculateProtocolRevenue(handler);
+        ad.liquidityProviderRevenue = calculateLiquidityProviderRevenue(handler);
         ad.hfThreshold = s.pool().liquidationHealthFactorThreshold();
         ad.hfUnrecoverableThreshold = s.pool().liquidationUnrecoverableHealthFactorThreshold();
         ad.pps = s.pool().pricePerShare();
 
         report.additionalData = ad;
-        report.strategyParams = target;
+        report.strategyParams = handler.getTargetStrategy();
         report.strategyData = handler.getStrategyData();
 
         return report;
@@ -88,12 +89,13 @@ contract StrategiesTest is Test {
 
     uint256 public constant WAD = 1e18;
 
-    function calculateLiquidityProviderRevenue()
+    function calculateLiquidityProviderRevenue(StrategiesTestHandler handler)
         internal
         view
         returns (uint256 liquidityProviderRevenue)
     {
         StrategyData memory d = handler.getStrategyData();
+        Setup1 s = handler.s();
 
         uint256 burnAtSwapTotalAmount =
             d.cumulativeAmount.swap * s.exchanger().burntAtSwap() / s.exchanger().PRECISION();
@@ -114,7 +116,12 @@ contract StrategiesTest is Test {
         }
     }
 
-    function calculateProtocolRevenue() internal view returns (uint256) {
+    function calculateProtocolRevenue(StrategiesTestHandler handler)
+        internal
+        view
+        returns (uint256)
+    {
+        Setup1 s = handler.s();
         address feeReceiver = s.pool().feeReceiver();
 
         uint256 synthsRevenue = 0;
