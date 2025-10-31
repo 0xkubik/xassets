@@ -20,7 +20,8 @@ remappings = [
 ]
 
 
-fs_permissions = [{ access = "read", path = "./test/invariant/oracle-data/"}]
+# fs_permissions = [{ access = "read", path = "./test/invariant/oracle-data/"}]
+fs_permissions = [{ access = "read-write", path = "./"}]
 
 
 [invariant]

@@ -22,6 +22,8 @@ import {ERC20Token, USDC} from "test/mock/ERC20Token.sol";
 
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 
+import "./DataTypes.sol";
+
 contract Setup1 is TestUtils, Deploy {
     Pool public pool;
     Provider public provider;

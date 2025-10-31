@@ -3,25 +3,6 @@ pragma solidity ^0.8.20;
 
 import "test/invariant/utils/Setup1.sol";
 
-struct Counters {
-    uint256 borrow;
-    uint256 repay;
-    uint256 supply;
-    uint256 withdraw;
-    uint256 swap;
-    uint256 skipTime;
-    uint256 liquidate;
-}
-
-struct StrategyData {
-    uint256 globalCounter;
-    uint256 cumulativeCollateralTVL;
-    uint256 cumulativeSyntheticAssetsTVL;
-    uint256 cumulativePricePerShareDelta;
-    Counters counters;
-    Counters cumulativeAmount;
-}
-
 contract StrategiesTestHandler is Test {
     uint256 public constant WAD = 1e18;
 
