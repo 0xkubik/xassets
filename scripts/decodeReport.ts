@@ -1,7 +1,9 @@
 import { AbiCoder } from "ethers"
 import fs from "fs"
+import path from "path"
 
 const strategiesUrl = "./out/Strategies.t.sol/StrategiesTest.json"
+const reportsDir = "./reports"
 
 function reportAbiType() {
   const strategies = JSON.parse(fs.readFileSync(strategiesUrl, "utf8"))
@@ -52,9 +54,41 @@ function main() {
 
     const reportObject = abiResultToObject(reportAbi.components, reportResult)
 
-    const jsonString = JSON.stringify(reportObject, null, 2)
+    const strategyName = reportObject.strategyParams.name
+    if (!strategyName) {
+      console.error("Could not find strategy name in report data.")
+      process.exit(1)
+    }
 
-    const t = JSON.parse(jsonString)
+    if (!fs.existsSync(reportsDir)) {
+      fs.mkdirSync(reportsDir, { recursive: true })
+    }
+
+    const filePath = path.join(reportsDir, `${strategyName}.json`)
+    let reports: any[] = []
+
+    if (fs.existsSync(filePath)) {
+      const fileContent = fs.readFileSync(filePath, "utf8")
+      if (fileContent) {
+        reports = JSON.parse(fileContent)
+      }
+    }
+
+    // Check if an identical report already exists to prevent duplicates
+    const reportString = JSON.stringify(reportObject)
+    const isDuplicate = reports.some(
+      (existingReport) => JSON.stringify(existingReport) === reportString
+    )
+
+    if (!isDuplicate) {
+      reports.push(reportObject)
+      fs.writeFileSync(filePath, JSON.stringify(reports, null, 2))
+      console.log(`Report for strategy '${strategyName}' saved to ${filePath}`)
+    } else {
+      console.log(
+        `Duplicate report for strategy '${strategyName}' detected. Skipping save.`
+      )
+    }
   } catch (error) {
     console.error("Error decoding data:", error)
     process.exit(1)

@@ -3,6 +3,25 @@ pragma solidity ^0.8.20;
 
 import "test/invariant/utils/Setup1.sol";
 
+contract StrategiesTestCaller {
+    StrategiesTestHandler public handler;
+
+    constructor(StrategiesTestHandler _handler) {
+        handler = _handler;
+    }
+
+    function call(
+        uint256 entropy1,
+        uint256 entropy2,
+        uint256 entropy3,
+        uint256 entropy4,
+        uint256 entropy5
+    ) public {
+        handler.incrementGlobalCounter();
+        try handler.executeAction(entropy1, entropy2, entropy3, entropy4, entropy5) {} catch {}
+    }
+}
+
 contract StrategiesTestHandler is Test {
     uint256 public constant WAD = 1e18;
 
@@ -31,6 +50,10 @@ contract StrategiesTestHandler is Test {
 
     function getStrategyData() public view returns (StrategyData memory) {
         return strategyData;
+    }
+
+    function incrementGlobalCounter() public {
+        strategyData.globalCounter++;
     }
 
     /* ======== ACTIONS (now internal) ======== */
@@ -237,7 +260,6 @@ contract StrategiesTestHandler is Test {
     /* ======== MODIFIERS ======== */
 
     modifier hook(uint256 index) {
-        strategyData.globalCounter++;
         strategyData.cumulativeCollateralTVL += s.calculateCollateralTVL();
         strategyData.cumulativeSyntheticAssetsTVL += s.calculateSyntheticAssetsTVL();
 
@@ -255,28 +277,30 @@ contract StrategiesTestHandler is Test {
     /* ======== ACTION DISPATCHER (NEW) ======== */
 
     // /// @notice The fuzzer will only call this function.
-    // function executeAction(
-    //     uint8 userIndex,
-    //     uint8 tokenIndex,
-    //     uint256 amount,
-    //     uint256 actionSelector, // its important for type to be as big as possible
-    //     uint8 synthInIndex,
-    //     uint8 synthOutIndex,
-    //     uint256 timeToSkip
-    // ) public {
-    //     uint256 action = actionSelector % 6;
-    //     if (action == 0) {
-    //         supply(userIndex, tokenIndex, amount);
-    //     } else if (action == 1) {
-    //         withdraw(userIndex, tokenIndex, amount);
-    //     } else if (action == 2) {
-    //         borrow(userIndex, amount);
-    //     } else if (action == 3) {
-    //         repay(userIndex, amount);
-    //     } else if (action == 4) {
-    //         skipTime(timeToSkip);
-    //     } else if (action == 5) {
-    //         swap(userIndex, synthInIndex, synthOutIndex, amount);
-    //     }
-    // }
+    function executeAction(
+        uint256 entropy1,
+        uint256 entropy2,
+        uint256 entropy3,
+        uint256 entropy4,
+        uint256 entropy5
+    ) public {
+        uint256 action = entropy1 % 8;
+        if (action == 0) {
+            supply(entropy2, entropy3, entropy4);
+        } else if (action == 1) {
+            withdraw(entropy2, entropy3, entropy4);
+        } else if (action == 2) {
+            borrow(entropy2, entropy3);
+        } else if (action == 3) {
+            repay(entropy2, entropy3);
+        } else if (action == 4) {
+            skipTime(entropy2);
+        } else if (action == 5) {
+            swap(entropy2, entropy3, entropy4, entropy5);
+        } else if (action == 6) {
+            swap2(entropy2, entropy3, entropy4, entropy5);
+        } else if (action == 7) {
+            swap3(entropy2, entropy3, entropy4, entropy5);
+        }
+    }
 }

@@ -19,6 +19,8 @@ struct StrategyData {
     uint256 cumulativeSyntheticAssetsTVL;
     uint256 cumulativePricePerShareDelta;
     Counters counters;
+    Counters reverts;
+    Counters discard;
     Counters cumulativeAmount;
 }
 
@@ -27,6 +29,7 @@ struct StrategyParams {
     uint256 swapFee;
     uint256 rewarderFee;
     uint256 burntAtSwap;
+    string name;
 }
 
 struct AdditionalData {

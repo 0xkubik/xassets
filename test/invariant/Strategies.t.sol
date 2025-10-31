@@ -10,20 +10,25 @@ import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 
 contract StrategiesTest is Test {
     // Balanced strategy
-    StrategyParams s1 =
-        StrategyParams(CalculationsInitParams(16000, 12000, 300, 1000, 100, 100, 0), 1000, 500, 500);
+    StrategyParams s1 = StrategyParams(
+        CalculationsInitParams(16000, 12000, 300, 1000, 100, 100, 0), 1000, 500, 500, "s1"
+    );
     // Maximum capital efficiency
-    StrategyParams s2 =
-        StrategyParams(CalculationsInitParams(14000, 11500, 100, 300, 100, 100, 0), 1000, 0, 1000);
+    StrategyParams s2 = StrategyParams(
+        CalculationsInitParams(14000, 11500, 100, 300, 100, 100, 0), 1000, 0, 1000, "s2"
+    );
     // Maximum protocol safety
-    StrategyParams s3 =
-        StrategyParams(CalculationsInitParams(20000, 15000, 1000, 1000, 1000, 100, 0), 500, 0, 300);
+    StrategyParams s3 = StrategyParams(
+        CalculationsInitParams(20000, 15000, 1000, 1000, 1000, 100, 0), 500, 0, 300, "s3"
+    );
     // Maximum protocol revenue
-    StrategyParams s4 =
-        StrategyParams(CalculationsInitParams(15000, 12000, 1000, 500, 300, 100, 0), 1000, 300, 200);
+    StrategyParams s4 = StrategyParams(
+        CalculationsInitParams(15000, 12000, 1000, 500, 300, 100, 0), 1000, 300, 200, "s4"
+    );
 
     StrategiesTestHandler handler;
-    StrategyParams public target = s2;
+    StrategiesTestCaller caller;
+    StrategyParams public target = s1;
 
     Setup1 s;
 
@@ -34,19 +39,21 @@ contract StrategiesTest is Test {
         s.setParams(target.params, target.swapFee, target.rewarderFee, target.burntAtSwap);
         s.setUp();
         handler = new StrategiesTestHandler(s);
-        targetContract(address(handler));
+        caller = new StrategiesTestCaller(handler);
+        targetContract(address(caller));
         targetSender(address(this));
         startTimestamp = block.timestamp;
         console.log("Start timestamp", startTimestamp);
     }
 
     /// forge-config: default.invariant.runs = 1
-    /// forge-config: default.invariant.depth = 100
+    /// forge-config: default.invariant.depth = 2000
     /// forge-config: default.invariant.fail_on_revert = false
     function invariant_strategies() public {
         StrategyData memory d = handler.getStrategyData();
-        console.log("Global counter", d.globalCounter - d.counters.liquidate);
-        // if (d.globalCounter - d.counters.liquidate < 1600) return;
+        console.log("Global counter", d.globalCounter);
+        if (d.globalCounter != 2000) return;
+        console.log("Generating report on iteration", d.globalCounter);
 
         Report memory report = generateReport();
 
@@ -57,8 +64,6 @@ contract StrategiesTest is Test {
         inputs[1] = "ts-node";
         inputs[2] = "scripts/decodeReport.ts";
         inputs[3] = vm.toString(encodedReport);
-
-        console.logBytes(encodedReport);
 
         bytes memory result = vm.ffi(inputs);
         console.log(string(result));
