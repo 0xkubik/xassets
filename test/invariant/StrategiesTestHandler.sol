@@ -17,7 +17,7 @@ struct StrategyData {
     uint256 globalCounter;
     uint256 cumulativeCollateralTVL;
     uint256 cumulativeSyntheticAssetsTVL;
-    uint256 cumulativeAverageHealthFactor;
+    uint256 cumulativePricePerShareDelta;
     Counters counters;
     Counters cumulativeAmount;
 }
@@ -54,8 +54,8 @@ contract StrategiesTestHandler is Test {
 
     /* ======== ACTIONS (now internal) ======== */
 
-    function skipTime() public {
-        uint256 timeToSkip = 7 days;
+    function skipTime(uint256 timeToSkip) public {
+        timeToSkip = _bound(timeToSkip, 1 days, 7 days);
         vm.assume(block.timestamp + timeToSkip < 1761053957);
         skip(timeToSkip);
         s.historicalOracle().updateCurrentPrices();
@@ -64,10 +64,14 @@ contract StrategiesTestHandler is Test {
         (address[] memory tokens, uint256[] memory shares) =
             s.poolDataProvider().findLiquidationOpportunity(s.getUsers());
 
+        uint256 unrecoverableThreshold = s.pool().liquidationUnrecoverableHealthFactorThreshold();
+
         for (uint256 i = 0; i < s.USER_COUNT(); i++) {
             if (shares[i] == 0) continue;
 
             uint256 hfBefore = s.pool().getHealthFactor(s.getUser(i));
+
+            if (hfBefore < unrecoverableThreshold) continue;
 
             vm.startPrank(s.liquidator());
             try s.pool().liquidate(s.getUser(i), tokens[i], 0, shares[i], address(this)) {
@@ -258,7 +262,14 @@ contract StrategiesTestHandler is Test {
 
         _setUpUser(index);
 
+        uint256 ppsBefore = s.pool().pricePerShare();
+
         _;
+
+        uint256 ppsAfter = s.pool().pricePerShare();
+
+        if (ppsAfter > ppsBefore) strategyData.cumulativePricePerShareDelta += ppsAfter - ppsBefore;
+        else strategyData.cumulativePricePerShareDelta += ppsBefore - ppsAfter;
     }
     /* ======== ACTION DISPATCHER (NEW) ======== */
 

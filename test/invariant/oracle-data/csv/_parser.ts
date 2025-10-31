@@ -23,6 +23,22 @@ const fifteenYearsAgoTimestamp =
   new Date(now.getFullYear() - 15, now.getMonth(), now.getDate()).getTime() /
   1000
 
+const addDataPointToBuckets = (
+  symbol: string,
+  dataPoint: { price: number; timestamp: number }
+) => {
+  // Add the data point to each relevant time-range object
+  if (dataPoint.timestamp >= fifteenYearsAgoTimestamp) {
+    prices15y[symbol].push(dataPoint)
+  }
+  if (dataPoint.timestamp >= tenYearsAgoTimestamp) {
+    prices10y[symbol].push(dataPoint)
+  }
+  if (dataPoint.timestamp >= fiveYearsAgoTimestamp) {
+    prices5y[symbol].push(dataPoint)
+  }
+}
+
 console.log(`Processing data for the following periods:`)
 console.log(
   `- 5 years: since ${new Date(fiveYearsAgoTimestamp * 1000).toDateString()}`
@@ -57,7 +73,9 @@ fs.readdir(csvDir, (err, files) => {
 
     const filePath = path.join(csvDir, file)
     const fileContent = fs.readFileSync(filePath, "utf8")
-    const lines = fileContent.split("\n").slice(1)
+    const lines = fileContent.split("\n").slice(1) // Assuming lines are sorted by date
+
+    const allDataPoints: { price: number; timestamp: number }[] = []
 
     lines.forEach((line) => {
       if (!line) return
@@ -70,22 +88,43 @@ fs.readdir(csvDir, (err, files) => {
         const price = parseFloat(priceStr)
 
         if (!isNaN(timestamp) && !isNaN(price) && price > 0) {
-          // Multiply price by 1e8 and round to the nearest integer
           const priceInt = Math.round(price * 1e8)
-          const dataPoint = { price: priceInt, timestamp: timestamp }
+          allDataPoints.push({ price: priceInt, timestamp: timestamp })
+        }
+      }
+    })
 
-          // Add the data point to each relevant time-range object
-          if (timestamp >= fifteenYearsAgoTimestamp) {
-            prices15y[symbol].push(dataPoint)
-          }
-          if (timestamp >= tenYearsAgoTimestamp) {
-            prices10y[symbol].push(dataPoint)
-          }
-          if (timestamp >= fiveYearsAgoTimestamp) {
-            prices5y[symbol].push(dataPoint)
+    // Sort by timestamp to ensure correct order for interpolation
+    allDataPoints.sort((a, b) => a.timestamp - b.timestamp)
+
+    let previousDataPoint: { price: number; timestamp: number } | null = null
+
+    allDataPoints.forEach((currentDataPoint) => {
+      if (previousDataPoint) {
+        const timeDiffSeconds =
+          currentDataPoint.timestamp - previousDataPoint.timestamp
+        const priceDiff = currentDataPoint.price - previousDataPoint.price
+        const daysDiff = Math.round(timeDiffSeconds / (60 * 60 * 24))
+
+        if (daysDiff > 1) {
+          for (let i = 1; i < daysDiff; i++) {
+            const interpolatedTimestamp =
+              previousDataPoint.timestamp + i * 60 * 60 * 24
+            const interpolatedPrice = Math.round(
+              previousDataPoint.price + (priceDiff * i) / daysDiff
+            )
+            const interpolatedDataPoint = {
+              price: interpolatedPrice,
+              timestamp: interpolatedTimestamp,
+            }
+            addDataPointToBuckets(symbol, interpolatedDataPoint)
           }
         }
       }
+
+      // Add the original data point from the CSV
+      addDataPointToBuckets(symbol, currentDataPoint)
+      previousDataPoint = currentDataPoint
     })
 
     console.log(
