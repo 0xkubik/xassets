@@ -3,42 +3,17 @@ pragma solidity ^0.8.20;
 
 import "test/invariant/utils/Setup1.sol";
 
-contract StrategiesTestCaller {
-    StrategiesTestHandler[] public handlers;
-
-    constructor(StrategiesTestHandler[] memory _handlers) {
-        handlers = _handlers;
-    }
-
-    function call(
-        uint256 entropy1,
-        uint256 entropy2,
-        uint256 entropy3,
-        uint256 entropy4,
-        uint256 entropy5
-    ) public {
-        for (uint8 i = 0; i < handlers.length; i++) {
-            handlers[i].incrementGlobalCounter();
-            // handlers[i].executeAction(entropy1, entropy2, entropy3, entropy4, entropy5);
-            try handlers[i].executeAction(entropy1, entropy2, entropy3, entropy4, entropy5) {}
-            catch {
-                handlers[i].increaseFailedCounter(entropy1);
-            }
-        }
-    }
-}
-
 contract StrategiesTestHandler is Test {
     uint256 public constant WAD = 1e18;
 
     Setup1 public s;
 
-    StrategyData strategyData;
-    StrategyParams targetStrategy;
+    Tick[] ticks;
+    Summary summary;
 
     constructor(StrategyParams memory _targetStrategy) {
-        targetStrategy = _targetStrategy;
         s = new Setup1(_targetStrategy.name);
+        summary.strategyParams = _targetStrategy;
         s.setParams(
             _targetStrategy.params,
             _targetStrategy.swapFee,
@@ -53,16 +28,16 @@ contract StrategiesTestHandler is Test {
         deal(address(s.xusd()), liquidator, 1e50, false);
     }
 
-    function getStrategyData() public view returns (StrategyData memory) {
-        return strategyData;
+    function getSummary() public view returns (Summary memory) {
+        return summary;
     }
 
-    function getTargetStrategy() public view returns (StrategyParams memory) {
-        return targetStrategy;
+    function getTicks() public view returns (Tick[] memory) {
+        return ticks;
     }
 
     function incrementGlobalCounter() public {
-        strategyData.globalCounter++;
+        summary.counters.globalCounter++;
     }
 
     /* ======== ACTIONS (now internal) ======== */
@@ -72,7 +47,7 @@ contract StrategiesTestHandler is Test {
         if (block.timestamp + timeToSkip >= 1761053957) return false;
         skip(timeToSkip);
         s.historicalOracle().updateCurrentPrices();
-        strategyData.succeeded.skipTime++;
+        summary.counters.succeeded.skipTime++;
 
         (address[] memory tokens, uint256[] memory shares) =
             s.poolDataProvider().findLiquidationOpportunity(s.getUsers());
@@ -88,7 +63,7 @@ contract StrategiesTestHandler is Test {
 
             vm.startPrank(s.liquidator());
             try s.pool().liquidate(s.getUser(i), tokens[i], 0, shares[i], address(this)) {
-                strategyData.succeeded.liquidate++;
+                summary.counters.succeeded.liquidate++;
                 console.log(
                     unicode"✅ LIQUIDATED",
                     i,
@@ -127,9 +102,9 @@ contract StrategiesTestHandler is Test {
 
         vm.startPrank(user);
         s.pool().withdraw(s.getCollaterals(ti), withdrawAmount, user);
-        strategyData.succeeded.withdraw++;
-        strategyData.cumulativeAmount.withdraw +=
-            withdrawAmount * s.historicalOracle().getPrice(s.getCollaterals(ti)) / 1e8;
+        summary.counters.succeeded.withdraw++;
+        summary.counters.cumulativeAmount.withdraw += withdrawAmount
+            * s.historicalOracle().getPrice(s.getCollaterals(ti)) / 1e8;
 
         return true;
     }
@@ -145,8 +120,8 @@ contract StrategiesTestHandler is Test {
 
         vm.startPrank(user);
         s.pool().borrow(borrowAmount, type(uint256).max, user);
-        strategyData.succeeded.borrow++;
-        strategyData.cumulativeAmount.borrow += borrowAmount;
+        summary.counters.succeeded.borrow++;
+        summary.counters.cumulativeAmount.borrow += borrowAmount;
 
         return true;
     }
@@ -165,9 +140,9 @@ contract StrategiesTestHandler is Test {
 
         vm.startPrank(user);
         s.pool().supply(token, supplyAmount);
-        strategyData.succeeded.supply++;
-        strategyData.cumulativeAmount.supply +=
-            supplyAmount * s.historicalOracle().getPrice(token) / 1e8;
+        summary.counters.succeeded.supply++;
+        summary.counters.cumulativeAmount.supply += supplyAmount
+            * s.historicalOracle().getPrice(token) / 1e8;
 
         return true;
     }
@@ -187,9 +162,9 @@ contract StrategiesTestHandler is Test {
 
         vm.startPrank(user);
         s.pool().repay(repaySharesAmount, type(uint256).max);
-        strategyData.succeeded.repay++;
-        strategyData.cumulativeAmount.repay +=
-            repayAmount * s.historicalOracle().getPrice(address(s.xusd())) / 1e8;
+        summary.counters.succeeded.repay++;
+        summary.counters.cumulativeAmount.repay += repayAmount
+            * s.historicalOracle().getPrice(address(s.xusd())) / 1e8;
 
         return true;
     }
@@ -230,9 +205,9 @@ contract StrategiesTestHandler is Test {
             synthIn, synthOut, swapAmount, 0, user
         );
         s.exchanger().finishSwap(user, synthOut, user);
-        strategyData.succeeded.swap++;
-        strategyData.cumulativeAmount.swap +=
-            swapAmount * s.historicalOracle().getPrice(synthIn) / 1e8;
+        summary.counters.succeeded.swap++;
+        summary.counters.cumulativeAmount.swap += swapAmount
+            * s.historicalOracle().getPrice(synthIn) / 1e8;
 
         return true;
     }
@@ -253,6 +228,95 @@ contract StrategiesTestHandler is Test {
         uint256 amountEntropy
     ) public returns (bool) {
         return swap(userIndex, synthInIndex, synthOutIndex, amountEntropy);
+    }
+
+    /* ======== MODIFIERS ======== */
+
+    modifier hook(uint256 index) {
+        _setUpUser(index);
+
+        _;
+
+        Tick memory tick = Tick({
+            timestamp: block.timestamp,
+            protocolRevenue: calculateProtocolRevenue(),
+            liquidityProviderRevenue: calculateLiquidityProviderRevenue(),
+            avgHF: calculateAvgHF(),
+            pps: s.pool().pricePerShare(),
+            syntheticAssetsTVL: calculateSyntheticAssetsTVL(),
+            collateralTVL: calculateCollateralTVL()
+        });
+
+        ticks.push(tick);
+    }
+
+    function calculateAvgHF() public view returns (uint256 avgHF) {
+        for (uint8 i = 0; i < s.USER_COUNT(); i++) {
+            address user = s.getUser(i);
+            if (!s.pool().isPositionExist(user)) continue;
+            avgHF += s.pool().getHealthFactor(user);
+        }
+        avgHF /= s.USER_COUNT();
+    }
+
+    function calculateLiquidityProviderRevenue()
+        internal
+        view
+        returns (uint256 liquidityProviderRevenue)
+    {
+        uint256 burnAtSwapTotalAmount = summary.counters.cumulativeAmount.swap
+            * summary.strategyParams.burntAtSwap / s.exchanger().PRECISION();
+
+        liquidityProviderRevenue = burnAtSwapTotalAmount;
+
+        address[] memory rewardTokens = s.debtShares().rewardTokens();
+        for (uint8 i = 0; i < rewardTokens.length; i++) {
+            uint256 rewardTokenBalance =
+                ERC20Token(rewardTokens[i]).balanceOf(address(s.debtShares()));
+            uint256 rewardTokenPrice = s.historicalOracle().getPrice(rewardTokens[i]);
+            uint256 rewardTokenPrecision = 10 ** ERC20Token(rewardTokens[i]).decimals();
+            liquidityProviderRevenue += Math.mulDiv(
+                rewardTokenBalance,
+                rewardTokenPrice * WAD,
+                rewardTokenPrecision * s.historicalOracle().precision()
+            );
+        }
+    }
+
+    function calculateProtocolRevenue() internal view returns (uint256 protocolRevenue) {
+        address feeReceiver = s.pool().feeReceiver();
+
+        address[] memory synths = s.exchanger().synths();
+        for (uint8 i = 0; i < synths.length; i++) {
+            uint256 synthBalance = ERC20Token(synths[i]).balanceOf(feeReceiver);
+            uint256 synthPrice = s.historicalOracle().getPrice(synths[i]);
+
+            protocolRevenue += Math.mulDiv(
+                synthBalance, synthPrice, s.historicalOracle().precision()
+            );
+        }
+
+        address[] memory collateralTokens = s.pool().collateralTokens();
+        for (uint8 i = 0; i < collateralTokens.length; i++) {
+            uint256 collateralTokenBalance = ERC20Token(collateralTokens[i]).balanceOf(feeReceiver);
+            uint256 collateralTokenPrice = s.historicalOracle().getPrice(collateralTokens[i]);
+
+            protocolRevenue += Math.mulDiv(
+                collateralTokenBalance, collateralTokenPrice, s.historicalOracle().precision()
+            );
+        }
+    }
+
+    function calculateCollateralTVL() public view returns (uint256 tvl) {
+        for (uint8 i = 0; i < s.USER_COUNT(); i++) {
+            address user = s.getUser(i);
+            if (!s.pool().isPositionExist(user)) continue;
+            tvl += s.pool().totalPositionCollateralValue(s.pool().getPosition(user).collaterals);
+        }
+    }
+
+    function calculateSyntheticAssetsTVL() public view returns (uint256) {
+        return s.pool().totalFundsOnPlatforms();
     }
 
     /* ======== HELPERS ======== */
@@ -286,26 +350,6 @@ contract StrategiesTestHandler is Test {
         vm.stopPrank();
     }
 
-    /* ======== MODIFIERS ======== */
-
-    modifier hook(uint256 index) {
-        strategyData.cumulativeCollateralTVL += s.calculateCollateralTVL();
-        strategyData.cumulativeSyntheticAssetsTVL += s.calculateSyntheticAssetsTVL();
-
-        _setUpUser(index);
-
-        uint256 ppsBefore = s.pool().pricePerShare();
-
-        _;
-
-        uint256 ppsAfter = s.pool().pricePerShare();
-
-        if (ppsAfter > ppsBefore) strategyData.cumulativePricePerShareDelta += ppsAfter - ppsBefore;
-        else strategyData.cumulativePricePerShareDelta += ppsBefore - ppsAfter;
-    }
-    /* ======== ACTION DISPATCHER (NEW) ======== */
-
-    // /// @notice The fuzzer will only call this function.
     function executeAction(
         uint256 entropy1,
         uint256 entropy2,
@@ -315,41 +359,66 @@ contract StrategiesTestHandler is Test {
     ) public {
         uint256 action = entropy1 % 8;
         if (action == 0) {
-            if (supply(entropy2, entropy3, entropy4)) strategyData.succeeded.supply++;
-            else strategyData.skipped.supply++;
+            if (supply(entropy2, entropy3, entropy4)) summary.counters.succeeded.supply++;
+            else summary.counters.skipped.supply++;
         } else if (action == 1) {
-            if (withdraw(entropy2, entropy3, entropy4)) strategyData.succeeded.withdraw++;
-            else strategyData.skipped.withdraw++;
+            if (withdraw(entropy2, entropy3, entropy4)) summary.counters.succeeded.withdraw++;
+            else summary.counters.skipped.withdraw++;
         } else if (action == 2) {
-            if (borrow(entropy2, entropy3)) strategyData.succeeded.borrow++;
-            else strategyData.skipped.borrow++;
+            if (borrow(entropy2, entropy3)) summary.counters.succeeded.borrow++;
+            else summary.counters.skipped.borrow++;
         } else if (action == 3) {
-            if (repay(entropy2, entropy3)) strategyData.succeeded.repay++;
-            else strategyData.skipped.repay++;
+            if (repay(entropy2, entropy3)) summary.counters.succeeded.repay++;
+            else summary.counters.skipped.repay++;
         } else if (action == 4) {
-            if (skipTime(entropy2)) strategyData.succeeded.skipTime++;
-            else strategyData.skipped.skipTime++;
+            if (skipTime(entropy2)) summary.counters.succeeded.skipTime++;
+            else summary.counters.skipped.skipTime++;
         } else if (action == 5) {
-            if (swap(entropy2, entropy3, entropy4, entropy5)) strategyData.succeeded.swap++;
-            else strategyData.skipped.swap++;
+            if (swap(entropy2, entropy3, entropy4, entropy5)) summary.counters.succeeded.swap++;
+            else summary.counters.skipped.swap++;
         } else if (action == 6) {
-            if (swap2(entropy2, entropy3, entropy4, entropy5)) strategyData.succeeded.swap++;
-            else strategyData.skipped.swap++;
+            if (swap2(entropy2, entropy3, entropy4, entropy5)) summary.counters.succeeded.swap++;
+            else summary.counters.skipped.swap++;
         } else if (action == 7) {
-            if (swap3(entropy2, entropy3, entropy4, entropy5)) strategyData.succeeded.swap++;
-            else strategyData.skipped.swap++;
+            if (swap3(entropy2, entropy3, entropy4, entropy5)) summary.counters.succeeded.swap++;
+            else summary.counters.skipped.swap++;
         }
     }
 
     function increaseFailedCounter(uint256 entropy1) public {
         uint256 action = entropy1 % 8;
-        if (action == 0) strategyData.failed.supply++;
-        else if (action == 1) strategyData.failed.withdraw++;
-        else if (action == 2) strategyData.failed.borrow++;
-        else if (action == 3) strategyData.failed.repay++;
-        else if (action == 4) strategyData.failed.skipTime++;
-        else if (action == 5) strategyData.failed.swap++;
-        else if (action == 6) strategyData.failed.swap++;
-        else if (action == 7) strategyData.failed.swap++;
+        if (action == 0) summary.counters.failed.supply++;
+        else if (action == 1) summary.counters.failed.withdraw++;
+        else if (action == 2) summary.counters.failed.borrow++;
+        else if (action == 3) summary.counters.failed.repay++;
+        else if (action == 4) summary.counters.failed.skipTime++;
+        else if (action == 5) summary.counters.failed.swap++;
+        else if (action == 6) summary.counters.failed.swap++;
+        else if (action == 7) summary.counters.failed.swap++;
+    }
+}
+
+contract StrategiesTestCaller {
+    StrategiesTestHandler[] public handlers;
+
+    constructor(StrategiesTestHandler[] memory _handlers) {
+        handlers = _handlers;
+    }
+
+    function call(
+        uint256 entropy1,
+        uint256 entropy2,
+        uint256 entropy3,
+        uint256 entropy4,
+        uint256 entropy5
+    ) public {
+        for (uint8 i = 0; i < handlers.length; i++) {
+            handlers[i].incrementGlobalCounter();
+            // handlers[i].executeAction(entropy1, entropy2, entropy3, entropy4, entropy5);
+            try handlers[i].executeAction(entropy1, entropy2, entropy3, entropy4, entropy5) {}
+            catch {
+                handlers[i].increaseFailedCounter(entropy1);
+            }
+        }
     }
 }

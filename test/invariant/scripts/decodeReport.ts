@@ -7,8 +7,7 @@ const reportsDir = "./test/invariant/reports/json"
 
 function reportAbiType() {
   const strategies = JSON.parse(fs.readFileSync(strategiesUrl, "utf8"))
-  return strategies.abi.find((abi: any) => abi.name === "generateReport")
-    .outputs
+  return strategies.abi.find((abi: any) => abi.name === "getReport").outputs
 }
 
 function abiResultToObject(abiComponents: any[], resultData: any): any {
@@ -45,16 +44,15 @@ function main() {
   }
 
   try {
-    const abiCoder = new AbiCoder()
     const outputsAbi = reportAbiType()
-    const decoded = abiCoder.decode(outputsAbi, encodedData)
+    const decoded = new AbiCoder().decode(outputsAbi, encodedData)
 
     const reportResult = decoded[0]
     const reportAbi = outputsAbi[0]
 
     const reportObject = abiResultToObject(reportAbi.components, reportResult)
 
-    const strategyName = reportObject.strategyParams.name
+    const strategyName = reportObject.summary.strategyParams.name
     if (!strategyName) {
       console.error("Could not find strategy name in report data.")
       process.exit(1)

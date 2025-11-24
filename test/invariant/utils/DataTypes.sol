@@ -3,7 +3,7 @@ pragma solidity ^0.8.20;
 
 import {CalculationsInitParams} from "src/modules/pool/_Calculations.sol";
 
-struct Counters {
+struct Actions {
     uint256 borrow;
     uint256 repay;
     uint256 supply;
@@ -13,15 +13,12 @@ struct Counters {
     uint256 liquidate;
 }
 
-struct StrategyData {
+struct Counters {
     uint256 globalCounter;
-    uint256 cumulativeCollateralTVL;
-    uint256 cumulativeSyntheticAssetsTVL;
-    uint256 cumulativePricePerShareDelta;
-    Counters succeeded;
-    Counters failed;
-    Counters skipped;
-    Counters cumulativeAmount;
+    Actions succeeded;
+    Actions failed;
+    Actions skipped;
+    Actions cumulativeAmount;
 }
 
 struct StrategyParams {
@@ -33,17 +30,25 @@ struct StrategyParams {
     bool isEnabled;
 }
 
-struct AdditionalData {
+struct Summary {
     uint256 secondsPassed;
-    uint256 protocolRevenue;
-    uint256 liquidityProviderRevenue;
     uint256 hfThreshold;
     uint256 hfUnrecoverableThreshold;
+    Counters counters;
+    StrategyParams strategyParams;
+}
+
+struct Tick {
+    uint256 timestamp;
+    uint256 protocolRevenue;
+    uint256 liquidityProviderRevenue;
+    uint256 avgHF;
     uint256 pps;
+    uint256 syntheticAssetsTVL;
+    uint256 collateralTVL;
 }
 
 struct Report {
-    StrategyParams strategyParams;
-    StrategyData strategyData;
-    AdditionalData additionalData;
+    Tick[] ticks;
+    Summary summary;
 }

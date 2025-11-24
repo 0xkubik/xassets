@@ -61,7 +61,7 @@ contract Setup1 is TestUtils, Deploy {
 
         user0 = address(uint160(entropy));
         liquidator = address(uint160(entropy) << 40);
-        feeReceiver = address(uint160(entropy) << 40);
+        feeReceiver = address(uint160(entropy) << 41);
     }
 
     function _setUp() internal override {
@@ -182,18 +182,6 @@ contract Setup1 is TestUtils, Deploy {
 
     function boundUint256(uint256 input) public pure returns (uint256) {
         return _bound(input, type(uint8).max, type(uint248).max);
-    }
-
-    function calculateCollateralTVL() public view returns (uint256 tvl) {
-        for (uint8 i = 0; i < USER_COUNT; i++) {
-            address user = getUser(i);
-            if (!pool.isPositionExist(user)) continue;
-            tvl += pool.totalPositionCollateralValue(pool.getPosition(user).collaterals);
-        }
-    }
-
-    function calculateSyntheticAssetsTVL() public view returns (uint256) {
-        return pool.totalFundsOnPlatforms();
     }
 
     receive() external payable {}
