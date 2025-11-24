@@ -237,14 +237,24 @@ contract StrategiesTestHandler is Test {
 
         _;
 
+        // Tick memory tick = Tick({
+        //     timestamp: block.timestamp,
+        //     protocolRevenue: calculateProtocolRevenue(),
+        //     liquidityProviderRevenue: calculateLiquidityProviderRevenue(),
+        //     avgHF: calculateAvgHF(),
+        //     pps: s.pool().pricePerShare(),
+        //     syntheticAssetsTVL: calculateSyntheticAssetsTVL(),
+        //     collateralTVL: calculateCollateralTVL()
+        // });
+
         Tick memory tick = Tick({
             timestamp: block.timestamp,
-            protocolRevenue: calculateProtocolRevenue(),
-            liquidityProviderRevenue: calculateLiquidityProviderRevenue(),
-            avgHF: calculateAvgHF(),
-            pps: s.pool().pricePerShare(),
-            syntheticAssetsTVL: calculateSyntheticAssetsTVL(),
-            collateralTVL: calculateCollateralTVL()
+            protocolRevenue: 0,
+            liquidityProviderRevenue: 0,
+            avgHF: 0,
+            pps: 0,
+            syntheticAssetsTVL: 0,
+            collateralTVL: 0
         });
 
         ticks.push(tick);

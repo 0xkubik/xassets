@@ -44,11 +44,11 @@ contract StrategiesTest is Test {
     }
 
     /// forge-config: default.invariant.runs = 1
-    /// forge-config: default.invariant.depth = 200
+    /// forge-config: default.invariant.depth = 2000
     /// forge-config: default.invariant.fail_on_revert = false
     function invariant_strategies() public {
         Summary memory summary = handlers[0].getSummary();
-        if (summary.counters.globalCounter != 200) return;
+        if (summary.counters.globalCounter != 2000) return;
 
         for (uint8 i = 0; i < handlers.length; i++) {
             Report memory report = getReport(handlers[i]);
