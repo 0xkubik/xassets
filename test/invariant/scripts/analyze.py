@@ -14,7 +14,9 @@ WAD = 1e18
 if not os.path.exists(OUTPUT_DIR):
     os.makedirs(OUTPUT_DIR)
 
-def load_data():
+import sys
+
+def load_data(run_index=0):
     strategies = []
     files = glob.glob(f"{JSON_DIR}*.json")
     
@@ -23,9 +25,13 @@ def load_data():
     for f in files:
         with open(f, 'r') as file:
             data = json.load(file)
-            # Обычно в файле массив, берем первый элемент если это так
+            # Если в файле массив, берем элемент по индексу run_index
             if isinstance(data, list):
-                data = data[0]
+                if len(data) > run_index:
+                    data = data[run_index]
+                else:
+                    print(f"Warning: Run index {run_index} out of range for {f}. Using last run.")
+                    data = data[-1]
             
             name = data['summary']['strategyParams']['name']
             ticks = data['ticks']
@@ -53,6 +59,13 @@ def load_data():
             # или оставим как есть если это уже float. Обычно PPS ~ 1.0
             if 'pps' in df.columns:
                 df['pps'] = df['pps'].astype(float) / WAD
+            
+            # Расчет эффективности капитала (Capital Efficiency)
+            if 'syntheticAssetsTVL' in df.columns and 'collateralTVL' in df.columns:
+                df['capitalEfficiency'] = df.apply(
+                    lambda row: row['syntheticAssetsTVL'] / row['collateralTVL'] if row['collateralTVL'] > 0 else 0, 
+                    axis=1
+                )
 
             strategies.append({
                 'name': name,
@@ -61,6 +74,8 @@ def load_data():
             })
             
     return strategies
+
+import matplotlib.ticker as ticker
 
 def plot_metric(strategies, metric_col, title, ylabel, filename):
     plt.figure(figsize=(12, 6))
@@ -79,6 +94,14 @@ def plot_metric(strategies, metric_col, title, ylabel, filename):
     plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%Y-%m-%d'))
     plt.gcf().autofmt_xdate()
     
+    # Отключаем научную нотацию (1e7 и т.д.) и используем обычные числа
+    if metric_col == 'pps' or metric_col == 'capitalEfficiency':
+        # Для PPS и Capital Efficiency показываем 4 знака после запятой
+        plt.gca().yaxis.set_major_formatter(ticker.StrMethodFormatter('{x:,.4f}'))
+    else:
+        # Для остальных метрик (большие числа) - без дробной части
+        plt.gca().yaxis.set_major_formatter(ticker.StrMethodFormatter('{x:,.0f}'))
+
     plt.savefig(f"{OUTPUT_DIR}{filename}.png")
     print(f"Saved chart: {filename}.png")
     plt.close()
@@ -126,7 +149,16 @@ def calculate_score(strategy):
     }
 
 def main():
-    strategies = load_data()
+    # Получаем индекс прогона из аргументов командной строки
+    run_index = 0
+    if len(sys.argv) > 1:
+        try:
+            run_index = int(sys.argv[1])
+            print(f"Using run index: {run_index}")
+        except ValueError:
+            print("Invalid run index provided. Using default 0.")
+
+    strategies = load_data(run_index)
     
     if not strategies:
         print("No strategies found.")
@@ -138,6 +170,7 @@ def main():
     plot_metric(strategies, 'protocolRevenue', 'Protocol Revenue', 'USD', 'protocol_revenue')
     plot_metric(strategies, 'avgHF', 'Average Health Factor (Risk)', 'HF', 'avg_hf')
     plot_metric(strategies, 'pps', 'Price Per Share (LP Value)', 'PPS', 'pps')
+    plot_metric(strategies, 'capitalEfficiency', 'Capital Efficiency', 'Ratio', 'capital_efficiency')
     
     # 2. Считаем эффективность
     scores = []
@@ -151,8 +184,5 @@ def main():
     print("\n=== STRATEGY RANKING ===")
     print(scores_df.to_string(index=False))
     
-    # Сохраняем отчет в CSV
-    scores_df.to_csv(f"{OUTPUT_DIR}ranking.csv", index=False)
-
 if __name__ == "__main__":
     main()

@@ -1,0 +1,2342 @@
+[
+  {
+    "ticks": [
+      {
+        "timestamp": "1604984400",
+        "protocolRevenue": "43333333333333333333332",
+        "liquidityProviderRevenue": "7792776169660983260",
+        "avgHF": "5451194088884466872",
+        "pps": "999987127066240650",
+        "syntheticAssetsTVL": "866659100055607078592793",
+        "collateralTVL": "6172735516277235611589458"
+      },
+      {
+        "timestamp": "1605589200",
+        "protocolRevenue": "279968788108276633383121",
+        "liquidityProviderRevenue": "4627443176834240642074",
+        "avgHF": "4506994540583036531",
+        "pps": "995717659342014014",
+        "syntheticAssetsTVL": "5173386994186013807024376",
+        "collateralTVL": "21182736516277219269303740"
+      },
+      {
+        "timestamp": "1606194000",
+        "protocolRevenue": "409084789667588961417367",
+        "liquidityProviderRevenue": "8422789589641223206637",
+        "avgHF": "4502687177085648896",
+        "pps": "993952258947380019",
+        "syntheticAssetsTVL": "6670883338520602971906178",
+        "collateralTVL": "38112737516277176786875166"
+      },
+      {
+        "timestamp": "1606798800",
+        "protocolRevenue": "485751406334255628084132",
+        "liquidityProviderRevenue": "8941214263388695212183",
+        "avgHF": "4738444002350960440",
+        "pps": "993931311639478128",
+        "syntheticAssetsTVL": "8181899310037751252417434",
+        "collateralTVL": "45012737516277176786875166"
+      },
+      {
+        "timestamp": "1607403600",
+        "protocolRevenue": "633751356430856979758954",
+        "liquidityProviderRevenue": "8941214263388695212183",
+        "avgHF": "4572316840600522070",
+        "pps": "994018162560551184",
+        "syntheticAssetsTVL": "11142871904530516430364046",
+        "collateralTVL": "58660304982891823100113878"
+      },
+      {
+        "timestamp": "1608008400",
+        "protocolRevenue": "830613997786803929258337",
+        "liquidityProviderRevenue": "18816288568452312331746",
+        "avgHF": "4751860784602617045",
+        "pps": "994526574421434086",
+        "syntheticAssetsTVL": "14529077903650757893908340",
+        "collateralTVL": "83650088948155868439724489"
+      },
+      {
+        "timestamp": "1608613200",
+        "protocolRevenue": "830613997786803929258337",
+        "liquidityProviderRevenue": "18816288568452312331746",
+        "avgHF": "4756357888536970583",
+        "pps": "995350237029606241",
+        "syntheticAssetsTVL": "14541110823140535477050967",
+        "collateralTVL": "83664277426625796381143699"
+      },
+      {
+        "timestamp": "1609218000",
+        "protocolRevenue": "991613997786803929258334",
+        "liquidityProviderRevenue": "25328105046278895526540",
+        "avgHF": "4763267052192300105",
+        "pps": "995147066241909356",
+        "syntheticAssetsTVL": "17137209033477974407095857",
+        "collateralTVL": "105802030943408704482379674"
+      },
+      {
+        "timestamp": "1609822800",
+        "protocolRevenue": "1048428869237020374611983",
+        "liquidityProviderRevenue": "25328107736316586450639",
+        "avgHF": "4878015375452583550",
+        "pps": "995209165112335587",
+        "syntheticAssetsTVL": "17915555974345784665974363",
+        "collateralTVL": "114321611869029521397995579"
+      },
+      {
+        "timestamp": "1610427600",
+        "protocolRevenue": "1048428869237020374611983",
+        "liquidityProviderRevenue": "25328107736316804531286",
+        "avgHF": "4888335647120310417",
+        "pps": "994115512769360163",
+        "syntheticAssetsTVL": "17895868264009195288121160",
+        "collateralTVL": "114335769149069875864950336"
+      },
+      {
+        "timestamp": "1611032400",
+        "protocolRevenue": "1102554594097299346359642",
+        "liquidityProviderRevenue": "35219416187327976021800",
+        "avgHF": "4840531077160791767",
+        "pps": "992406313385487438",
+        "syntheticAssetsTVL": "18943456301086281011347981",
+        "collateralTVL": "121590274345129524261525223"
+      },
+      {
+        "timestamp": "1611637200",
+        "protocolRevenue": "1243676053830578695942294",
+        "liquidityProviderRevenue": "36585081447229180704095",
+        "avgHF": "4547004669947006788",
+        "pps": "994641423894966734",
+        "syntheticAssetsTVL": "21684911284174871047441782",
+        "collateralTVL": "125714119152728026551955030"
+      },
+      {
+        "timestamp": "1612242000",
+        "protocolRevenue": "1431266489564463458063934",
+        "liquidityProviderRevenue": "36585081447229180704095",
+        "avgHF": "4521790089045549652",
+        "pps": "993291302300191134",
+        "syntheticAssetsTVL": "25398068289524966046885574",
+        "collateralTVL": "134899394814113881283582668"
+      },
+      {
+        "timestamp": "1612846800",
+        "protocolRevenue": "1431266489564463458063934",
+        "liquidityProviderRevenue": "36585081447229180704095",
+        "avgHF": "4544204289225609382",
+        "pps": "993305325283557016",
+        "syntheticAssetsTVL": "25398426851699350118616856",
+        "collateralTVL": "134950001977316018294688713"
+      },
+      {
+        "timestamp": "1613451600",
+        "protocolRevenue": "1474933156231130124730600",
+        "liquidityProviderRevenue": "42385387200374078701743",
+        "avgHF": "4579311396799497381",
+        "pps": "992839680748962649",
+        "syntheticAssetsTVL": "25812274866366658043480602",
+        "collateralTVL": "141507039843483817918118661"
+      },
+      {
+        "timestamp": "1614056400",
+        "protocolRevenue": "1502599822897796791397266",
+        "liquidityProviderRevenue": "42385387200374078701743",
+        "avgHF": "4564065531516452500",
+        "pps": "991014762908503395",
+        "syntheticAssetsTVL": "26317146127009771110830874",
+        "collateralTVL": "143510671910094831471792337"
+      },
+      {
+        "timestamp": "1614661200",
+        "protocolRevenue": "1696713545295208797912713",
+        "liquidityProviderRevenue": "53834059125250359633218",
+        "avgHF": "4428023029409050228",
+        "pps": "989977922878229185",
+        "syntheticAssetsTVL": "28825218943126480811493972",
+        "collateralTVL": "156847885040646665788305891"
+      },
+      {
+        "timestamp": "1615266000",
+        "protocolRevenue": "1696713545295208797912713",
+        "liquidityProviderRevenue": "53834059125250359633218",
+        "avgHF": "4432315528577399813",
+        "pps": "989059667136707327",
+        "syntheticAssetsTVL": "28798482061239058870327046",
+        "collateralTVL": "156858528491629102647952036"
+      },
+      {
+        "timestamp": "1615870800",
+        "protocolRevenue": "1718380211961875464579379",
+        "liquidityProviderRevenue": "53834059125250359633218",
+        "avgHF": "4451222323043845871",
+        "pps": "989920884319868983",
+        "syntheticAssetsTVL": "29257268805068541270192906",
+        "collateralTVL": "160122799758564986345345407"
+      },
+      {
+        "timestamp": "1616475600",
+        "protocolRevenue": "1744046878628542131246045",
+        "liquidityProviderRevenue": "55342959073823549672409",
+        "avgHF": "4485280602799797703",
+        "pps": "989952731844786294",
+        "syntheticAssetsTVL": "29771576585702893572127374",
+        "collateralTVL": "163967483260633130173282221"
+      },
+      {
+        "timestamp": "1617080400",
+        "protocolRevenue": "1829105570659653954817681",
+        "liquidityProviderRevenue": "55342959074352012428233",
+        "avgHF": "4385133217140851947",
+        "pps": "989227044665338053",
+        "syntheticAssetsTVL": "30860108649392375224171288",
+        "collateralTVL": "167986586839029294226874593"
+      },
+      {
+        "timestamp": "1617685200",
+        "protocolRevenue": "1829105570659653954817681",
+        "liquidityProviderRevenue": "55342959074352012428233",
+        "avgHF": "4376913897554968819",
+        "pps": "990650157673757510",
+        "syntheticAssetsTVL": "30904504344290754813332316",
+        "collateralTVL": "167992274035749790502113449"
+      },
+      {
+        "timestamp": "1618290000",
+        "protocolRevenue": "1829105570659653954817681",
+        "liquidityProviderRevenue": "55342959074352012428233",
+        "avgHF": "4367607743175219627",
+        "pps": "992076696473312193",
+        "syntheticAssetsTVL": "30949006910798855698549076",
+        "collateralTVL": "167995146378823391054448091"
+      },
+      {
+        "timestamp": "1618894800",
+        "protocolRevenue": "1829105570659653954817681",
+        "liquidityProviderRevenue": "55342959074352012428233",
+        "avgHF": "4354851577353657322",
+        "pps": "992546834179713578",
+        "syntheticAssetsTVL": "30963673413072488128855406",
+        "collateralTVL": "167978313477697760998519837"
+      },
+      {
+        "timestamp": "1619499600",
+        "protocolRevenue": "1844438903992987288151014",
+        "liquidityProviderRevenue": "55342959074352012428233",
+        "avgHF": "4320484322440800234",
+        "pps": "992803638132617783",
+        "syntheticAssetsTVL": "31278430727620544151281384",
+        "collateralTVL": "169391708522525867915548116"
+      },
+      {
+        "timestamp": "1620104400",
+        "protocolRevenue": "1983558181899120783994068",
+        "liquidityProviderRevenue": "55342959074355747166193",
+        "avgHF": "4264543146221584810",
+        "pps": "992697926155209062",
+        "syntheticAssetsTVL": "32071179579299232876562887",
+        "collateralTVL": "174022036751404664899194880"
+      },
+      {
+        "timestamp": "1620709200",
+        "protocolRevenue": "2025626873294567946856519",
+        "liquidityProviderRevenue": "62384055083003311702200",
+        "avgHF": "4185505194449150094",
+        "pps": "992298063376661368",
+        "syntheticAssetsTVL": "32411285402428266241694673",
+        "collateralTVL": "171055648469063980414503192"
+      },
+      {
+        "timestamp": "1621314000",
+        "protocolRevenue": "2191875966866682675209712",
+        "liquidityProviderRevenue": "62384055083003378722968",
+        "avgHF": "3998100599657277539",
+        "pps": "993432603674611607",
+        "syntheticAssetsTVL": "34636047448763996331165313",
+        "collateralTVL": "170257354872184618028516731"
+      },
+      {
+        "timestamp": "1621918800",
+        "protocolRevenue": "2191875966866682675209712",
+        "liquidityProviderRevenue": "62384055083003378722968",
+        "avgHF": "3982666069974611009",
+        "pps": "994657111405733767",
+        "syntheticAssetsTVL": "34678739935118528275160675",
+        "collateralTVL": "170238585761222551732079804"
+      },
+      {
+        "timestamp": "1622523600",
+        "protocolRevenue": "2206343788349953298016038",
+        "liquidityProviderRevenue": "62384055083003378722968",
+        "avgHF": "3921281580382149240",
+        "pps": "994314775265901331",
+        "syntheticAssetsTVL": "34814892965606784427966056",
+        "collateralTVL": "170921777980729722806748833"
+      },
+      {
+        "timestamp": "1623128400",
+        "protocolRevenue": "2520973413069276606122999",
+        "liquidityProviderRevenue": "69414081554186645674914",
+        "avgHF": "3855312887754069706",
+        "pps": "994439148440941161",
+        "syntheticAssetsTVL": "40227891575200856805285573",
+        "collateralTVL": "184725509501841591288344164"
+      },
+      {
+        "timestamp": "1623733200",
+        "protocolRevenue": "2520973413069276606122999",
+        "liquidityProviderRevenue": "69414081554186645674914",
+        "avgHF": "3853068500383766407",
+        "pps": "993695132932202143",
+        "syntheticAssetsTVL": "40197794032015087254792504",
+        "collateralTVL": "184642450434927219522828041"
+      },
+      {
+        "timestamp": "1624338000",
+        "protocolRevenue": "2561098832846262947804831",
+        "liquidityProviderRevenue": "69414081554318206477953",
+        "avgHF": "3837029093512051433",
+        "pps": "992925271731468651",
+        "syntheticAssetsTVL": "40509477312017656979246556",
+        "collateralTVL": "184469525831091513665650923"
+      },
+      {
+        "timestamp": "1624942800",
+        "protocolRevenue": "2613252469103958208948109",
+        "liquidityProviderRevenue": "69414081554318206477953",
+        "avgHF": "3767818738231086524",
+        "pps": "993372340066382197",
+        "syntheticAssetsTVL": "40619791134368879765224438",
+        "collateralTVL": "185829037430724476373784071"
+      },
+      {
+        "timestamp": "1625547600",
+        "protocolRevenue": "2617295699901877641793182",
+        "liquidityProviderRevenue": "69414081554318206477953",
+        "avgHF": "3757903769333839427",
+        "pps": "994556461136550846",
+        "syntheticAssetsTVL": "40672259247347008080830088",
+        "collateralTVL": "185688988207526170276419087"
+      },
+      {
+        "timestamp": "1626152400",
+        "protocolRevenue": "2663794331060703652306610",
+        "liquidityProviderRevenue": "69608115966395652932032",
+        "avgHF": "3732082500589642643",
+        "pps": "995488979433177816",
+        "syntheticAssetsTVL": "41427030527215796756943230",
+        "collateralTVL": "185589673897647065430521952"
+      },
+      {
+        "timestamp": "1626757200",
+        "protocolRevenue": "2663794331060703652306610",
+        "liquidityProviderRevenue": "69608115966395652932032",
+        "avgHF": "3725121870532064082",
+        "pps": "995435211362177855",
+        "syntheticAssetsTVL": "41424792982084987558559524",
+        "collateralTVL": "185410944562702990983930699"
+      },
+      {
+        "timestamp": "1627362000",
+        "protocolRevenue": "2794548971476951878363355",
+        "liquidityProviderRevenue": "87505490197221917565921",
+        "avgHF": "3545532489742033856",
+        "pps": "996205235147418029",
+        "syntheticAssetsTVL": "43549359422568646404837252",
+        "collateralTVL": "183011511710146889149787835"
+      },
+      {
+        "timestamp": "1627966800",
+        "protocolRevenue": "3002924292925604331289563",
+        "liquidityProviderRevenue": "96317070308217751886795",
+        "avgHF": "3629654503565801379",
+        "pps": "995248252410538220",
+        "syntheticAssetsTVL": "47269333000403812823235165",
+        "collateralTVL": "194586138656360905621658984"
+      },
+      {
+        "timestamp": "1628571600",
+        "protocolRevenue": "3199222189891579460262987",
+        "liquidityProviderRevenue": "99682973559077210017402",
+        "avgHF": "3668588164256160558",
+        "pps": "994443787060537226",
+        "syntheticAssetsTVL": "50467893976426640490034018",
+        "collateralTVL": "200207279178444624807871946"
+      },
+      {
+        "timestamp": "1629176400",
+        "protocolRevenue": "3228524791052003157259206",
+        "liquidityProviderRevenue": "103023313083714860528935",
+        "avgHF": "3682209001520664128",
+        "pps": "994931994382280027",
+        "syntheticAssetsTVL": "50015372777916115832863298",
+        "collateralTVL": "196366482482216363022929987"
+      },
+      {
+        "timestamp": "1629781200",
+        "protocolRevenue": "3257539701609326042177835",
+        "liquidityProviderRevenue": "103699298495168968159334",
+        "avgHF": "3722877635583633200",
+        "pps": "995955731932859319",
+        "syntheticAssetsTVL": "50570690859526993499187754",
+        "collateralTVL": "196860830850478875369632490"
+      },
+      {
+        "timestamp": "1630386000",
+        "protocolRevenue": "3362277253484900096384045",
+        "liquidityProviderRevenue": "165446139109287363411216",
+        "avgHF": "3591456013278476942",
+        "pps": "995382809496450487",
+        "syntheticAssetsTVL": "51281520094466825955939110",
+        "collateralTVL": "207135893110512865606466208"
+      },
+      {
+        "timestamp": "1630990800",
+        "protocolRevenue": "3385670305918768132249035",
+        "liquidityProviderRevenue": "172527184009593995003593",
+        "avgHF": "3590543391613868409",
+        "pps": "994700658651016868",
+        "syntheticAssetsTVL": "51494294888128732987609007",
+        "collateralTVL": "210943723904493513114611617"
+      },
+      {
+        "timestamp": "1631595600",
+        "protocolRevenue": "3388640527371055330740555",
+        "liquidityProviderRevenue": "213060498342967990323700",
+        "avgHF": "3582751326168724383",
+        "pps": "991712792391427629",
+        "syntheticAssetsTVL": "51342027906207693359320136",
+        "collateralTVL": "209829046622928296583552745"
+      },
+      {
+        "timestamp": "1632200400",
+        "protocolRevenue": "3428743605119656867486554",
+        "liquidityProviderRevenue": "213124600975990805247712",
+        "avgHF": "3571027793890546039",
+        "pps": "989088010236364489",
+        "syntheticAssetsTVL": "51114626963383433370585096",
+        "collateralTVL": "213201398432633804519440967"
+      },
+      {
+        "timestamp": "1632805200",
+        "protocolRevenue": "3474517947270877489645889",
+        "liquidityProviderRevenue": "213974139279855887822071",
+        "avgHF": "3511344211606506598",
+        "pps": "987752490851499712",
+        "syntheticAssetsTVL": "51411103222746493637618550",
+        "collateralTVL": "212697742559577201778521961"
+      },
+      {
+        "timestamp": "1633410000",
+        "protocolRevenue": "3496296957050227402515060",
+        "liquidityProviderRevenue": "247876300924269782840524",
+        "avgHF": "3499751528024564044",
+        "pps": "985125428547686111",
+        "syntheticAssetsTVL": "51386817435041110494090434",
+        "collateralTVL": "222197996555016731838368077"
+      },
+      {
+        "timestamp": "1634014800",
+        "protocolRevenue": "3551729051371229258263387",
+        "liquidityProviderRevenue": "253256509071764783184609",
+        "avgHF": "3465002726058377176",
+        "pps": "989967215981954731",
+        "syntheticAssetsTVL": "51744317142653936110280986",
+        "collateralTVL": "226963345332918213116425289"
+      },
+      {
+        "timestamp": "1634619600",
+        "protocolRevenue": "3565127755190821281259833",
+        "liquidityProviderRevenue": "302487308756706905218447",
+        "avgHF": "3387991379900089048",
+        "pps": "995581288119262689",
+        "syntheticAssetsTVL": "52051234896318793756719265",
+        "collateralTVL": "225220901109731206484577250"
+      },
+      {
+        "timestamp": "1635224400",
+        "protocolRevenue": "3611956324429090559471556",
+        "liquidityProviderRevenue": "302870540031920744671436",
+        "avgHF": "3402525630159045813",
+        "pps": "997365842425777734",
+        "syntheticAssetsTVL": "52191490516851213029678048",
+        "collateralTVL": "245637361415073707034838736"
+      },
+      {
+        "timestamp": "1635829200",
+        "protocolRevenue": "3795946535887296262841649",
+        "liquidityProviderRevenue": "315171111201789937187218",
+        "avgHF": "3293588481528201736",
+        "pps": "1005108784754306891",
+        "syntheticAssetsTVL": "53253361632926327513391575",
+        "collateralTVL": "264052870151496928463286181"
+      },
+      {
+        "timestamp": "1636434000",
+        "protocolRevenue": "3795946535887296262841649",
+        "liquidityProviderRevenue": "316248332400810558402830",
+        "avgHF": "3300552478028161477",
+        "pps": "1010527592673191769",
+        "syntheticAssetsTVL": "53540464623270084722741621",
+        "collateralTVL": "268445463678271098843665788"
+      },
+      {
+        "timestamp": "1637038800",
+        "protocolRevenue": "3986134183935819896181720",
+        "liquidityProviderRevenue": "316248339290476677832995",
+        "avgHF": "3196581108964023504",
+        "pps": "1011396026117808981",
+        "syntheticAssetsTVL": "56717231780440000433822434",
+        "collateralTVL": "278315597058940374311239187"
+      },
+      {
+        "timestamp": "1637643600",
+        "protocolRevenue": "4172313797042225823969228",
+        "liquidityProviderRevenue": "316248339290476677832995",
+        "avgHF": "3182396773033308927",
+        "pps": "1011349284389200234",
+        "syntheticAssetsTVL": "54928317841183979403114179",
+        "collateralTVL": "272049164540381175598765107"
+      },
+      {
+        "timestamp": "1638248400",
+        "protocolRevenue": "4203264912792375420803737",
+        "liquidityProviderRevenue": "322842005590965344018874",
+        "avgHF": "3260120943649137398",
+        "pps": "1008411528272382583",
+        "syntheticAssetsTVL": "54668476795315146070871953",
+        "collateralTVL": "291731772717253805975620425"
+      },
+      {
+        "timestamp": "1638853200",
+        "protocolRevenue": "4259637996716612714257470",
+        "liquidityProviderRevenue": "325945350440349358787063",
+        "avgHF": "3141260932859570965",
+        "pps": "1008133671533086753",
+        "syntheticAssetsTVL": "54897778921402979435316523",
+        "collateralTVL": "302769695493748980144990415"
+      },
+      {
+        "timestamp": "1639458000",
+        "protocolRevenue": "5759611025270014825490470",
+        "liquidityProviderRevenue": "396007169802919801622715",
+        "avgHF": "3042394595290272582",
+        "pps": "1008515984747233355",
+        "syntheticAssetsTVL": "79187202904764533333727684",
+        "collateralTVL": "311640815227273953776859041"
+      },
+      {
+        "timestamp": "1640062800",
+        "protocolRevenue": "5870107020808442583837657",
+        "liquidityProviderRevenue": "396168225157057031501966",
+        "avgHF": "2989268450283194759",
+        "pps": "1004867173999578208",
+        "syntheticAssetsTVL": "80690211831636359134276552",
+        "collateralTVL": "322299249381153978912308124"
+      },
+      {
+        "timestamp": "1640667600",
+        "protocolRevenue": "5943222946735198319980700",
+        "liquidityProviderRevenue": "397171299840188980962484",
+        "avgHF": "2941166199398005685",
+        "pps": "1013396649478669999",
+        "syntheticAssetsTVL": "81605240088505251681272778",
+        "collateralTVL": "309176403669857131895684832"
+      },
+      {
+        "timestamp": "1641272400",
+        "protocolRevenue": "6867959448703389939969461",
+        "liquidityProviderRevenue": "684228917680134159151187",
+        "avgHF": "2991185261361814863",
+        "pps": "1003128359357374035",
+        "syntheticAssetsTVL": "72529608135139701884352017",
+        "collateralTVL": "295338140259804761802713138"
+      },
+      {
+        "timestamp": "1641877200",
+        "protocolRevenue": "6873116163035391976389000",
+        "liquidityProviderRevenue": "685101308216467978734632",
+        "avgHF": "3198245900898258598",
+        "pps": "982302766894301987",
+        "syntheticAssetsTVL": "69617856577512600012345690",
+        "collateralTVL": "288383796722961300846320833"
+      },
+      {
+        "timestamp": "1642482000",
+        "protocolRevenue": "7004278153030308259393150",
+        "liquidityProviderRevenue": "685334992785476658726089",
+        "avgHF": "3115408306227136779",
+        "pps": "974559585542717160",
+        "syntheticAssetsTVL": "71230505147331558807264759",
+        "collateralTVL": "294470189190562881687539807"
+      },
+      {
+        "timestamp": "1643086800",
+        "protocolRevenue": "7418892152384929550087967",
+        "liquidityProviderRevenue": "692399629164323278025526",
+        "avgHF": "3350895639271593032",
+        "pps": "960820252835339879",
+        "syntheticAssetsTVL": "66351966618099479886227019",
+        "collateralTVL": "287939344620694641958727805"
+      },
+      {
+        "timestamp": "1643691600",
+        "protocolRevenue": "7438536092068507126489101",
+        "liquidityProviderRevenue": "692410216793819597287868",
+        "avgHF": "3344672426096128042",
+        "pps": "980773575626039378",
+        "syntheticAssetsTVL": "67962453196855020313637070",
+        "collateralTVL": "299032272125325520804027238"
+      },
+      {
+        "timestamp": "1644296400",
+        "protocolRevenue": "7650962068859009366495890",
+        "liquidityProviderRevenue": "692854449720221013196395",
+        "avgHF": "3389748749112076661",
+        "pps": "972008910454880875",
+        "syntheticAssetsTVL": "68166191886739518513270282",
+        "collateralTVL": "307221614990306498204836131"
+      },
+      {
+        "timestamp": "1644901200",
+        "protocolRevenue": "7658539562418362746726204",
+        "liquidityProviderRevenue": "692854449720221013196395",
+        "avgHF": "3394647122201278985",
+        "pps": "972277412457704814",
+        "syntheticAssetsTVL": "68185021713142966992562840",
+        "collateralTVL": "307889860218099657293232534"
+      },
+      {
+        "timestamp": "1645506000",
+        "protocolRevenue": "7591955047316193938847309",
+        "liquidityProviderRevenue": "692861673424363064334030",
+        "avgHF": "3446296800826111979",
+        "pps": "958676782878554185",
+        "syntheticAssetsTVL": "67238154181223297874501698",
+        "collateralTVL": "297911695906466335402272318"
+      },
+      {
+        "timestamp": "1646110800",
+        "protocolRevenue": "7635173338571683933713575",
+        "liquidityProviderRevenue": "706880561593414333499669",
+        "avgHF": "3555776739800047627",
+        "pps": "969668118678187279",
+        "syntheticAssetsTVL": "68025193503081040677715864",
+        "collateralTVL": "310901641474327729838515564"
+      },
+      {
+        "timestamp": "1646715600",
+        "protocolRevenue": "7602768369240115083368962",
+        "liquidityProviderRevenue": "706880561593414333499669",
+        "avgHF": "3592334144592512354",
+        "pps": "952446370693620149",
+        "syntheticAssetsTVL": "66816258739749875414373891",
+        "collateralTVL": "305787071517679224905551009"
+      },
+      {
+        "timestamp": "1647320400",
+        "protocolRevenue": "7615829191913588711891476",
+        "liquidityProviderRevenue": "706880561593414333499669",
+        "avgHF": "3597605169535149224",
+        "pps": "952946975476888451",
+        "syntheticAssetsTVL": "66851377293145015494632235",
+        "collateralTVL": "307689261685859310073600532"
+      },
+      {
+        "timestamp": "1647925200",
+        "protocolRevenue": "7720192050863522620488768",
+        "liquidityProviderRevenue": "706880561593414333499669",
+        "avgHF": "3563569121214798831",
+        "pps": "973698070400346222",
+        "syntheticAssetsTVL": "68721637420460119768917433",
+        "collateralTVL": "315297324422796784582578017"
+      },
+      {
+        "timestamp": "1648530000",
+        "protocolRevenue": "7804170098877926145397423",
+        "liquidityProviderRevenue": "706880561593414333499669",
+        "avgHF": "3487766176090225069",
+        "pps": "988985920067731440",
+        "syntheticAssetsTVL": "69800622881886145781113742",
+        "collateralTVL": "326242588684543868049442886"
+      },
+      {
+        "timestamp": "1649134800",
+        "protocolRevenue": "7872770771331097901480535",
+        "liquidityProviderRevenue": "706880565204408429871768",
+        "avgHF": "3464461970109817356",
+        "pps": "988166304442237096",
+        "syntheticAssetsTVL": "70886907598991364828792051",
+        "collateralTVL": "327028608665556080147436826"
+      },
+      {
+        "timestamp": "1649739600",
+        "protocolRevenue": "7807134237706752568600720",
+        "liquidityProviderRevenue": "706881574164900653574915",
+        "avgHF": "3490525823410103413",
+        "pps": "964900725520837231",
+        "syntheticAssetsTVL": "69222117675429089472144674",
+        "collateralTVL": "317272072705947871210586880"
+      },
+      {
+        "timestamp": "1650344400",
+        "protocolRevenue": "7837929066548091981420624",
+        "liquidityProviderRevenue": "748159084137837772730923",
+        "avgHF": "3520069090804039853",
+        "pps": "954975294425355251",
+        "syntheticAssetsTVL": "68465256299477697919057468",
+        "collateralTVL": "315545705232423330310031605"
+      },
+      {
+        "timestamp": "1650949200",
+        "protocolRevenue": "7825868847318301385139371",
+        "liquidityProviderRevenue": "748568003768905825346349",
+        "avgHF": "3521573659925507042",
+        "pps": "950921012621633303",
+        "syntheticAssetsTVL": "68174591771900405211974838",
+        "collateralTVL": "314119390612687972028657437"
+      },
+      {
+        "timestamp": "1651554000",
+        "protocolRevenue": "7785662366453173871877532",
+        "liquidityProviderRevenue": "748568003768905825346349",
+        "avgHF": "3551638948188640869",
+        "pps": "954433961367687356",
+        "syntheticAssetsTVL": "68426446388108300354390462",
+        "collateralTVL": "309168253372525980286424232"
+      },
+      {
+        "timestamp": "1652158800",
+        "protocolRevenue": "9596926933215772221915117",
+        "liquidityProviderRevenue": "781484846757591741228842",
+        "avgHF": "2978552604758245992",
+        "pps": "943302458449469049",
+        "syntheticAssetsTVL": "82624616810865394295603817",
+        "collateralTVL": "281568277376607970837681718"
+      },
+      {
+        "timestamp": "1652763600",
+        "protocolRevenue": "9999509539573649928973199",
+        "liquidityProviderRevenue": "834915695624170425763246",
+        "avgHF": "2910263294965272027",
+        "pps": "935557350705770337",
+        "syntheticAssetsTVL": "76146107729791333237950508",
+        "collateralTVL": "264812080599378839162832742"
+      },
+      {
+        "timestamp": "1653368400",
+        "protocolRevenue": "10121606904725118867662783",
+        "liquidityProviderRevenue": "836516137051328708284461",
+        "avgHF": "2814074068315766323",
+        "pps": "925838095019092365",
+        "syntheticAssetsTVL": "76004617171630787421089563",
+        "collateralTVL": "279347821216951681221325578"
+      },
+      {
+        "timestamp": "1653973200",
+        "protocolRevenue": "10305495053740940361105964",
+        "liquidityProviderRevenue": "836763047967067186732440",
+        "avgHF": "2850109663284256735",
+        "pps": "941772092990185927",
+        "syntheticAssetsTVL": "75500639037038655679237405",
+        "collateralTVL": "278873419026495650790961049"
+      },
+      {
+        "timestamp": "1654578000",
+        "protocolRevenue": "10306764926332105211516965",
+        "liquidityProviderRevenue": "836763047967067186732440",
+        "avgHF": "2865670049774067071",
+        "pps": "934687372501046587",
+        "syntheticAssetsTVL": "74808539999408412070689991",
+        "collateralTVL": "277943718177133222733360511"
+      },
+      {
+        "timestamp": "1655182800",
+        "protocolRevenue": "10146556772207418300854482",
+        "liquidityProviderRevenue": "840613169383838002495630",
+        "avgHF": "2710090746285957576",
+        "pps": "910246880238659873",
+        "syntheticAssetsTVL": "71444885450255413081666707",
+        "collateralTVL": "257424929032415005693811757"
+      },
+      {
+        "timestamp": "1655787600",
+        "protocolRevenue": "10221164940572232870346287",
+        "liquidityProviderRevenue": "847568445165781502497378",
+        "avgHF": "2789950144386252134",
+        "pps": "915631088323408128",
+        "syntheticAssetsTVL": "68171584917627905119036529",
+        "collateralTVL": "245781021050300240600883145"
+      },
+      {
+        "timestamp": "1656392400",
+        "protocolRevenue": "10312730501714979307292089",
+        "liquidityProviderRevenue": "847568461941979090425575",
+        "avgHF": "2828092867898910581",
+        "pps": "931969129683617002",
+        "syntheticAssetsTVL": "68711550508621945933207849",
+        "collateralTVL": "244985550479059974637339581"
+      },
+      {
+        "timestamp": "1656997200",
+        "protocolRevenue": "10375007981465841536500054",
+        "liquidityProviderRevenue": "847573482917801811443227",
+        "avgHF": "2954667783904219004",
+        "pps": "921252133415100414",
+        "syntheticAssetsTVL": "67846662275859447414276160",
+        "collateralTVL": "244417204956356986845086612"
+      },
+      {
+        "timestamp": "1657602000",
+        "protocolRevenue": "10454222571628192626750413",
+        "liquidityProviderRevenue": "848806304743941902117025",
+        "avgHF": "2870132207288361285",
+        "pps": "932609082126758647",
+        "syntheticAssetsTVL": "68579274841566883531393270",
+        "collateralTVL": "240172766957095493341948925"
+      },
+      {
+        "timestamp": "1658206800",
+        "protocolRevenue": "10876918604054388089370764",
+        "liquidityProviderRevenue": "848806315475442580736760",
+        "avgHF": "2728348992471676925",
+        "pps": "925574200874919158",
+        "syntheticAssetsTVL": "68892942181457003110224066",
+        "collateralTVL": "250510906826013161995787932"
+      },
+      {
+        "timestamp": "1658811600",
+        "protocolRevenue": "11123183721325657980974919",
+        "liquidityProviderRevenue": "875415965139856960325828",
+        "avgHF": "2673043053451244202",
+        "pps": "930177597798076306",
+        "syntheticAssetsTVL": "67015370977877014268610786",
+        "collateralTVL": "285421260759123068936897162"
+      },
+      {
+        "timestamp": "1659416400",
+        "protocolRevenue": "11163547845748883597718752",
+        "liquidityProviderRevenue": "875415965139856960325828",
+        "avgHF": "2658778733472473727",
+        "pps": "950789013174936793",
+        "syntheticAssetsTVL": "68503588782115921980752073",
+        "collateralTVL": "286035098358707869199466385"
+      },
+      {
+        "timestamp": "1660021200",
+        "protocolRevenue": "11232716136646064145491792",
+        "liquidityProviderRevenue": "918715624763563808952174",
+        "avgHF": "2531691929825677401",
+        "pps": "956900676453324860",
+        "syntheticAssetsTVL": "68694703881035098130032196",
+        "collateralTVL": "290140074212269314263083679"
+      },
+      {
+        "timestamp": "1660626000",
+        "protocolRevenue": "11290064001705247120392620",
+        "liquidityProviderRevenue": "918715624763563808952174",
+        "avgHF": "2508133698048612990",
+        "pps": "973955624133579921",
+        "syntheticAssetsTVL": "69919729924979325083115277",
+        "collateralTVL": "293639486323080998039637506"
+      },
+      {
+        "timestamp": "1661230800",
+        "protocolRevenue": "11185005238687977428023150",
+        "liquidityProviderRevenue": "918715634080603471640051",
+        "avgHF": "2511191581203559261",
+        "pps": "954678107327652204",
+        "syntheticAssetsTVL": "68510870531078621836843012",
+        "collateralTVL": "285197622700077987561594950"
+      },
+      {
+        "timestamp": "1661835600",
+        "protocolRevenue": "11097165705273925395861245",
+        "liquidityProviderRevenue": "920174050963725090254472",
+        "avgHF": "2697937381807283173",
+        "pps": "940670684465886681",
+        "syntheticAssetsTVL": "67505651361611350995736550",
+        "collateralTVL": "279246051442625994837442558"
+      },
+      {
+        "timestamp": "1662440400",
+        "protocolRevenue": "11523840577259779917730882",
+        "liquidityProviderRevenue": "928422897613504030065846",
+        "avgHF": "2694509383845499673",
+        "pps": "926673293557122454",
+        "syntheticAssetsTVL": "70344585995168915107207987",
+        "collateralTVL": "278298179923508282805818031"
+      },
+      {
+        "timestamp": "1663045200",
+        "protocolRevenue": "11664249769856526953209369",
+        "liquidityProviderRevenue": "928422897613504030065846",
+        "avgHF": "2777175007655129421",
+        "pps": "930487661652488613",
+        "syntheticAssetsTVL": "70655838623644742392447416",
+        "collateralTVL": "298843087863919322567958560"
+      },
+      {
+        "timestamp": "1663650000",
+        "protocolRevenue": "11629303363749882925173632",
+        "liquidityProviderRevenue": "928686512108752641577127",
+        "avgHF": "2886695904474535117",
+        "pps": "910451209135423337",
+        "syntheticAssetsTVL": "69572113547704314931055334",
+        "collateralTVL": "288709976209594904725661724"
+      },
+      {
+        "timestamp": "1664254800",
+        "protocolRevenue": "11818589107620275486664041",
+        "liquidityProviderRevenue": "928762362907052911992867",
+        "avgHF": "2820914922535392970",
+        "pps": "908124690689872053",
+        "syntheticAssetsTVL": "69725014821178069540903193",
+        "collateralTVL": "283055048922344781161962147"
+      },
+      {
+        "timestamp": "1664859600",
+        "protocolRevenue": "11834561320718421404880492",
+        "liquidityProviderRevenue": "932249059290254787211296",
+        "avgHF": "2827475573664034649",
+        "pps": "908813574544309956",
+        "syntheticAssetsTVL": "69776270869782263177043032",
+        "collateralTVL": "284233745189917499670571654"
+      },
+      {
+        "timestamp": "1665464400",
+        "protocolRevenue": "11811340888301052523123386",
+        "liquidityProviderRevenue": "932987530708719705247032",
+        "avgHF": "2889959592192426880",
+        "pps": "889340367900036297",
+        "syntheticAssetsTVL": "68282641715303003793039287",
+        "collateralTVL": "305670700430183635550551266"
+      },
+      {
+        "timestamp": "1666069200",
+        "protocolRevenue": "11804093889866744286016693",
+        "liquidityProviderRevenue": "932987530708833622261428",
+        "avgHF": "2830712480268723141",
+        "pps": "905754379801779280",
+        "syntheticAssetsTVL": "69542892721837112627526511",
+        "collateralTVL": "305611888858970149412418025"
+      },
+      {
+        "timestamp": "1666674000",
+        "protocolRevenue": "11944030940049195768466826",
+        "liquidityProviderRevenue": "936150310597379408715392",
+        "avgHF": "2873313192302562367",
+        "pps": "912364171401053859",
+        "syntheticAssetsTVL": "70201953845862185254421042",
+        "collateralTVL": "309012113834788747923480551"
+      },
+      {
+        "timestamp": "1667278800",
+        "protocolRevenue": "12025063970090978522890719",
+        "liquidityProviderRevenue": "936150310597379408715392",
+        "avgHF": "2799267228916513817",
+        "pps": "903853244439600597",
+        "syntheticAssetsTVL": "69548998091969888695862687",
+        "collateralTVL": "315332627140448236005698349"
+      },
+      {
+        "timestamp": "1667883600",
+        "protocolRevenue": "11981498384701944241399904",
+        "liquidityProviderRevenue": "936150310597379408715392",
+        "avgHF": "2883137599304571023",
+        "pps": "890992462593182317",
+        "syntheticAssetsTVL": "68709885751422787562552797",
+        "collateralTVL": "311867255988350978102520137"
+      },
+      {
+        "timestamp": "1668488400",
+        "protocolRevenue": "12079701805074432933463632",
+        "liquidityProviderRevenue": "1052997463621516202086927",
+        "avgHF": "2915920918572160297",
+        "pps": "908726246461352241",
+        "syntheticAssetsTVL": "71669503230932821181455018",
+        "collateralTVL": "322731612489559055870237003"
+      },
+      {
+        "timestamp": "1669093200",
+        "protocolRevenue": "12354930590971525886291275",
+        "liquidityProviderRevenue": "1052997463621516202086927",
+        "avgHF": "2975660746504998515",
+        "pps": "905084297201558408",
+        "syntheticAssetsTVL": "68892062522765575813910828",
+        "collateralTVL": "316548898428441521219178504"
+      },
+      {
+        "timestamp": "1669698000",
+        "protocolRevenue": "12439506755741763052423045",
+        "liquidityProviderRevenue": "1064688199987518917874521",
+        "avgHF": "2922656266148474174",
+        "pps": "901567769001459072",
+        "syntheticAssetsTVL": "68671058489334922237078654",
+        "collateralTVL": "318367297950026270171233680"
+      },
+      {
+        "timestamp": "1670302800",
+        "protocolRevenue": "12496348267653502504135123",
+        "liquidityProviderRevenue": "1064688200208969094237474",
+        "avgHF": "2955698316501808650",
+        "pps": "909559355424060737",
+        "syntheticAssetsTVL": "69392663293908472170589461",
+        "collateralTVL": "321095333760264181207046247"
+      },
+      {
+        "timestamp": "1670907600",
+        "protocolRevenue": "12525348943951430185115374",
+        "liquidityProviderRevenue": "1071875279315279060284324",
+        "avgHF": "2877854804335143258",
+        "pps": "917574721153535863",
+        "syntheticAssetsTVL": "69512935196496631850728138",
+        "collateralTVL": "319788641206585307134031544"
+      },
+      {
+        "timestamp": "1671512400",
+        "protocolRevenue": "12548418025674352557502042",
+        "liquidityProviderRevenue": "1072060630146549520299257",
+        "avgHF": "2926347208884941730",
+        "pps": "891433797616472829",
+        "syntheticAssetsTVL": "67598871235316255618827290",
+        "collateralTVL": "327169285089063797916943136"
+      },
+      {
+        "timestamp": "1672117200",
+        "protocolRevenue": "12628853384887895251877828",
+        "liquidityProviderRevenue": "1073748934830404894257196",
+        "avgHF": "3010375082327589915",
+        "pps": "891844727101068747",
+        "syntheticAssetsTVL": "67416803854412738577443944",
+        "collateralTVL": "331495491713685046909822807"
+      },
+      {
+        "timestamp": "1672722000",
+        "protocolRevenue": "12676541039340896017388901",
+        "liquidityProviderRevenue": "1073748934830404894257196",
+        "avgHF": "2977232970656453830",
+        "pps": "894671838348052462",
+        "syntheticAssetsTVL": "67640273819110163892021196",
+        "collateralTVL": "331973460379125099738002663"
+      },
+      {
+        "timestamp": "1673326800",
+        "protocolRevenue": "12754855501638128825551036",
+        "liquidityProviderRevenue": "1073748934830404894257196",
+        "avgHF": "2969157502052267757",
+        "pps": "886854358239203820",
+        "syntheticAssetsTVL": "67049245385584953968139164",
+        "collateralTVL": "336869977256680675901044923"
+      },
+      {
+        "timestamp": "1673931600",
+        "protocolRevenue": "13409853097168092594534625",
+        "liquidityProviderRevenue": "1073753593497463347828676",
+        "avgHF": "2888361696489249692",
+        "pps": "896485813028056948",
+        "syntheticAssetsTVL": "76031970188743822327066479",
+        "collateralTVL": "352886026641636072540839088"
+      },
+      {
+        "timestamp": "1674536400",
+        "protocolRevenue": "13659951368873457414357177",
+        "liquidityProviderRevenue": "1094346126533871301034674",
+        "avgHF": "2908479216186697111",
+        "pps": "902374800719157893",
+        "syntheticAssetsTVL": "79065183543107842358135695",
+        "collateralTVL": "360558204803242158401233738"
+      },
+      {
+        "timestamp": "1675141200",
+        "protocolRevenue": "13706488975476339527752857",
+        "liquidityProviderRevenue": "1094346139619139087258927",
+        "avgHF": "2861051562375758370",
+        "pps": "904405007355335086",
+        "syntheticAssetsTVL": "79674594463422965241831908",
+        "collateralTVL": "361602728867605503697451417"
+      },
+      {
+        "timestamp": "1675746000",
+        "protocolRevenue": "13910875371035546979188859",
+        "liquidityProviderRevenue": "1097972786318321872751433",
+        "avgHF": "2992437811340637243",
+        "pps": "917735122339441954",
+        "syntheticAssetsTVL": "82009925044046288729374037",
+        "collateralTVL": "370664208228066642876267328"
+      },
+      {
+        "timestamp": "1676350800",
+        "protocolRevenue": "13905967023666272010100357",
+        "liquidityProviderRevenue": "1103291672977345507777554",
+        "avgHF": "3040331872603550862",
+        "pps": "924156102847260417",
+        "syntheticAssetsTVL": "82607254152020146518606633",
+        "collateralTVL": "368053745036613118566192173"
+      },
+      {
+        "timestamp": "1676955600",
+        "protocolRevenue": "14135731028282728031101358",
+        "liquidityProviderRevenue": "1106745412024166806151117",
+        "avgHF": "2984870863123407838",
+        "pps": "912301468695957848",
+        "syntheticAssetsTVL": "81642689094989679825564058",
+        "collateralTVL": "381492412089442763920050258"
+      },
+      {
+        "timestamp": "1677560400",
+        "protocolRevenue": "14108237065012707685744133",
+        "liquidityProviderRevenue": "1106745412024166806151117",
+        "avgHF": "2965099635145918310",
+        "pps": "907518318879101193",
+        "syntheticAssetsTVL": "81233175988270513039227648",
+        "collateralTVL": "376010443519740069324274338"
+      },
+      {
+        "timestamp": "1678165200",
+        "protocolRevenue": "14043266954491015888213948",
+        "liquidityProviderRevenue": "1106947866709829545900965",
+        "avgHF": "3045775815950765777",
+        "pps": "915571007792377362",
+        "syntheticAssetsTVL": "81991117423662473145394025",
+        "collateralTVL": "369064560448364356637190802"
+      },
+      {
+        "timestamp": "1678770000",
+        "protocolRevenue": "14147700908487778718183017",
+        "liquidityProviderRevenue": "1113307011768413283129224",
+        "avgHF": "2909212830737729006",
+        "pps": "915725273311841372",
+        "syntheticAssetsTVL": "81719474694197003569441962",
+        "collateralTVL": "376143063185133699228213156"
+      },
+      {
+        "timestamp": "1679374800",
+        "protocolRevenue": "14497564076671336869650668",
+        "liquidityProviderRevenue": "1114430213965135955061719",
+        "avgHF": "2869254181312918821",
+        "pps": "931611774377908456",
+        "syntheticAssetsTVL": "83402124217170683219532579",
+        "collateralTVL": "392943333702722568931826117"
+      },
+      {
+        "timestamp": "1679979600",
+        "protocolRevenue": "14554543896460780049041156",
+        "liquidityProviderRevenue": "1116153790821723181870381",
+        "avgHF": "2872809954723219210",
+        "pps": "933284532899897143",
+        "syntheticAssetsTVL": "83607975843779491982326904",
+        "collateralTVL": "394964823681889522164333370"
+      },
+      {
+        "timestamp": "1680584400",
+        "protocolRevenue": "14848168382984944102249494",
+        "liquidityProviderRevenue": "1133578303311895043996791",
+        "avgHF": "2874614209176885585",
+        "pps": "944456684521541717",
+        "syntheticAssetsTVL": "89585227949793548405881953",
+        "collateralTVL": "399286173981112994684314542"
+      },
+      {
+        "timestamp": "1681189200",
+        "protocolRevenue": "15252592554098135287631994",
+        "liquidityProviderRevenue": "1144612054004499492252384",
+        "avgHF": "3002842418708608807",
+        "pps": "942315193413471266",
+        "syntheticAssetsTVL": "92886570156027516572119799",
+        "collateralTVL": "406727233217109244590788113"
+      },
+      {
+        "timestamp": "1681794000",
+        "protocolRevenue": "15295699188833109643363919",
+        "liquidityProviderRevenue": "1145982782834603072081902",
+        "avgHF": "2947782231347389082",
+        "pps": "946862992549324224",
+        "syntheticAssetsTVL": "93375169099767642834617321",
+        "collateralTVL": "401933512919076866915143069"
+      },
+      {
+        "timestamp": "1682398800",
+        "protocolRevenue": "15209418561464260056549508",
+        "liquidityProviderRevenue": "1305972299123301156256390",
+        "avgHF": "2931080305868215458",
+        "pps": "937107185261750404",
+        "syntheticAssetsTVL": "92422383407890844135811270",
+        "collateralTVL": "393527856090581208567611023"
+      },
+      {
+        "timestamp": "1683003600",
+        "protocolRevenue": "15376557776898863530255811",
+        "liquidityProviderRevenue": "1305972299123301156256390",
+        "avgHF": "2898594493011476023",
+        "pps": "955395942390132696",
+        "syntheticAssetsTVL": "94392767553760776560235777",
+        "collateralTVL": "398772548082444464238290858"
+      },
+      {
+        "timestamp": "1683608400",
+        "protocolRevenue": "15485400829107316478726146",
+        "liquidityProviderRevenue": "1305972299123301156256390",
+        "avgHF": "2907819963872249409",
+        "pps": "957581915008340702",
+        "syntheticAssetsTVL": "94275743185515453035717452",
+        "collateralTVL": "395716638790271013984376253"
+      },
+      {
+        "timestamp": "1684213200",
+        "protocolRevenue": "15449915515514585555871029",
+        "liquidityProviderRevenue": "1305972299123301158035430",
+        "avgHF": "2896586957667372460",
+        "pps": "955035173351517514",
+        "syntheticAssetsTVL": "94025011672487216969683835",
+        "collateralTVL": "393099083309030099245714535"
+      },
+      {
+        "timestamp": "1684818000",
+        "protocolRevenue": "15441163760519418391702462",
+        "liquidityProviderRevenue": "1311399923006513761508030",
+        "avgHF": "2879531495679691156",
+        "pps": "958305213209518718",
+        "syntheticAssetsTVL": "94346953255789399208448657",
+        "collateralTVL": "392256416207988246872788299"
+      },
+      {
+        "timestamp": "1685422800",
+        "protocolRevenue": "15635324748834184935632038",
+        "liquidityProviderRevenue": "1314452509455870761234844",
+        "avgHF": "2902916043530019437",
+        "pps": "968254123928269115",
+        "syntheticAssetsTVL": "97285948762526961951731046",
+        "collateralTVL": "396064052661461776410829649"
+      },
+      {
+        "timestamp": "1686027600",
+        "protocolRevenue": "15602686480881356594953961",
+        "liquidityProviderRevenue": "1315009784574907266319533",
+        "avgHF": "2898857240152596761",
+        "pps": "970204300329909023",
+        "syntheticAssetsTVL": "97513950536449900944888569",
+        "collateralTVL": "382095967021614874838981031"
+      },
+      {
+        "timestamp": "1686632400",
+        "protocolRevenue": "15552116533729322913018459",
+        "liquidityProviderRevenue": "1315128211599643195681477",
+        "avgHF": "2959535872568548195",
+        "pps": "970681321167463810",
+        "syntheticAssetsTVL": "97561895269680165939828566",
+        "collateralTVL": "379335102568258828556967039"
+      },
+      {
+        "timestamp": "1687237200",
+        "protocolRevenue": "15705138575167728723966337",
+        "liquidityProviderRevenue": "1315128211599643195681477",
+        "avgHF": "2971199299690297337",
+        "pps": "972335567248321841",
+        "syntheticAssetsTVL": "97826350667788418824917326",
+        "collateralTVL": "404976446107001675999949720"
+      },
+      {
+        "timestamp": "1687842000",
+        "protocolRevenue": "15916715769624535808942386",
+        "liquidityProviderRevenue": "1316687913659306831241369",
+        "avgHF": "2985117492878901951",
+        "pps": "968093398952186283",
+        "syntheticAssetsTVL": "97343598345761043222745211",
+        "collateralTVL": "418914135385799039750199528"
+      },
+      {
+        "timestamp": "1688446800",
+        "protocolRevenue": "15987196478013736260649473",
+        "liquidityProviderRevenue": "1331416205079880011085163",
+        "avgHF": "3026401411695878607",
+        "pps": "968370139411039285",
+        "syntheticAssetsTVL": "97243131573509031460821338",
+        "collateralTVL": "425755454392745655886070479"
+      },
+      {
+        "timestamp": "1689051600",
+        "protocolRevenue": "16054651048693301063083711",
+        "liquidityProviderRevenue": "1332233002835661153248163",
+        "avgHF": "3068165728034296637",
+        "pps": "970858768222962245",
+        "syntheticAssetsTVL": "97683995927542341734341365",
+        "collateralTVL": "440155960874942967253730190"
+      },
+      {
+        "timestamp": "1689656400",
+        "protocolRevenue": "16080973659855102527589389",
+        "liquidityProviderRevenue": "1333706431675230820363031",
+        "avgHF": "3019484565223563500",
+        "pps": "982103431760614443",
+        "syntheticAssetsTVL": "98876324797642036864056557",
+        "collateralTVL": "437968928069326367622653539"
+      },
+      {
+        "timestamp": "1690261200",
+        "protocolRevenue": "16011655556476056909727173",
+        "liquidityProviderRevenue": "1333706431675230820838133",
+        "avgHF": "2985227412293608106",
+        "pps": "982211969860182852",
+        "syntheticAssetsTVL": "98887252209194408597061159",
+        "collateralTVL": "432704193786050634461537236"
+      },
+      {
+        "timestamp": "1690866000",
+        "protocolRevenue": "16215621743974242775305687",
+        "liquidityProviderRevenue": "1416646011702644921695093",
+        "avgHF": "3059137596079730182",
+        "pps": "975658321744398884",
+        "syntheticAssetsTVL": "101389931270503623987754636",
+        "collateralTVL": "431337573505406937159210527"
+      },
+      {
+        "timestamp": "1691470800",
+        "protocolRevenue": "16213243649287142369754885",
+        "liquidityProviderRevenue": "1416646011702644921695093",
+        "avgHF": "3008368346038340202",
+        "pps": "961617110692734182",
+        "syntheticAssetsTVL": "99931264762652028975338187",
+        "collateralTVL": "431104649107625175744660719"
+      },
+      {
+        "timestamp": "1692075600",
+        "protocolRevenue": "16296509760803403756355165",
+        "liquidityProviderRevenue": "1450731502791714782774237",
+        "avgHF": "3109210095714104695",
+        "pps": "957658350938945084",
+        "syntheticAssetsTVL": "99640598593539922613274963",
+        "collateralTVL": "415800665586160950037681727"
+      },
+      {
+        "timestamp": "1692680400",
+        "protocolRevenue": "16308555084450284622027788",
+        "liquidityProviderRevenue": "1450731502791714782774237",
+        "avgHF": "3133740513069360508",
+        "pps": "958093573786123746",
+        "syntheticAssetsTVL": "99860620082220617733108887",
+        "collateralTVL": "409483652366304879248479929"
+      },
+      {
+        "timestamp": "1693285200",
+        "protocolRevenue": "16298631100003406309165651",
+        "liquidityProviderRevenue": "1450731536221932060932435",
+        "avgHF": "3119972136706501871",
+        "pps": "959608553028204429",
+        "syntheticAssetsTVL": "100018601473355600055109454",
+        "collateralTVL": "408763962447010590029632570"
+      },
+      {
+        "timestamp": "1693890000",
+        "protocolRevenue": "16379921354407266708080736",
+        "liquidityProviderRevenue": "1450731536221932060932435",
+        "avgHF": "3050043763563369759",
+        "pps": "967114422194468163",
+        "syntheticAssetsTVL": "100896041781434485418958566",
+        "collateralTVL": "396943957663531792447776955"
+      },
+      {
+        "timestamp": "1694494800",
+        "protocolRevenue": "16595719799902643679589752",
+        "liquidityProviderRevenue": "1453785784363343330713790",
+        "avgHF": "3072381620602699117",
+        "pps": "964394627218599180",
+        "syntheticAssetsTVL": "101032630027327381050826791",
+        "collateralTVL": "395642689857714040452686792"
+      },
+      {
+        "timestamp": "1695099600",
+        "protocolRevenue": "16636437126757839972849533",
+        "liquidityProviderRevenue": "1453785784363343330713790",
+        "avgHF": "3023542391778295459",
+        "pps": "959288107071685791",
+        "syntheticAssetsTVL": "100497656950778656962231395",
+        "collateralTVL": "400041805650664234747873817"
+      },
+      {
+        "timestamp": "1695704400",
+        "protocolRevenue": "16970123919837704126431922",
+        "liquidityProviderRevenue": "1462117760628874937966281",
+        "avgHF": "3171070587871312879",
+        "pps": "951004257518946820",
+        "syntheticAssetsTVL": "99868865273443907224550571",
+        "collateralTVL": "397010009839395218384471687"
+      },
+      {
+        "timestamp": "1696309200",
+        "protocolRevenue": "17021128601464707221937293",
+        "liquidityProviderRevenue": "1462581613151451498032739",
+        "avgHF": "3309510334476004758",
+        "pps": "948651450868144521",
+        "syntheticAssetsTVL": "99625862330379356038155646",
+        "collateralTVL": "412924223476162536964683078"
+      },
+      {
+        "timestamp": "1696914000",
+        "protocolRevenue": "17006123181830365036353107",
+        "liquidityProviderRevenue": "1519821309161064524168904",
+        "avgHF": "3279384896898944155",
+        "pps": "957324202874500591",
+        "syntheticAssetsTVL": "100549186879994098102211871",
+        "collateralTVL": "423673444519234301171786211"
+      },
+      {
+        "timestamp": "1697518800",
+        "protocolRevenue": "17037503912099870386604398",
+        "liquidityProviderRevenue": "1523300050836231286575220",
+        "avgHF": "3230656819758093529",
+        "pps": "961086894297262793",
+        "syntheticAssetsTVL": "100949599817117513931850071",
+        "collateralTVL": "425396554976056171448903408"
+      },
+      {
+        "timestamp": "1698123600",
+        "protocolRevenue": "17334967481279575234110759",
+        "liquidityProviderRevenue": "1533683544057072159040654",
+        "avgHF": "3340274622707027676",
+        "pps": "962823100572952020",
+        "syntheticAssetsTVL": "101229089389959146531011931",
+        "collateralTVL": "447202746778039057770047771"
+      },
+      {
+        "timestamp": "1698728400",
+        "protocolRevenue": "17703769868114089124077046",
+        "liquidityProviderRevenue": "1533707262918286865606069",
+        "avgHF": "3397019199030235554",
+        "pps": "964313002397707921",
+        "syntheticAssetsTVL": "97452452322845592643272029",
+        "collateralTVL": "458954272261794433442744358"
+      },
+      {
+        "timestamp": "1699333200",
+        "protocolRevenue": "17817159116574695722474107",
+        "liquidityProviderRevenue": "1535573502468947195666267",
+        "avgHF": "3326366225858095248",
+        "pps": "979966389767538300",
+        "syntheticAssetsTVL": "99034082698007855942825763",
+        "collateralTVL": "469085108401809318784146095"
+      },
+      {
+        "timestamp": "1699938000",
+        "protocolRevenue": "17965432646114766969818421",
+        "liquidityProviderRevenue": "1535613462977707759098036",
+        "avgHF": "3326936154964839071",
+        "pps": "991660339586786959",
+        "syntheticAssetsTVL": "99887922285460806352210234",
+        "collateralTVL": "475790106621669590781456192"
+      },
+      {
+        "timestamp": "1700542800",
+        "protocolRevenue": "18336313540792284050141168",
+        "liquidityProviderRevenue": "1536531854444937371717192",
+        "avgHF": "3233563188731629153",
+        "pps": "998071536499224459",
+        "syntheticAssetsTVL": "99219869528351445721883998",
+        "collateralTVL": "477744945414938158763335655"
+      },
+      {
+        "timestamp": "1701147600",
+        "protocolRevenue": "18652381133429254518961947",
+        "liquidityProviderRevenue": "1536531854444937371717192",
+        "avgHF": "3323140980640201801",
+        "pps": "1000736401942683044",
+        "syntheticAssetsTVL": "98640454728598099415330444",
+        "collateralTVL": "476577359412484795768726686"
+      },
+      {
+        "timestamp": "1701752400",
+        "protocolRevenue": "18911441024006552983129009",
+        "liquidityProviderRevenue": "1536531854444937371717192",
+        "avgHF": "3281835800375786830",
+        "pps": "996257527429882520",
+        "syntheticAssetsTVL": "98198981611644094760582400",
+        "collateralTVL": "500774610882770908088488280"
+      },
+      {
+        "timestamp": "1702357200",
+        "protocolRevenue": "18959508698497955758370363",
+        "liquidityProviderRevenue": "1536531854444937371717192",
+        "avgHF": "3394957779511565490",
+        "pps": "1000221402036885349",
+        "syntheticAssetsTVL": "98382863889467455792111527",
+        "collateralTVL": "501723117089719518106739047"
+      },
+      {
+        "timestamp": "1702962000",
+        "protocolRevenue": "19157553820888426972142163",
+        "liquidityProviderRevenue": "1536531854444937371717192",
+        "avgHF": "3360371407926914163",
+        "pps": "1003763245593013199",
+        "syntheticAssetsTVL": "98629587251131564564402775",
+        "collateralTVL": "502730690735262716941202047"
+      },
+      {
+        "timestamp": "1703566800",
+        "protocolRevenue": "19249569009460260838555179",
+        "liquidityProviderRevenue": "1536531854444937371717192",
+        "avgHF": "3372892024384375976",
+        "pps": "1005176423721502773",
+        "syntheticAssetsTVL": "98811166340763759508548913",
+        "collateralTVL": "507358973771332241818687059"
+      },
+      {
+        "timestamp": "1704171600",
+        "protocolRevenue": "19271719143840566612907320",
+        "liquidityProviderRevenue": "1536531854444937371717192",
+        "avgHF": "3397378616967035812",
+        "pps": "999291931101765867",
+        "syntheticAssetsTVL": "98232707111758882451601838",
+        "collateralTVL": "509482749649875625045360563"
+      },
+      {
+        "timestamp": "1704776400",
+        "protocolRevenue": "19458945655703153641553902",
+        "liquidityProviderRevenue": "1536531854444937371717192",
+        "avgHF": "3411348306389083854",
+        "pps": "994506072815706398",
+        "syntheticAssetsTVL": "97762246177710784614681315",
+        "collateralTVL": "526782557262819366166215933"
+      },
+      {
+        "timestamp": "1705381200",
+        "protocolRevenue": "19329311282925232925722784",
+        "liquidityProviderRevenue": "1536531854444937371717192",
+        "avgHF": "3428806434666974439",
+        "pps": "1002546475400125304",
+        "syntheticAssetsTVL": "98552636340538404667697414",
+        "collateralTVL": "514036502417983626789914393"
+      },
+      {
+        "timestamp": "1705986000",
+        "protocolRevenue": "19482249308788604519220252",
+        "liquidityProviderRevenue": "1536800029957932817909657",
+        "avgHF": "3456887101716622482",
+        "pps": "1012567613534842969",
+        "syntheticAssetsTVL": "98490723478178650781651607",
+        "collateralTVL": "495569862867757564142767232"
+      },
+      {
+        "timestamp": "1706590800",
+        "protocolRevenue": "20214534794649043639354422",
+        "liquidityProviderRevenue": "1539958712651798791620922",
+        "avgHF": "3198555603965349792",
+        "pps": "1019080911621934104",
+        "syntheticAssetsTVL": "99745897186889965407479393",
+        "collateralTVL": "504460202976643679373754776"
+      },
+      {
+        "timestamp": "1707195600",
+        "protocolRevenue": "20398755740377862967566910",
+        "liquidityProviderRevenue": "1547365736639005639813795",
+        "avgHF": "3224431288594725660",
+        "pps": "1013319286380057788",
+        "syntheticAssetsTVL": "101952428687188170982797827",
+        "collateralTVL": "508336523291338796461982626"
+      },
+      {
+        "timestamp": "1707800400",
+        "protocolRevenue": "20861258248177872158076151",
+        "liquidityProviderRevenue": "1572077682293433625673647",
+        "avgHF": "3329697631473451614",
+        "pps": "1009755910658337257",
+        "syntheticAssetsTVL": "101907606266529298610822987",
+        "collateralTVL": "546568591632004275470790164"
+      },
+      {
+        "timestamp": "1708405200",
+        "protocolRevenue": "21155343263294244530251786",
+        "liquidityProviderRevenue": "1572357463477503124689363",
+        "avgHF": "3300208550519335932",
+        "pps": "1006101595202683378",
+        "syntheticAssetsTVL": "101627462730454499944858904",
+        "collateralTVL": "553938586075017338520095448"
+      },
+      {
+        "timestamp": "1709010000",
+        "protocolRevenue": "21512145605473090536380155",
+        "liquidityProviderRevenue": "1572357463485957702018243",
+        "avgHF": "3289341764658407924",
+        "pps": "1009338640366717667",
+        "syntheticAssetsTVL": "102071094546711429208950265",
+        "collateralTVL": "595033336626729966512849455"
+      },
+      {
+        "timestamp": "1709614800",
+        "protocolRevenue": "22252206711311069259674510",
+        "liquidityProviderRevenue": "1574796312430325845402843",
+        "avgHF": "3322774200059870730",
+        "pps": "1011011716977773568",
+        "syntheticAssetsTVL": "102248804525331511096108531",
+        "collateralTVL": "671947782965451020548397445"
+      },
+      {
+        "timestamp": "1710219600",
+        "protocolRevenue": "22573318333434860022721350",
+        "liquidityProviderRevenue": "1577268416307618613420656",
+        "avgHF": "3408124811496084129",
+        "pps": "1014129157770473353",
+        "syntheticAssetsTVL": "102201552387142893214740243",
+        "collateralTVL": "695609643598225740154045592"
+      },
+      {
+        "timestamp": "1710824400",
+        "protocolRevenue": "22432435194988627134412705",
+        "liquidityProviderRevenue": "1587935104218458831760726",
+        "avgHF": "3458813827776543563",
+        "pps": "1020800741378025205",
+        "syntheticAssetsTVL": "101716018004776460435990722",
+        "collateralTVL": "680768222723911689361238336"
+      },
+      {
+        "timestamp": "1711429200",
+        "protocolRevenue": "22897617292597783794456007",
+        "liquidityProviderRevenue": "1591996910860930345703503",
+        "avgHF": "3459173849532744192",
+        "pps": "1024245920042536466",
+        "syntheticAssetsTVL": "108582660804003992333700036",
+        "collateralTVL": "684963665496230087337575205"
+      },
+      {
+        "timestamp": "1712034000",
+        "protocolRevenue": "22843801385699942277832288",
+        "liquidityProviderRevenue": "1591996910860930345703503",
+        "avgHF": "3529998974282347123",
+        "pps": "1025464940440327302",
+        "syntheticAssetsTVL": "108719210460224813462354182",
+        "collateralTVL": "687909105409320526937880244"
+      },
+      {
+        "timestamp": "1712638800",
+        "protocolRevenue": "23271030983673888281073805",
+        "liquidityProviderRevenue": "1591996910860930345703503",
+        "avgHF": "3500127781121014246",
+        "pps": "1033653727713924310",
+        "syntheticAssetsTVL": "110154294614749344756233886",
+        "collateralTVL": "718858692549216892263322144"
+      },
+      {
+        "timestamp": "1713243600",
+        "protocolRevenue": "22883030068921484858288929",
+        "liquidityProviderRevenue": "1591996910860930345703503",
+        "avgHF": "3529748763387530637",
+        "pps": "1033532454064980217",
+        "syntheticAssetsTVL": "110141370738119655367988194",
+        "collateralTVL": "673283356657895714620779251"
+      },
+      {
+        "timestamp": "1713848400",
+        "protocolRevenue": "23372356100420966807938099",
+        "liquidityProviderRevenue": "1592179106726098322975775",
+        "avgHF": "3575129857324666976",
+        "pps": "1022648280038192180",
+        "syntheticAssetsTVL": "105041015749053718846084996",
+        "collateralTVL": "678438657531261356759943194"
+      },
+      {
+        "timestamp": "1714453200",
+        "protocolRevenue": "23229170782567603721387566",
+        "liquidityProviderRevenue": "1592328342618688157403921",
+        "avgHF": "3564966392869063196",
+        "pps": "1024103734583675275",
+        "syntheticAssetsTVL": "105192854075220796903879183",
+        "collateralTVL": "660162923155904907991573463"
+      },
+      {
+        "timestamp": "1715058000",
+        "protocolRevenue": "23973871549171464640739949",
+        "liquidityProviderRevenue": "1602660288150655519124793",
+        "avgHF": "3286809137292495024",
+        "pps": "1036932451039396517",
+        "syntheticAssetsTVL": "113543240290114042492761023",
+        "collateralTVL": "629550639132175436589806278"
+      },
+      {
+        "timestamp": "1715662800",
+        "protocolRevenue": "23944185281641086854372252",
+        "liquidityProviderRevenue": "1602748653927418245442375",
+        "avgHF": "3259647300388126411",
+        "pps": "1041031540154191021",
+        "syntheticAssetsTVL": "113992087136275692974558022",
+        "collateralTVL": "627222064388032127165592248"
+      },
+      {
+        "timestamp": "1716267600",
+        "protocolRevenue": "24533826654460338604107688",
+        "liquidityProviderRevenue": "1602748653927418245442375",
+        "avgHF": "3445615796450937562",
+        "pps": "1048711056094469125",
+        "syntheticAssetsTVL": "114832987739631995213880280",
+        "collateralTVL": "681553458958860363426300505"
+      },
+      {
+        "timestamp": "1716872400",
+        "protocolRevenue": "25014115142568371932084082",
+        "liquidityProviderRevenue": "1602748653927420019076978",
+        "avgHF": "3349387479594103330",
+        "pps": "1049103163401803766",
+        "syntheticAssetsTVL": "116515207987949734103420629",
+        "collateralTVL": "683384381583685646181358599"
+      },
+      {
+        "timestamp": "1717477200",
+        "protocolRevenue": "25530637080601256694115820",
+        "liquidityProviderRevenue": "1623280633999120311649660",
+        "avgHF": "3291618010048116853",
+        "pps": "1045850285125516455",
+        "syntheticAssetsTVL": "125163082801922612239044632",
+        "collateralTVL": "681631904427285913851153184"
+      },
+      {
+        "timestamp": "1718082000",
+        "protocolRevenue": "25979506158857113831166511",
+        "liquidityProviderRevenue": "1623328685219415900209716",
+        "avgHF": "3279207294665012079",
+        "pps": "1048158595800110643",
+        "syntheticAssetsTVL": "129524132969953351921409865",
+        "collateralTVL": "684522320235490117123803184"
+      },
+      {
+        "timestamp": "1718686800",
+        "protocolRevenue": "25917552809092362235579127",
+        "liquidityProviderRevenue": "1623328685219415900209716",
+        "avgHF": "3240503931244253590",
+        "pps": "1070296771919340615",
+        "syntheticAssetsTVL": "131846534817397792584190745",
+        "collateralTVL": "665666036922304329592403724"
+      },
+      {
+        "timestamp": "1719291600",
+        "protocolRevenue": "26127180477534551080985941",
+        "liquidityProviderRevenue": "1623328685219415900209716",
+        "avgHF": "3176835738759057070",
+        "pps": "1065608848773725274",
+        "syntheticAssetsTVL": "127085167204396842768500981",
+        "collateralTVL": "631658976128904362338293836"
+      },
+      {
+        "timestamp": "1719896400",
+        "protocolRevenue": "26078130295246483301865085",
+        "liquidityProviderRevenue": "1623328685219415900209716",
+        "avgHF": "3133928835964499957",
+        "pps": "1071654357177381140",
+        "syntheticAssetsTVL": "127806158257725955950375004",
+        "collateralTVL": "634085652184735413317568772"
+      },
+      {
+        "timestamp": "1720501200",
+        "protocolRevenue": "27175372686311690430763643",
+        "liquidityProviderRevenue": "1623328685219415900209716",
+        "avgHF": "3085939863309178960",
+        "pps": "1086682114612169295",
+        "syntheticAssetsTVL": "119329293417262828432868660",
+        "collateralTVL": "589034001171627120629625890"
+      },
+      {
+        "timestamp": "1721106000",
+        "protocolRevenue": "27699073505568810527709086",
+        "liquidityProviderRevenue": "1629405900925195465941884",
+        "avgHF": "3123012902396134767",
+        "pps": "1088865045990408282",
+        "syntheticAssetsTVL": "119569002579161197011332516",
+        "collateralTVL": "632329514394011189287224422"
+      },
+      {
+        "timestamp": "1721710800",
+        "protocolRevenue": "28504801846519528246327619",
+        "liquidityProviderRevenue": "1629523474024087487033768",
+        "avgHF": "3112229851627116470",
+        "pps": "1076329381646682280",
+        "syntheticAssetsTVL": "124754219801101163663564549",
+        "collateralTVL": "646145679831450023763312240"
+      },
+      {
+        "timestamp": "1722315600",
+        "protocolRevenue": "29617920125202061365729332",
+        "liquidityProviderRevenue": "1643552302458735440208592",
+        "avgHF": "3075626305785995639",
+        "pps": "1068451585552559104",
+        "syntheticAssetsTVL": "131275321764987401869121463",
+        "collateralTVL": "640843810580065464181996529"
+      },
+      {
+        "timestamp": "1722920400",
+        "protocolRevenue": "29455044132919883462565193",
+        "liquidityProviderRevenue": "1668531699914937332068750",
+        "avgHF": "2871287809952156997",
+        "pps": "1052670703016362791",
+        "syntheticAssetsTVL": "129645345313748104188048098",
+        "collateralTVL": "573007626465602530638915359"
+      },
+      {
+        "timestamp": "1723525200",
+        "protocolRevenue": "30079886506770594489683930",
+        "liquidityProviderRevenue": "1668531699914937332068750",
+        "avgHF": "2751361798345886535",
+        "pps": "1064567120504871959",
+        "syntheticAssetsTVL": "126461487653451886595883983",
+        "collateralTVL": "582118928255470339619544353"
+      },
+      {
+        "timestamp": "1724130000",
+        "protocolRevenue": "30110131131490902618517153",
+        "liquidityProviderRevenue": "1668549123236861410821653",
+        "avgHF": "2736056877539037184",
+        "pps": "1075349585268195262",
+        "syntheticAssetsTVL": "127484226781358290269502366",
+        "collateralTVL": "582163286413830462196048310"
+      },
+      {
+        "timestamp": "1724734800",
+        "protocolRevenue": "30251301682301306953720787",
+        "liquidityProviderRevenue": "1668549123236861410821653",
+        "avgHF": "2763661222674597513",
+        "pps": "1074492158273308752",
+        "syntheticAssetsTVL": "127382577588424153832958680",
+        "collateralTVL": "596379878387970084721339341"
+      },
+      {
+        "timestamp": "1725339600",
+        "protocolRevenue": "30144538956609834614210440",
+        "liquidityProviderRevenue": "1668549123236861410821653",
+        "avgHF": "2691030174013351059",
+        "pps": "1078627880254029616",
+        "syntheticAssetsTVL": "125899890670150046565694227",
+        "collateralTVL": "573102135302949170950070012"
+      },
+      {
+        "timestamp": "1725944400",
+        "protocolRevenue": "29989283460037483727379394",
+        "liquidityProviderRevenue": "1668549123236861410821653",
+        "avgHF": "2769206209401021793",
+        "pps": "1070814651840677715",
+        "syntheticAssetsTVL": "125008551271753269083647803",
+        "collateralTVL": "561586600026061649240231940"
+      },
+      {
+        "timestamp": "1726549200",
+        "protocolRevenue": "30113189231585683733605033",
+        "liquidityProviderRevenue": "1673276078087146197952065",
+        "avgHF": "2749506872134748814",
+        "pps": "1083120615536196610",
+        "syntheticAssetsTVL": "125377983069252756693500738",
+        "collateralTVL": "568348325385950696335812872"
+      },
+      {
+        "timestamp": "1727154000",
+        "protocolRevenue": "30516951055070196319832550",
+        "liquidityProviderRevenue": "1673276078087146197952065",
+        "avgHF": "2702144304683063717",
+        "pps": "1092721789898382481",
+        "syntheticAssetsTVL": "126489379029555069901973888",
+        "collateralTVL": "595575782743571715614610629"
+      },
+      {
+        "timestamp": "1727758800",
+        "protocolRevenue": "31064185623242703309828750",
+        "liquidityProviderRevenue": "1686682308374418038361210",
+        "avgHF": "2768157059248324484",
+        "pps": "1093535196170680052",
+        "syntheticAssetsTVL": "122664800172732472431581270",
+        "collateralTVL": "605013356363715010024017785"
+      },
+      {
+        "timestamp": "1728363600",
+        "protocolRevenue": "30933126586367969975995075",
+        "liquidityProviderRevenue": "1686960031371297531180320",
+        "avgHF": "2787876650778152792",
+        "pps": "1081973697604073462",
+        "syntheticAssetsTVL": "120968628058667818519748337",
+        "collateralTVL": "600360213982042841216442749"
+      },
+      {
+        "timestamp": "1728968400",
+        "protocolRevenue": "31272060361185383310035263",
+        "liquidityProviderRevenue": "1686960031371297531180320",
+        "avgHF": "2818974389190885927",
+        "pps": "1093933770367872046",
+        "syntheticAssetsTVL": "122305808063063802599130675",
+        "collateralTVL": "621942148879339443772373421"
+      },
+      {
+        "timestamp": "1729573200",
+        "protocolRevenue": "31663658427338495676208300",
+        "liquidityProviderRevenue": "1689735605165794173320102",
+        "avgHF": "2785205200716856310",
+        "pps": "1097356650292985755",
+        "syntheticAssetsTVL": "127805149109465172436946511",
+        "collateralTVL": "629505867203953441790249846"
+      },
+      {
+        "timestamp": "1730178000",
+        "protocolRevenue": "31874773809227591322654388",
+        "liquidityProviderRevenue": "1689735605165794173320102",
+        "avgHF": "2812125541826426589",
+        "pps": "1102067953800563653",
+        "syntheticAssetsTVL": "128479094506154634162670095",
+        "collateralTVL": "667027964716469401141523247"
+      },
+      {
+        "timestamp": "1730782800",
+        "protocolRevenue": "32164116112315102714954776",
+        "liquidityProviderRevenue": "1689759672606150025878183",
+        "avgHF": "2827642372502610966",
+        "pps": "1086295702640369354",
+        "syntheticAssetsTVL": "127277177185796299382321917",
+        "collateralTVL": "663518149986320123107059579"
+      },
+      {
+        "timestamp": "1731387600",
+        "protocolRevenue": "33486330995677573517422869",
+        "liquidityProviderRevenue": "1691245164426827847974908",
+        "avgHF": "2917400319239744032",
+        "pps": "1084441755535395824",
+        "syntheticAssetsTVL": "127094951221239237537201144",
+        "collateralTVL": "766291608501297829747097628"
+      },
+      {
+        "timestamp": "1731992400",
+        "protocolRevenue": "33880842768070848731830412",
+        "liquidityProviderRevenue": "1710827017643709194637510",
+        "avgHF": "2921192141338856804",
+        "pps": "1083772230076762729",
+        "syntheticAssetsTVL": "126876300632307387909420046",
+        "collateralTVL": "780859759036682224354926236"
+      },
+      {
+        "timestamp": "1732597200",
+        "protocolRevenue": "34272647251146096582859928",
+        "liquidityProviderRevenue": "1710827017643709194637510",
+        "avgHF": "2962895545833438378",
+        "pps": "1092073001084043026",
+        "syntheticAssetsTVL": "127848064891043783753398861",
+        "collateralTVL": "799936388680996886868633974"
+      },
+      {
+        "timestamp": "1733202000",
+        "protocolRevenue": "35386822286615542193532779",
+        "liquidityProviderRevenue": "1758127808734460867061818",
+        "avgHF": "2898309392113699489",
+        "pps": "1097609241377690142",
+        "syntheticAssetsTVL": "126518946064975648969022900",
+        "collateralTVL": "805832552388471902120192257"
+      },
+      {
+        "timestamp": "1733806800",
+        "protocolRevenue": "35773944258036264906880649",
+        "liquidityProviderRevenue": "1759177174456601834943015",
+        "avgHF": "3030292055994294627",
+        "pps": "1109866245352197439",
+        "syntheticAssetsTVL": "127354532743375739600731675",
+        "collateralTVL": "830305781656273813234632146"
+      },
+      {
+        "timestamp": "1734411600",
+        "protocolRevenue": "35974377762911695407998149",
+        "liquidityProviderRevenue": "1759177174456601834943015",
+        "avgHF": "3055448054854014345",
+        "pps": "1111691354543054682",
+        "syntheticAssetsTVL": "127565598157592386446940486",
+        "collateralTVL": "861994128818656639277995729"
+      },
+      {
+        "timestamp": "1735016400",
+        "protocolRevenue": "35467023958195120892551207",
+        "liquidityProviderRevenue": "1764761242190213279235110",
+        "avgHF": "3012794642000334326",
+        "pps": "1106397431251222389",
+        "syntheticAssetsTVL": "124662107771190121791264674",
+        "collateralTVL": "798651712042829258579677337"
+      },
+      {
+        "timestamp": "1735621200",
+        "protocolRevenue": "35740449128160525384664749",
+        "liquidityProviderRevenue": "1769371094652400371734958",
+        "avgHF": "3044653723233244056",
+        "pps": "1103469279625902180",
+        "syntheticAssetsTVL": "129815101598746544023609790",
+        "collateralTVL": "800367863993371142042179217"
+      },
+      {
+        "timestamp": "1736226000",
+        "protocolRevenue": "36277212511100704727990388",
+        "liquidityProviderRevenue": "1772301997829112492567971",
+        "avgHF": "3138038895853988978",
+        "pps": "1099897581871575662",
+        "syntheticAssetsTVL": "129156764347039877853820336",
+        "collateralTVL": "854232840528413006554867657"
+      },
+      {
+        "timestamp": "1736830800",
+        "protocolRevenue": "35847773960065348447412749",
+        "liquidityProviderRevenue": "1772301997829112492567971",
+        "avgHF": "3067114201739156067",
+        "pps": "1093622630691069886",
+        "syntheticAssetsTVL": "128430901654431396485994839",
+        "collateralTVL": "815648281968547807592598115"
+      },
+      {
+        "timestamp": "1737435600",
+        "protocolRevenue": "36310212816598395603093906",
+        "liquidityProviderRevenue": "1774141271398285036280322",
+        "avgHF": "3145543033928060287",
+        "pps": "1096248555438150324",
+        "syntheticAssetsTVL": "128774738893623759227806272",
+        "collateralTVL": "844073352803201754376828711"
+      },
+      {
+        "timestamp": "1738040400",
+        "protocolRevenue": "36455415118559524279949895",
+        "liquidityProviderRevenue": "1774141271398285036280322",
+        "avgHF": "3089587167983153140",
+        "pps": "1105043384232602288",
+        "syntheticAssetsTVL": "131413613289344967926889299",
+        "collateralTVL": "843540876816063063056244638"
+      },
+      {
+        "timestamp": "1738645200",
+        "protocolRevenue": "36456879706891530600284687",
+        "liquidityProviderRevenue": "1774141271398285036280322",
+        "avgHF": "3034994770846317341",
+        "pps": "1100275763849644201",
+        "syntheticAssetsTVL": "127315697124902741162200166",
+        "collateralTVL": "825435111860657865777427924"
+      },
+      {
+        "timestamp": "1739250000",
+        "protocolRevenue": "37251434648310763620940137",
+        "liquidityProviderRevenue": "1775811370650719537961679",
+        "avgHF": "2991120552724118513",
+        "pps": "1105423151906439822",
+        "syntheticAssetsTVL": "127815053655308758970658750",
+        "collateralTVL": "786823586709405252486802866"
+      },
+      {
+        "timestamp": "1739854800",
+        "protocolRevenue": "37224556107840008249895830",
+        "liquidityProviderRevenue": "1775815457349869027914502",
+        "avgHF": "2950802490753260790",
+        "pps": "1116249979442922533",
+        "syntheticAssetsTVL": "128958374091693470248477911",
+        "collateralTVL": "779610840984560717456953150"
+      },
+      {
+        "timestamp": "1740459600",
+        "protocolRevenue": "36858032395836888397194952",
+        "liquidityProviderRevenue": "1782103037377412212109253",
+        "avgHF": "2875504163241204615",
+        "pps": "1113099644665602314",
+        "syntheticAssetsTVL": "127582739716934559333854576",
+        "collateralTVL": "751306600784862643111292776"
+      },
+      {
+        "timestamp": "1741064400",
+        "protocolRevenue": "36352814077517748260803443",
+        "liquidityProviderRevenue": "1782211630596745651268390",
+        "avgHF": "2906089480783632285",
+        "pps": "1100098628580802435",
+        "syntheticAssetsTVL": "125171362240158829083008023",
+        "collateralTVL": "717607584571378498190336501"
+      },
+      {
+        "timestamp": "1741669200",
+        "protocolRevenue": "36298704725384556102834640",
+        "liquidityProviderRevenue": "1782211634291457148711084",
+        "avgHF": "2804080778131556573",
+        "pps": "1095812772206189234",
+        "syntheticAssetsTVL": "127195458918901356843783034",
+        "collateralTVL": "691386788573793585338640170"
+      },
+      {
+        "timestamp": "1742274000",
+        "protocolRevenue": "36490838674585878904470989",
+        "liquidityProviderRevenue": "1784989244523682489021386",
+        "avgHF": "2829869323365068570",
+        "pps": "1099239468228073546",
+        "syntheticAssetsTVL": "127481052605464907391473542",
+        "collateralTVL": "717807324200651332007583316"
+      },
+      {
+        "timestamp": "1742878800",
+        "protocolRevenue": "36885716887368518849754384",
+        "liquidityProviderRevenue": "1828422403636590071427811",
+        "avgHF": "2842250333321780194",
+        "pps": "1107780185861456234",
+        "syntheticAssetsTVL": "128613441816024556473547794",
+        "collateralTVL": "736640173162959103683714102"
+      },
+      {
+        "timestamp": "1743483600",
+        "protocolRevenue": "36522314215522336676159912",
+        "liquidityProviderRevenue": "1829625996667399135918677",
+        "avgHF": "2752233992582269041",
+        "pps": "1104437216228394810",
+        "syntheticAssetsTVL": "128212212573575489511577014",
+        "collateralTVL": "707988042229757817590217501"
+      },
+      {
+        "timestamp": "1744088400",
+        "protocolRevenue": "36451059538250930220561975",
+        "liquidityProviderRevenue": "1829625996667402234868192",
+        "avgHF": "2667047504485405429",
+        "pps": "1090790047284454808",
+        "syntheticAssetsTVL": "125556056546332074815099166",
+        "collateralTVL": "680487109648273465960559170"
+      },
+      {
+        "timestamp": "1744693200",
+        "protocolRevenue": "36877425621374164210762414",
+        "liquidityProviderRevenue": "1829625996667402234868192",
+        "avgHF": "2641794296146642513",
+        "pps": "1115439627626701408",
+        "syntheticAssetsTVL": "126475243842451381302974572",
+        "collateralTVL": "703227350887299367272318441"
+      },
+      {
+        "timestamp": "1745298000",
+        "protocolRevenue": "37232956212926460113552657",
+        "liquidityProviderRevenue": "1830340165760048569618872",
+        "avgHF": "2746323940208890655",
+        "pps": "1110166020933973636",
+        "syntheticAssetsTVL": "125773003934815017929661708",
+        "collateralTVL": "722148800331590472628464701"
+      },
+      {
+        "timestamp": "1745902800",
+        "protocolRevenue": "37899779001000091172756330",
+        "liquidityProviderRevenue": "1837143882071108505547887",
+        "avgHF": "2781863460509122839",
+        "pps": "1121316044336698765",
+        "syntheticAssetsTVL": "129093417155210572690317423",
+        "collateralTVL": "722445082573062633602985825"
+      },
+      {
+        "timestamp": "1746507600",
+        "protocolRevenue": "38574077727758426346735756",
+        "liquidityProviderRevenue": "1838601409488373286211123",
+        "avgHF": "2840096707158420271",
+        "pps": "1128086820566212372",
+        "syntheticAssetsTVL": "131855216853341104616293846",
+        "collateralTVL": "756090981924012932459842347"
+      },
+      {
+        "timestamp": "1747112400",
+        "protocolRevenue": "40165222961543051749893371",
+        "liquidityProviderRevenue": "1852212023686905363685089",
+        "avgHF": "2842962746310750667",
+        "pps": "1137965090020626642",
+        "syntheticAssetsTVL": "135651785725221724175093039",
+        "collateralTVL": "803650917189685392605223416"
+      },
+      {
+        "timestamp": "1747717200",
+        "protocolRevenue": "41115563477487958307491885",
+        "liquidityProviderRevenue": "1852212023686905363685089",
+        "avgHF": "2824813374474495868",
+        "pps": "1138953583861460640",
+        "syntheticAssetsTVL": "141198696686327361616635460",
+        "collateralTVL": "812841519208806728802274296"
+      },
+      {
+        "timestamp": "1748322000",
+        "protocolRevenue": "41395346753666060668379314",
+        "liquidityProviderRevenue": "1852417120122460240036114",
+        "avgHF": "2769848809994801332",
+        "pps": "1137247164531371078",
+        "syntheticAssetsTVL": "141027769234207166214827367",
+        "collateralTVL": "827232409576350701701675519"
+      },
+      {
+        "timestamp": "1748926800",
+        "protocolRevenue": "41848038557167981201615268",
+        "liquidityProviderRevenue": "1869508877637318673436917",
+        "avgHF": "2655064448274421278",
+        "pps": "1142564836826594224",
+        "syntheticAssetsTVL": "155481868402019394210957976",
+        "collateralTVL": "807727738660105025664584011"
+      },
+      {
+        "timestamp": "1749531600",
+        "protocolRevenue": "42134459624245470218212972",
+        "liquidityProviderRevenue": "1870001501032255930620815",
+        "avgHF": "2627209125271208106",
+        "pps": "1147625835983840068",
+        "syntheticAssetsTVL": "156199412201478161676874083",
+        "collateralTVL": "828216855186245139537083026"
+      },
+      {
+        "timestamp": "1750136400",
+        "protocolRevenue": "42028796413701632243995597",
+        "liquidityProviderRevenue": "1870001501032255930620815",
+        "avgHF": "2744320916228339927",
+        "pps": "1147311527884126883",
+        "syntheticAssetsTVL": "155728838031342099151876947",
+        "collateralTVL": "846816456878252319822070161"
+      },
+      {
+        "timestamp": "1750741200",
+        "protocolRevenue": "43236619565861578443742252",
+        "liquidityProviderRevenue": "1905227675661201655207368",
+        "avgHF": "2742525416673726871",
+        "pps": "1150318168439425862",
+        "syntheticAssetsTVL": "161008024682745527806799158",
+        "collateralTVL": "872757006256926687798602011"
+      },
+      {
+        "timestamp": "1751346000",
+        "protocolRevenue": "43446960613847027086790701",
+        "liquidityProviderRevenue": "1905227676374651110809854",
+        "avgHF": "2787651078642096750",
+        "pps": "1152756686072070292",
+        "syntheticAssetsTVL": "161375101006188367842594442",
+        "collateralTVL": "885857104174605207962829128"
+      },
+      {
+        "timestamp": "1751950800",
+        "protocolRevenue": "43915857869602608559983353",
+        "liquidityProviderRevenue": "2085232354409625474343355",
+        "avgHF": "2865039869061943183",
+        "pps": "1154073169663179246",
+        "syntheticAssetsTVL": "161184986202536370785163559",
+        "collateralTVL": "899903273568218083100413405"
+      },
+      {
+        "timestamp": "1752555600",
+        "protocolRevenue": "45139589888722132044352012",
+        "liquidityProviderRevenue": "2085232354409625474343355",
+        "avgHF": "2970978076990243701",
+        "pps": "1155423542319217367",
+        "syntheticAssetsTVL": "161373587587312789855166582",
+        "collateralTVL": "974310472338663937852961423"
+      },
+      {
+        "timestamp": "1753160400",
+        "protocolRevenue": "45521720444158336074256528",
+        "liquidityProviderRevenue": "2086619913352718720994070",
+        "avgHF": "3097769112504971487",
+        "pps": "1161901099422636567",
+        "syntheticAssetsTVL": "162280584855456359909119307",
+        "collateralTVL": "971170628302198391900919333"
+      },
+      {
+        "timestamp": "1753765200",
+        "protocolRevenue": "46056975139912553102798378",
+        "liquidityProviderRevenue": "2090810792180805119494483",
+        "avgHF": "3132669177444214236",
+        "pps": "1162134706592459503",
+        "syntheticAssetsTVL": "165136557523745251623361616",
+        "collateralTVL": "977114418290394894144798037"
+      },
+      {
+        "timestamp": "1754370000",
+        "protocolRevenue": "46119715532835589402549892",
+        "liquidityProviderRevenue": "2091174286166288112050610",
+        "avgHF": "3200425052919582187",
+        "pps": "1161532982020471965",
+        "syntheticAssetsTVL": "165089814753233952849140028",
+        "collateralTVL": "987916774419135030441326959"
+      },
+      {
+        "timestamp": "1754974800",
+        "protocolRevenue": "47082692082964128801888922",
+        "liquidityProviderRevenue": "2091406700114847202746355",
+        "avgHF": "3277296995166689260",
+        "pps": "1176057832007586781",
+        "syntheticAssetsTVL": "167981433539101579646493925",
+        "collateralTVL": "1020108331816772415405908963"
+      },
+      {
+        "timestamp": "1755579600",
+        "protocolRevenue": "47175407742789506609172186",
+        "liquidityProviderRevenue": "2091764189885733610888292",
+        "avgHF": "3189355333794917206",
+        "pps": "1174818745844587924",
+        "syntheticAssetsTVL": "167900371482302871748424005",
+        "collateralTVL": "1014184371265129171876813762"
+      },
+      {
+        "timestamp": "1756184400",
+        "protocolRevenue": "46898858179797174430907311",
+        "liquidityProviderRevenue": "2091765708687012397671741",
+        "avgHF": "3144280368024796891",
+        "pps": "1171337073373327360",
+        "syntheticAssetsTVL": "167402784851708123706714448",
+        "collateralTVL": "982143814990619809221586393"
+      },
+      {
+        "timestamp": "1756789200",
+        "protocolRevenue": "46875082109410313899782930",
+        "liquidityProviderRevenue": "2091765708687012397671741",
+        "avgHF": "3115680227653711692",
+        "pps": "1178185473175715635",
+        "syntheticAssetsTVL": "168455412050770958839363990",
+        "collateralTVL": "977486103851910156495077971"
+      },
+      {
+        "timestamp": "1757394000",
+        "protocolRevenue": "47155008152081190226202557",
+        "liquidityProviderRevenue": "2094506430002164495701254",
+        "avgHF": "3195362087835318250",
+        "pps": "1189787785034736352",
+        "syntheticAssetsTVL": "170271919882771633566432996",
+        "collateralTVL": "992910421620456276255623480"
+      }
+    ],
+    "summary": {
+      "secondsPassed": "153014400",
+      "hfThreshold": "1153846153846153846",
+      "hfUnrecoverableThreshold": "1153846153846153846",
+      "counters": {
+        "globalCounter": "2000",
+        "succeeded": {
+          "borrow": "408",
+          "repay": "476",
+          "supply": "284",
+          "withdraw": "490",
+          "swap": "1166",
+          "skipTime": "506",
+          "liquidate": "93"
+        },
+        "failed": {
+          "borrow": "0",
+          "repay": "3",
+          "supply": "0",
+          "withdraw": "0",
+          "swap": "0",
+          "skipTime": "0",
+          "liquidate": "0"
+        },
+        "skipped": {
+          "borrow": "36",
+          "repay": "2",
+          "supply": "132",
+          "withdraw": "48",
+          "swap": "114",
+          "skipTime": "0",
+          "liquidate": "0"
+        },
+        "cumulativeAmount": {
+          "borrow": "237553089232712811485102747",
+          "repay": "52869531084451583850145866",
+          "supply": "851906780101300828365040768",
+          "withdraw": "390528783339807873169747280",
+          "swap": "104725321500108224785062748",
+          "skipTime": "0",
+          "liquidate": "0"
+        }
+      },
+      "strategyParams": {
+        "params": {
+          "collateralRatio": "15000",
+          "liquidationRatio": "13000",
+          "liquidationPenaltyPercentagePoint": "1000",
+          "liquidationBonusPercentagePoint": "500",
+          "loanFee": "500",
+          "stabilityFee": "500"
+        },
+        "swapFee": "1000",
+        "rewarderFee": "0",
+        "burntAtSwap": "200",
+        "name": "revenue",
+        "isEnabled": true
+      }
+    }
+  }
+]

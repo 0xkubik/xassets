@@ -11,6 +11,8 @@ contract StrategiesTestHandler is Test {
     Tick[] ticks;
     Summary summary;
 
+    uint256 time;
+
     constructor(StrategyParams memory _targetStrategy) {
         s = new Setup1(_targetStrategy.name);
         summary.strategyParams = _targetStrategy;
@@ -26,6 +28,10 @@ contract StrategiesTestHandler is Test {
         vm.deal(liquidator, 1000 ether);
         s.usdc().approve(address(s.pool()), type(uint256).max);
         deal(address(s.xusd()), liquidator, 1e50, false);
+
+        console.log("start.block.timestamp", block.timestamp);
+
+        time = block.timestamp;
     }
 
     function getSummary() public view returns (Summary memory) {
@@ -42,8 +48,8 @@ contract StrategiesTestHandler is Test {
 
     /* ======== ACTIONS (now internal) ======== */
 
-    function skipTime(uint256 timeToSkip) public returns (bool) {
-        timeToSkip = _bound(timeToSkip, 1 days, 7 days);
+    function skipTime(uint256 timeToSkip) public hook(0) returns (bool) {
+        timeToSkip = 7 days;
         if (block.timestamp + timeToSkip >= 1761053957) return false;
         skip(timeToSkip);
         s.historicalOracle().updateCurrentPrices();
@@ -75,6 +81,18 @@ contract StrategiesTestHandler is Test {
                 console.log(unicode"❌ NOT LIQUIDATED", i);
             }
         }
+
+        Tick memory tick = Tick({
+            timestamp: block.timestamp,
+            protocolRevenue: calculateProtocolRevenue(),
+            liquidityProviderRevenue: calculateLiquidityProviderRevenue(),
+            avgHF: calculateAvgHF(),
+            pps: s.pool().pricePerShare(),
+            syntheticAssetsTVL: calculateSyntheticAssetsTVL(),
+            collateralTVL: calculateCollateralTVL()
+        });
+
+        ticks.push(tick);
 
         return true;
     }
@@ -235,38 +253,29 @@ contract StrategiesTestHandler is Test {
     modifier hook(uint256 index) {
         _setUpUser(index);
 
+        console.log("hook", block.timestamp, time);
+
+        vm.warp(time);
+
         _;
 
-        // Tick memory tick = Tick({
-        //     timestamp: block.timestamp,
-        //     protocolRevenue: calculateProtocolRevenue(),
-        //     liquidityProviderRevenue: calculateLiquidityProviderRevenue(),
-        //     avgHF: calculateAvgHF(),
-        //     pps: s.pool().pricePerShare(),
-        //     syntheticAssetsTVL: calculateSyntheticAssetsTVL(),
-        //     collateralTVL: calculateCollateralTVL()
-        // });
+        time = block.timestamp;
 
-        Tick memory tick = Tick({
-            timestamp: block.timestamp,
-            protocolRevenue: 0,
-            liquidityProviderRevenue: 0,
-            avgHF: 0,
-            pps: 0,
-            syntheticAssetsTVL: 0,
-            collateralTVL: 0
-        });
-
-        ticks.push(tick);
+        console.log("after hook", block.timestamp, time);
     }
 
     function calculateAvgHF() public view returns (uint256 avgHF) {
+        uint256 usersAccounted = 0;
         for (uint8 i = 0; i < s.USER_COUNT(); i++) {
             address user = s.getUser(i);
             if (!s.pool().isPositionExist(user)) continue;
-            avgHF += s.pool().getHealthFactor(user);
+            uint256 hf = s.pool().getHealthFactor(user);
+            if (hf > 10 * WAD) continue;
+            avgHF += hf;
+            usersAccounted++;
         }
-        avgHF /= s.USER_COUNT();
+        if (usersAccounted == 0) return 0;
+        avgHF /= usersAccounted;
     }
 
     function calculateLiquidityProviderRevenue()
@@ -424,10 +433,11 @@ contract StrategiesTestCaller {
     ) public {
         for (uint8 i = 0; i < handlers.length; i++) {
             handlers[i].incrementGlobalCounter();
-            // handlers[i].executeAction(entropy1, entropy2, entropy3, entropy4, entropy5);
             try handlers[i].executeAction(entropy1, entropy2, entropy3, entropy4, entropy5) {}
-            catch {
+            catch (bytes memory) {
                 handlers[i].increaseFailedCounter(entropy1);
+                // revert(string(reason));
+                // console.logBytes(reason);
             }
         }
     }

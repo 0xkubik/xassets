@@ -84,7 +84,7 @@ abstract contract Position is Calculations {
         uint256 fee = Math.mulDiv(xusdAmount, loanFee, PRECISION);
 
         xusd.mint(to, xusdAmount - fee);
-        xusd.mint(feeReceiver, fee);
+        if (fee > 0) xusd.mint(feeReceiver, fee);
 
         _positions[msg.sender].lastBorrowTimestamp = block.timestamp;
 

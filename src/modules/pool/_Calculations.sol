@@ -41,17 +41,11 @@ abstract contract Calculations is State {
         )
     {
         ratioAdjustments["collateral"] = RatioAdjustment({
-            targetRatio: params.collateralRatio,
-            startRatio: 0,
-            startTime: 0,
-            duration: 0
+            targetRatio: params.collateralRatio, startRatio: 0, startTime: 0, duration: 0
         });
 
         ratioAdjustments["liquidation"] = RatioAdjustment({
-            targetRatio: params.liquidationRatio,
-            startRatio: 0,
-            startTime: 0,
-            duration: 0
+            targetRatio: params.liquidationRatio, startRatio: 0, startTime: 0, duration: 0
         });
 
         stabilityFee = params.stabilityFee;
@@ -174,8 +168,8 @@ abstract contract Calculations is State {
         uint256 xusdAmount,
         uint256 hf
     ) public view returns (uint256 base, uint256 bonus, uint256 penalty) {
-        uint256 tokenDecimalsDelta =
-            10 ** (provider().xusd().decimals() - IERC20Metadata(collateralToken).decimals());
+        uint256 tokenDecimalsDelta = 10
+            ** (provider().xusd().decimals() - IERC20Metadata(collateralToken).decimals());
 
         IOracleAdapter oracle = provider().oracle();
 
@@ -204,6 +198,7 @@ abstract contract Calculations is State {
         // 0 is possible for empty user's position
         if (
             position.lastChargedFeeTimestamp == block.timestamp || position.lastBorrowTimestamp == 0
+                || stabilityFee == 0
         ) return 0;
 
         uint256 passedTime = block.timestamp - position.lastChargedFeeTimestamp;
@@ -231,12 +226,14 @@ abstract contract Calculations is State {
         uint256 ratioDiff;
         if (adjustment.targetRatio > adjustment.startRatio) {
             ratioDiff = uint256(adjustment.targetRatio) - uint256(adjustment.startRatio);
-            return uint256(adjustment.startRatio)
-                + Math.mulDiv(ratioDiff, elapsed, adjustment.duration);
+            return
+                uint256(adjustment.startRatio)
+                    + Math.mulDiv(ratioDiff, elapsed, adjustment.duration);
         } else {
             ratioDiff = uint256(adjustment.startRatio) - uint256(adjustment.targetRatio);
-            return uint256(adjustment.startRatio)
-                - Math.mulDiv(ratioDiff, elapsed, adjustment.duration);
+            return
+                uint256(adjustment.startRatio)
+                    - Math.mulDiv(ratioDiff, elapsed, adjustment.duration);
         }
     }
 

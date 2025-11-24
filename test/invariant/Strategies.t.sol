@@ -10,17 +10,21 @@ import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 
 contract StrategiesTest is Test {
     StrategyParams[] strategies = [
+        // selected by team
         StrategyParams(
-            CalculationsInitParams(16000, 12000, 300, 100, 100, 100), 1000, 500, 500, "s1", true
+            CalculationsInitParams(20000, 13000, 700, 500, 500, 200), 1000, 0, 600, "team", true
         ),
+        // capital efficient
         StrategyParams(
-            CalculationsInitParams(14000, 11500, 0, 500, 100, 100), 0, 0, 1000, "s2", false
+            CalculationsInitParams(15000, 11000, 0, 300, 0, 0), 0, 0, 0, "efficient", true
         ),
+        // protocol safe
         StrategyParams(
-            CalculationsInitParams(20000, 15000, 500, 1000, 0, 500), 500, 0, 1000, "s3", false
+            CalculationsInitParams(30000, 15000, 1000, 1000, 0, 500), 0, 0, 1000, "safe", true
         ),
+        // high protocol revenue
         StrategyParams(
-            CalculationsInitParams(15000, 13000, 1000, 500, 500, 500), 1000, 0, 200, "s4", false
+            CalculationsInitParams(15000, 13000, 1000, 500, 500, 500), 1000, 0, 200, "revenue", true
         )
     ];
 

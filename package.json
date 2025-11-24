@@ -5,6 +5,7 @@
     "reports-to-csv": "npx ts-node test/invariant/scripts/reportsToCsv.ts",
     "prettier": "npx prettier . !docs/**/* !out/**/* !lib/**/* !deployments/**/* !broadcast/**/* --write",
     "prepare": "husky",
+    "analyze": "python3 test/invariant/scripts/analyze.py",
     "coverage": "forge coverage --nmco \"test/*|utils/*|script/*\"",
     "lint": "solhint -c src/.solhint.json src/**/*.sol & solhint -c test/.solhint.json test/**/*.sol",
     "lint:fix": "solhint -c src/.solhint.json --fix --noPrompt src/**/*.sol && solhint -c test/.solhint.json --fix --noPrompt test/**/*.sol",

@@ -52,7 +52,7 @@ contract HistoricalOracle {
         return 1e8;
     }
 
-    uint256 public constant PRICE_FRESHNESS = 1000 days;
+    uint256 public constant PRICE_FRESHNESS = 100 days;
 
     error PriceStale(uint256 blockTimestamp, uint256 timestamp, uint256 diff);
 
@@ -142,8 +142,10 @@ contract HistoricalOracle {
         }
 
         // Default to the last price if no suitable price is found (should not happen if data is correct)
-        return (
-            assetPrices[assetPrices.length - 1].price, assetPrices[assetPrices.length - 1].timestamp
-        );
+        return
+            (
+                assetPrices[assetPrices.length - 1].price,
+                assetPrices[assetPrices.length - 1].timestamp
+            );
     }
 }
