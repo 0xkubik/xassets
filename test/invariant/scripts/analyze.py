@@ -148,6 +148,43 @@ def calculate_score(strategy):
         'min_hf': min_hf
     }
 
+def generate_markdown_report(scores_df):
+    """
+    Генерирует Markdown файл со ссылками на графики и таблицей рейтинга.
+    """
+    md_content = "# Strategy Analysis Report\n\n"
+    
+    # 1. Рейтинг стратегий
+    md_content += "## Strategy Ranking\n\n"
+    md_content += "| Rank | Name | Score | Total Revenue (ETH) | Avg Utilization | Min HF |\n"
+    md_content += "|------|------|-------|-------------------|----------------|--------|\n"
+    
+    for i, row in scores_df.iterrows():
+        md_content += f"| {i+1} | {row['name']} | {row['score']:.2f} | {row['total_revenue']:,.2f} | {row['avg_utilization']:.4f} | {row['min_hf']:.4f} |\n"
+    
+    md_content += "\n"
+    
+    # 2. Графики
+    md_content += "## Charts\n\n"
+    
+    charts = [
+        ("Collateral TVL Growth", "collateral_tvl.png"),
+        ("Synthetic Assets (Debt) TVL", "synthetic_tvl.png"),
+        ("Protocol Revenue", "protocol_revenue.png"),
+        ("Average Health Factor (Risk)", "avg_hf.png"),
+        ("Price Per Share (LP Value)", "pps.png"),
+        ("Capital Efficiency", "capital_efficiency.png")
+    ]
+    
+    for title, filename in charts:
+        md_content += f"### {title}\n"
+        md_content += f"![{title}]({filename})\n\n"
+        
+    with open(f"{OUTPUT_DIR}report.md", "w") as f:
+        f.write(md_content)
+        
+    print(f"\nMarkdown report saved to: {OUTPUT_DIR}report.md")
+
 def main():
     # Получаем индекс прогона из аргументов командной строки
     run_index = 0
@@ -183,6 +220,9 @@ def main():
     
     print("\n=== STRATEGY RANKING ===")
     print(scores_df.to_string(index=False))
+    
+    # Генерируем Markdown отчет
+    generate_markdown_report(scores_df)
     
 if __name__ == "__main__":
     main()
