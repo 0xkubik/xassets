@@ -15,6 +15,7 @@ if not os.path.exists(OUTPUT_DIR):
     os.makedirs(OUTPUT_DIR)
 
 import sys
+import numpy as np
 
 def load_data(run_index=0):
     strategies = []
@@ -95,7 +96,7 @@ def plot_metric(strategies, metric_col, title, ylabel, filename):
     plt.gcf().autofmt_xdate()
     
     # Отключаем научную нотацию (1e7 и т.д.) и используем обычные числа
-    if metric_col == 'pps' or metric_col == 'capitalEfficiency':
+    if metric_col == 'pps' or metric_col == 'capitalEfficiency' or metric_col == 'euclideanScore':
         # Для PPS и Capital Efficiency показываем 4 знака после запятой
         plt.gca().yaxis.set_major_formatter(ticker.StrMethodFormatter('{x:,.4f}'))
     else:
@@ -168,6 +169,7 @@ def generate_markdown_report(scores_df):
     md_content += "## Charts\n\n"
     
     charts = [
+        ("Strategy Performance (Weighted Euclidean Norm)", "euclidean_score.png"),
         ("Collateral TVL Growth", "collateral_tvl.png"),
         ("Synthetic Assets (Debt) TVL", "synthetic_tvl.png"),
         ("Protocol Revenue", "protocol_revenue.png"),
@@ -185,6 +187,56 @@ def generate_markdown_report(scores_df):
         
     print(f"\nMarkdown report saved to: {OUTPUT_DIR}report.md")
 
+def calculate_euclidean_score(strategies):
+    """
+    Рассчитывает взвешенную Евклидову норму вектора метрик для каждого момента времени.
+    """
+    # 1. Настройки метрик и весов
+    # metric_name -> weight
+    metrics_config = {
+        'avgHF': 0.50,
+        'capitalEfficiency': 0.20,
+        'pps': 0.15,
+        'protocolRevenue': 0.15
+    }
+    
+    metrics = list(metrics_config.keys())
+    weights = np.array([metrics_config[m] for m in metrics])
+    
+    # 2. Объединяем данные всех стратегий для нахождения глобальных Min/Max
+    # Это нужно, чтобы нормализовать данные относительно ВСЕХ экспериментов, а не каждого по отдельности
+    all_data_list = []
+    for s in strategies:
+        # Убедимся, что нужные колонки есть
+        available_metrics = [m for m in metrics if m in s['df'].columns]
+        if len(available_metrics) != len(metrics):
+            print(f"Warning: Strategy {s['name']} missing metrics. Have: {available_metrics}, Expected: {metrics}")
+            return
+            
+        all_data_list.append(s['df'][metrics])
+        
+    all_data = pd.concat(all_data_list)
+    
+    min_vals = all_data.min()
+    max_vals = all_data.max()
+    
+    # Избегаем деления на ноль
+    ranges = max_vals - min_vals
+    ranges[ranges == 0] = 1.0 
+    
+    for s in strategies:
+        df = s['df']
+        
+        # 3. Нормализация (Min-Max scaling) -> значения [0, 1]
+        df_norm = (df[metrics] - min_vals) / ranges
+        
+        # 4. Применяем веса: умножаем нормализованное значение на вес
+        # weighted_x = x_norm * weight
+        df_weighted = df_norm * weights
+        
+        # 5. Расчет Евклидовой нормы: sqrt(sum(weighted_x_i^2))
+        s['df']['euclideanScore'] = np.sqrt((df_weighted**2).sum(axis=1))
+
 def main():
     # Получаем индекс прогона из аргументов командной строки
     run_index = 0
@@ -201,15 +253,19 @@ def main():
         print("No strategies found.")
         return
 
-    # 1. Строим графики
+    # 1. Считаем Евклидову норму
+    calculate_euclidean_score(strategies)
+
+    # 2. Строим графики
     plot_metric(strategies, 'collateralTVL', 'Collateral TVL Growth', 'USD', 'collateral_tvl')
     plot_metric(strategies, 'syntheticAssetsTVL', 'Synthetic Assets (Debt) TVL', 'USD', 'synthetic_tvl')
     plot_metric(strategies, 'protocolRevenue', 'Protocol Revenue', 'USD', 'protocol_revenue')
     plot_metric(strategies, 'avgHF', 'Average Health Factor (Risk)', 'HF', 'avg_hf')
     plot_metric(strategies, 'pps', 'Price Per Share (LP Value)', 'PPS', 'pps')
     plot_metric(strategies, 'capitalEfficiency', 'Capital Efficiency', 'Ratio', 'capital_efficiency')
+    plot_metric(strategies, 'euclideanScore', 'Strategy Performance (Weighted Euclidean Norm)', 'Score', 'euclidean_score')
     
-    # 2. Считаем эффективность
+    # 3. Считаем эффективность (старый метод, можно оставить для сравнения)
     scores = []
     for s in strategies:
         scores.append(calculate_score(s))
