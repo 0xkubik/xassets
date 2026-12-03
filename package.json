@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "process-oracle-data": "npx ts-node test/invariant/scripts/oracleRawDataParser.ts",
+    "process-oracle-data": "python3 test/invariant/scripts/build_prices.py",
     "decode-report": "npx ts-node test/invariant/scripts/decodeReport.ts",
     "reports-to-csv": "npx ts-node test/invariant/scripts/reportsToCsv.ts",
     "prettier": "npx prettier . !docs/**/* !out/**/* !lib/**/* !deployments/**/* !broadcast/**/* --write",

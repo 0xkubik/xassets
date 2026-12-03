@@ -3,7 +3,8 @@ import fs from "fs"
 import path from "path"
 
 const strategiesUrl = "./out/Strategies.t.sol/StrategiesTest.json"
-const reportsDir = "./test/invariant/reports/json"
+// one folder per run, named by RUN_ID (set by run_simulations.sh), so runs never overwrite each other
+const reportsDir = path.join("./test/invariant/reports/json", process.env.RUN_ID ?? "default")
 
 function reportAbiType() {
   const strategies = JSON.parse(fs.readFileSync(strategiesUrl, "utf8"))
@@ -62,31 +63,10 @@ function main() {
       fs.mkdirSync(reportsDir, { recursive: true })
     }
 
+    // one report per strategy and run: a rerun with the same RUN_ID replaces the previous result
     const filePath = path.join(reportsDir, `${strategyName}.json`)
-    let reports: any[] = []
-
-    if (fs.existsSync(filePath)) {
-      const fileContent = fs.readFileSync(filePath, "utf8")
-      if (fileContent) {
-        reports = JSON.parse(fileContent)
-      }
-    }
-
-    // Check if an identical report already exists to prevent duplicates
-    const reportString = JSON.stringify(reportObject)
-    const isDuplicate = reports.some(
-      (existingReport) => JSON.stringify(existingReport) === reportString
-    )
-
-    if (!isDuplicate) {
-      reports.push(reportObject)
-      fs.writeFileSync(filePath, JSON.stringify(reports, null, 2))
-      console.log(`Report for strategy '${strategyName}' saved to ${filePath}`)
-    } else {
-      console.log(
-        `Duplicate report for strategy '${strategyName}' detected. Skipping save.`
-      )
-    }
+    fs.writeFileSync(filePath, JSON.stringify([reportObject], null, 2))
+    console.log(`Report for strategy '${strategyName}' saved to ${filePath}`)
   } catch (error) {
     console.error("Error decoding data:", error)
     process.exit(1)

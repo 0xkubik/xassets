@@ -6,10 +6,10 @@ import {IOracleAdapter} from "src/interface/IOracleAdapter.sol";
 import {console} from "forge-std/console.sol";
 
 contract HistoricalOracle {
-    // string[8] public ASSET_SYMBOLS = ["wbtc", "aapl", "msft", "nflx", "weth", "xau", "nvda", "amzn"];
-    string[5] public ASSET_SYMBOLS = ["wbtc", "aapl", "msft", "weth", "xau"];
+    /// @dev Symbols whose price series were loaded with primeCacheForSymbol, in loading order.
+    string[] public ASSET_SYMBOLS;
 
-    function getAssetSymbols() external view returns (string[5] memory) {
+    function getAssetSymbols() external view returns (string[] memory) {
         return ASSET_SYMBOLS;
     }
 
@@ -99,6 +99,7 @@ contract HistoricalOracle {
         }
 
         pricesLoaded[symbol] = true;
+        ASSET_SYMBOLS.push(symbol);
     }
 
     /// @notice Finds the most recent price for a token at or before a given timestamp by fetching it from the JSON file.

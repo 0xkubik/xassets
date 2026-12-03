@@ -33,13 +33,24 @@ contract Setup1 is TestUtils, Deploy {
     HistoricalOracle public historicalOracle;
 
     Synth public xusd;
-    Synth public msft;
-    Synth public aapl;
-    Synth public gold;
 
     USDC public usdc;
     WETH public weth;
     ERC20Token public wbtc;
+    ERC20Token public sol;
+
+    /// @dev Target assets: oracle symbol, synth name and ticker. The price series come from
+    ///      oracle-data/prices_5y.json (see scripts/build_prices.py).
+    string[8] internal SYNTH_SYMBOLS = ["xau", "xag", "gas", "sugar", "spy", "aapl", "msft", "tsla"];
+    string[8] internal SYNTH_NAMES =
+        ["Gold", "Silver", "Natural Gas", "Sugar", "S&P 500 ETF", "Apple", "Microsoft", "Tesla"];
+    string[8] internal SYNTH_TICKERS = ["XAU", "XAG", "GAS", "SUGAR", "SPY", "AAPL", "MSFT", "TSLA"];
+
+    /// @dev xUSD first, then the target assets in SYNTH_SYMBOLS order.
+    Synth[] public synthList;
+
+    /// @dev Start of the price window: 2020-11-01 00:00 UTC.
+    uint256 public constant START_TIMESTAMP = 1604188800;
 
     Synth private _synthImplementation;
 
@@ -66,11 +77,12 @@ contract Setup1 is TestUtils, Deploy {
 
     function _setUp() internal override {
         vm.roll(300000000);
-        vm.warp(1604379600);
+        vm.warp(START_TIMESTAMP);
 
         usdc = new USDC();
         weth = new WETH();
         wbtc = new ERC20Token("Wrapped BTC", "WBTC");
+        sol = new ERC20Token("Solana", "SOL");
 
         provider = _deployProvider(address(this));
         exchanger = _deployExchanger(address(provider), swapFee, rewarderFee, burntAtSwap, 0);
@@ -79,15 +91,11 @@ contract Setup1 is TestUtils, Deploy {
         poolDataProvider = _deployPoolDataProvider(address(provider));
         historicalOracle = new HistoricalOracle();
 
-        string[] memory symbolsToPrime = new string[](5);
-        symbolsToPrime[0] = "wbtc";
-        symbolsToPrime[1] = "aapl";
-        symbolsToPrime[2] = "msft";
-        symbolsToPrime[3] = "weth";
-        symbolsToPrime[4] = "xau";
-
-        for (uint256 i = 0; i < symbolsToPrime.length; i++) {
-            historicalOracle.primeCacheForSymbol(symbolsToPrime[i]);
+        historicalOracle.primeCacheForSymbol("wbtc");
+        historicalOracle.primeCacheForSymbol("weth");
+        historicalOracle.primeCacheForSymbol("sol");
+        for (uint256 i = 0; i < SYNTH_SYMBOLS.length; i++) {
+            historicalOracle.primeCacheForSymbol(SYNTH_SYMBOLS[i]);
         }
 
         provider.setExchanger(address(exchanger));
@@ -96,23 +104,27 @@ contract Setup1 is TestUtils, Deploy {
 
         xusd = _deployXUSD(address(provider), "XUSD", "XUSD");
 
-        _synthImplementation = new Synth();
-        gold = _createSynth(address(_synthImplementation), address(provider), "Gold", "XAU");
-        aapl = _createSynth(address(_synthImplementation), address(provider), "Apple", "AAPL");
-        msft = _createSynth(address(_synthImplementation), address(provider), "Microsoft", "MSFT");
+        synthList.push(xusd);
 
+        _synthImplementation = new Synth();
         historicalOracle.setXUSDAndUSDCAddresses(address(xusd), address(usdc));
         historicalOracle.setAssetAddresses("wbtc", address(wbtc));
-        historicalOracle.setAssetAddresses("aapl", address(aapl));
-        historicalOracle.setAssetAddresses("msft", address(msft));
         historicalOracle.setAssetAddresses("weth", address(weth));
-        historicalOracle.setAssetAddresses("xau", address(gold));
+        historicalOracle.setAssetAddresses("sol", address(sol));
+
+        for (uint256 i = 0; i < SYNTH_SYMBOLS.length; i++) {
+            Synth synth = _createSynth(
+                address(_synthImplementation), address(provider), SYNTH_NAMES[i], SYNTH_TICKERS[i]
+            );
+            synthList.push(synth);
+            historicalOracle.setAssetAddresses(SYNTH_SYMBOLS[i], address(synth));
+        }
 
         historicalOracle.updateCurrentPrices();
 
         pool.addCollateralToken(address(wbtc));
         pool.addCollateralToken(address(weth));
-        pool.addCollateralToken(address(usdc));
+        pool.addCollateralToken(address(sol));
 
         pool.setFeeReceiver(feeReceiver);
 
@@ -135,17 +147,33 @@ contract Setup1 is TestUtils, Deploy {
         }
     }
 
+    /// @dev Collateral is volatile only (WBTC, WETH, SOL): a stable collateral would hide the price risk.
     function getCollaterals(uint256 index) public view returns (address) {
         index = uint256(_bound(index, 0, 2));
 
-        return index == 0 ? address(usdc) : index == 1 ? address(wbtc) : address(weth);
+        return index == 0 ? address(wbtc) : index == 1 ? address(weth) : address(sol);
     }
 
+    /// @dev Each borrower holds one kind of collateral: half of them BTC, 30% ETH, 20% SOL.
+    function collateralKind(uint256 userIndex) public view returns (uint256) {
+        uint256 i = userIndex % USER_COUNT;
+        if (i < 50) return 0;
+        if (i < 80) return 1;
+        return 2;
+    }
+
+    function collateralOf(uint256 userIndex) public view returns (address) {
+        return getCollaterals(collateralKind(userIndex));
+    }
+
+    function synthCount() public view returns (uint256) {
+        return synthList.length;
+    }
+
+    /// @dev Index 0 is xUSD, then the target assets.
     function getSynth(uint256 index) public view returns (address) {
-        index = uint256(_bound(index, 0, 3));
-        return index == 0
-            ? address(xusd)
-            : index == 1 ? address(gold) : index == 2 ? address(aapl) : address(msft);
+        index = uint256(_bound(index, 0, synthList.length - 1));
+        return address(synthList[index]);
     }
 
     function setParams(
@@ -164,6 +192,7 @@ contract Setup1 is TestUtils, Deploy {
         vm.label(address(usdc), "USDC");
         vm.label(address(wbtc), "WBTC");
         vm.label(address(weth), "WETH");
+        vm.label(address(sol), "SOL");
 
         vm.label(address(provider), "Provider");
         vm.label(address(exchanger), "Exchanger");
@@ -173,9 +202,9 @@ contract Setup1 is TestUtils, Deploy {
         vm.label(address(historicalOracle), "Historical Oracle");
         vm.label(address(xusd), "XUSD");
 
-        vm.label(address(gold), "XAU");
-        vm.label(address(aapl), "AAPL");
-        vm.label(address(msft), "MSFT");
+        for (uint256 i = 0; i < SYNTH_TICKERS.length; i++) {
+            vm.label(address(synthList[i + 1]), SYNTH_TICKERS[i]);
+        }
 
         vm.label(address(this), "THIS");
     }

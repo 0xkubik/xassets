@@ -1,0 +1,24 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/invariant/Strategies.t.sol:StrategiesTest
+[PASS] invariant_strategies() (runs: 1, calls: 2400, reverts: 0)
+
+╭----------------------+----------+-------+---------+----------╮
+| Contract             | Selector | Calls | Reverts | Discards |
++==============================================================+
+| StrategiesTestCaller | call     | 2400  | 0       | 0        |
+╰----------------------+----------+-------+---------+----------╯
+
+Logs:
+  Start timestamp 1604379600
+  Report for strategy 's1' saved to test/invariant/reports/json/step7_seed7/s1.json
+  Report for strategy 's2' saved to test/invariant/reports/json/step7_seed7/s2.json
+  Report for strategy 's3' saved to test/invariant/reports/json/step7_seed7/s3.json
+  Report for strategy 's4' saved to test/invariant/reports/json/step7_seed7/s4.json
+  Report for strategy 's5' saved to test/invariant/reports/json/step7_seed7/s5.json
+  Report for strategy 's6' saved to test/invariant/reports/json/step7_seed7/s6.json
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 83.16s (82.46s CPU time)
+
+Ran 1 test suite in 83.17s (83.16s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+run time: 85s
